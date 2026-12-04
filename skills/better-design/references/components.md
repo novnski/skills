@@ -1,0 +1,22 @@
+# Choose components after deciding the experience
+
+The user's choice and the project's established system come first. Inspect actual imports, tokens, wrappers, platform targets, accessibility behavior, licenses and lockfiles. Reuse a working system. Fix gaps locally. Never introduce a second stack simply to match this guide. When open, choose by the hardest interaction, maintenance cost and host. Record the reason briefly. No library, layout component or runtime agent bridge is required by this skill.
+
+## Web
+
+- **Plain HTML** can be the whole solution. Real links, buttons, inputs, disclosure, forms and native dialogs provide semantics and keyboard behavior. Supply names, state, focus return, validation and actual actions. Do not hand-roll a complex composite when a proven accessible primitive fits.
+- **[shadcn/ui](https://ui.shadcn.com/docs)** is a good starting point for a React product that wants editable components, theme tokens, forms, dialogs and reusable application controls. It distributes source the project owns and maintains. Inspect `components.json`, aliases, base, style, CSS layers, icon family and local changes. Add only needed parts, review generated diffs and dependencies, and preserve existing customizations. Use the project's CLI version and package manager. A registry block is optional reference material. Importing a sidebar or dashboard example must never decide the navigation or page composition.
+- **[UI SDK](https://ui-sdk.dev/docs)** is worth considering for accessible interactive behavior, compatible framework adapters, plain web components or an explicit programmatic action surface. Read [ui-sdk.md](ui-sdk.md). A component can be operable by browser automation without a runtime bridge.
+- These choices can coexist. Recent shadcn tooling offers UI SDK as a React base alongside Base UI, Radix and React Aria. Check the installed CLI and the particular registry item. Avoid replacing an existing base for novelty. Keep one owner for focus, state, dismissal and portals. Never double-wrap a behavior to satisfy a library check.
+- For custom React interactions consider [React Aria](https://react-aria.adobe.com/), [Base UI](https://base-ui.com/) or [Radix](https://www.radix-ui.com/primitives) directly when their behavior fits. Keep an existing Material UI, Mantine, Fluent, design-system or framework-specific equivalent. Check keyboard, touch, SSR/hydration, overlay stacking, localization and virtualized items in the exact version.
+- For data, start with a semantic table. [TanStack Table](https://tanstack.com/table/latest/docs/overview) supplies headless logic. You still own markup, accessibility, scrolling and much of the editing experience. Evaluate a full grid for spreadsheet semantics, large selection, column management or export. Verify edition, licensing, bundle cost, keyboard contract and data volume. A chart package cannot decide the question, scale, accessible summary or drilldown.
+
+For a new visual system map semantic roles into the chosen primitives. Tune density, row rhythm, state contrast, active selection, menus, keyboard hints and the relationship to surrounding content. Test the component in its hardest state, including inside the actual scroll or modal hierarchy. A good platform default may already be correct. Avoid recoloring every element to signal customization.
+
+## Native and hybrid
+
+Use SwiftUI, UIKit, AppKit, Android Views or Compose, WinUI, or the project's existing native toolkit. For React Native, Expo or Flutter choose native-backed or appropriate adaptive components and navigation in that ecosystem. A similarly named port may have different behavior and maintenance. Neither shadcn's web source nor a DOM agent adapter automatically handles native controls. For Electron, Tauri, PWA or embedded web content apply the web choices inside the web surface and verify integration with host input, Back, windows and insets.
+
+## Verify the chosen contract
+
+Trace input to state and visible outcome. Check naming and role in the actual accessibility tree, focus entry and restoration, Escape or system Back, selection, errors and a second invocation. A generic `data-slot`, import, CSS class, script URL or matching screenshot proves no particular behavior. Test any explicitly requested package by checking the resolved dependency, the actual imported parts and the runtime interaction. Disclose unsupported features or unverified combinations.

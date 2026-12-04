@@ -1,6 +1,6 @@
 # Color
 
-Read this before choosing any color. It expands "The Palette line" in section 3 of the skill and the Color rules in section 5.
+Read this before choosing any color. It expands "The Palette line" in section 3 of `web-pages.md` and the Color rules in section 5.
 
 ## Contents
 

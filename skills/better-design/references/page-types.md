@@ -1,6 +1,6 @@
 # By Kind of Interface
 
-The method in `SKILL.md` is the same everywhere. This file adds what quality looks like, and what usually goes wrong, for common kinds of interface. Read the section that matches the task. Many projects combine several.
+Use the route in `SKILL.md` that fits the surface. This file adds what quality looks like, and what usually goes wrong, for common kinds of interface. Read the section that matches the task. Many projects combine several.
 
 ## Marketing and landing pages
 
@@ -37,33 +37,14 @@ What the 38 real first screens did instead varied: no arrangement was on more th
 - Explain a few features in depth with a visual each, in place of twelve with an icon each.
 - Proof must be real. With none supplied, leave it out: a page without testimonials beats a page with invented ones.
 - Pricing: plans comparable at a glance, what the price is per, and one plan highlighted only when there is a reason.
-- Navigation holds what a visitor needs to reach, and it is designed with the page, not set above it as a bar every page has. Repeat the call to action at the end. The footer is part of the design.
+- Decide movement with `navigation.md`. A dedicated navigation surface is optional. Repeat an action at the end only when the reading journey earns it.
 - Section spacing is generous and varies. Text width stays capped however wide the screen.
 - On a phone, the headline fits without shrinking to nothing and the primary action is visible early.
 - Give the largest first-screen image priority (`fetchpriority="high"`) and lazy-load what is below the fold.
 
-## Product UI: app screens and dashboards
+## Working applications
 
-Register: utility.
-
-- Design each screen around the task the person came to do, not around the data that happens to be available. Give that task the space.
-- A dashboard opens with whatever needs attention or the primary list. Four stat tiles above a chart belong there only when those figures are what the person checks first.
-- The shell is stable: persistent navigation that marks the current location, a page title, the primary action in the same place on every screen.
-- Choose density once. Tools used all day: 13–14px UI text, 32–36px controls, 36–44px table rows. Occasional or consumer use: 15–16px, 40–48px controls.
-- Quiet chrome, loud content. Navigation, toolbars and borders recede, and the data carries the contrast.
-- Color is for status and action. In a mostly neutral interface a red badge means something.
-- Nothing jumps: skeletons take the shape of the content, hover does not change an element's size, and validation messages have reserved space.
-- Every action is acknowledged: a pressed state, an optimistic update or progress, a confirmation. Offer undo for destructive actions where possible; it interrupts less than a confirmation dialog.
-- The first-run empty state is an onboarding moment. Say what belongs here and offer the first action.
-- Dialogs are for short, focused tasks. Long forms, and anything needing reference to the page behind, go on a page or in a side panel.
-- Settings: grouped, labeled and described, with one saving behavior throughout (auto-save with confirmation, or an explicit Save, never both).
-- For frequent actions in professional tools, support the keyboard and show the shortcuts.
-- A dashboard is a work screen. It opens on what needs attention or action, with no banner, greeting or illustration above it.
-- Small trend charts and progress rings beside a number are information only when the person acts on the trend. Otherwise they are decoration, and the number reads better alone.
-- A chart sits on the same surface as the figures beside it. A dark or colored panel behind it separates it from them for no reason.
-- Surfaces, bars and panels are white, gray or near-black. Color is for status and for the one thing that is selected or primary.
-- Filters, sort order, the current page and the open tab live in the URL, so a view survives a reload and can be sent to a colleague.
-- A row action that asks for a choice shows what decides it. Reassigning work shows each person's current load beside their name.
+Use `app-design.md`, `navigation.md` and the relevant platform guide. For dashboards, editors and tables see `data-apps.md`. Application review follows `app-review.md`. A product does not inherit the surrounding site's navigation or promotional composition.
 
 ## Forms and flows
 
@@ -78,7 +59,7 @@ Register: utility.
 - The primary button names the outcome and sits at the end of the form, aligned with the fields. A disabled button with no explanation is a dead end, so prefer an enabled one that validates on press.
 - On submit the button shows progress and prevents a second submission. Success is confirmed clearly, with the next step.
 - Checkout and sign-up: remove distracting navigation and show a summary of what is being agreed to.
-- On mobile: 16px inputs, large targets, the right keyboard, and a sticky primary action when the form is long.
+- On mobile use readable inputs, generous targets and the right keyboard. Check that the action is reachable without covering fields or errors.
 
 ## Long-form content: articles, documentation, blogs
 
@@ -89,7 +70,7 @@ Register: utility, or expression for editorial pieces.
 - Links are underlined.
 - Code blocks: monospace, slightly smaller than body, horizontal scroll in place of wrapping, a copy button, a syntax theme drawn from the palette.
 - Figures have captions, and some may break out wider than the text column.
-- Documentation: a persistent sidebar, an on-page table of contents, search, previous and next links, and anchors on headings.
+- For documentation, test finding a topic from outside the collection and continuing from a deep link. Choose the routes that the collection size, reading order and lookup habits justify. See `navigation.md`.
 - Wide tables scroll inside their own container on small screens.
 - Pull quotes, drop caps and side notes belong to the editorial register only.
 - Readers expect a dark theme on documentation. Check code blocks in both themes.
@@ -141,17 +122,12 @@ Register: the most expressive.
 - Skip skill percentage bars, the waving-hand greeting, and walls of technology logos.
 - Pages are fast, and contact is obvious.
 
-## Mobile screens
+## Small windows and touch
 
-- Primary actions sit within thumb reach, in the lower half of the screen. A bottom bar suits three to five top-level destinations.
-- Respect safe areas with `env(safe-area-inset-*)`, and use `dvh` for full-height layouts.
-- Targets are 44px or more with space between them. Inputs are 16px or more.
-- One column, one primary action per screen, and progressive disclosure for the rest.
-- Follow the platform's conventions for navigation, sheets and going back when the result should feel native.
-- Hover does not exist. No affordance may depend on it, and hover styles belong inside `@media (hover: hover)`.
-- Every gesture has a visible alternative.
-- Bottom sheets in place of centered dialogs, and sticky action bars padded for the safe area.
-- Keep effects light. Large blurs and stacked shadows are slow on modest phones.
+- Read `navigation.md` and, for an app, `mobile.md`. Recompose around what must stay reachable or comparable. A smaller screen does not imply any particular edge, bar, column count or presentation.
+- Preserve safe areas, text scaling and usable target separation. On the web consider `env(safe-area-inset-*)` and dynamic viewport units. Check the actual keyboard, browser controls and last reachable item.
+- Every essential gesture or hover action needs a discoverable alternative. Test keyboard and pointer on touch-capable devices too.
+- Keep effects light. Verify cost on representative devices.
 
 ## A single component
 

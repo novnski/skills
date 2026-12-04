@@ -63,7 +63,7 @@ One of the things you decide makes the page: a particular of this one business t
 
 Take the plain reading. A short request that names a trade, a thing or a place ("a coffee website", "a site for a gym") asks for the site of one business of that kind: one shop, one maker, one studio. That is what nearly everyone who writes those words wants. A magazine, a guide, a directory or a community about the subject is a different site, and it is built only when the request says so. Write the reading on the Given line.
 
-A short request is not a request for a small page. Decide the register from what the thing is (section 4 of the skill), and give it the full method.
+A short request is not a request for a small page. Decide the register from what the thing is (section 4 of `web-pages.md`), and give it the full method.
 
 ## Rules for what you make up
 

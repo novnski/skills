@@ -66,6 +66,8 @@ This holds in expressive work too. The loud element is loud by decision, and eve
 
 ## Navigation and sidebars
 
+Decide whether navigation needs permanent space with `navigation.md`. The following applies only when a sidebar earns its place.
+
 **Same background as the content, or different?** A sidebar on the same canvas with a quiet divider makes the app read as one calm space. A light gray or darker sidebar separates navigation from content more firmly, which helps when the content area is busy. Both work. Choose by how far the navigation should recede.
 
 **Why mark the current location strongly?** Without it, every page looks like every other. The current item needs a mark that does not rely on color alone: a filled background, a change of weight, an indicator bar.

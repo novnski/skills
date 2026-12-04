@@ -43,7 +43,7 @@ So the failure of a piece is not ugliness. It is furniture: a header, a title, a
 
 ## The furniture
 
-- No band across the top with a logo and navigation, unless there really is somewhere else to go. The name of the piece sits small, on the object or at an edge.
+- Decide identity, movement and any route away from the object using `navigation.md`. Preserve an accessible way out where the task needs one.
 - No page title above the object. The object is the title.
 - Controls sit on the object, where the thing they change is, or dock along one edge: the bottom, or one side. One group, not two.
 - No card around the controls. A dock is part of the screen's edge. It has no shadow, no rounded box and no heading of its own that repeats what the controls say.
@@ -83,7 +83,7 @@ For depth or motion, follow `motion.md` and `rendering.md`. Keep meaningful choi
 ## What still holds
 
 - Every control works by keyboard, has a visible focus and a name, and is large enough to touch.
-- The controls come from UI SDK, and the agent bridge is connected (`references/ui-sdk.md`). A hotspot on the object is a control too.
+- Choose accessible controls for the actual object, using `components.md`. Verify direct manipulation, alternative input and any requested agent operations.
 - Two font families at most. Text contrast holds over the object: check it on the capture.
 - No part of the screen is dressed as a sheet of paper, a ticket or a tag, unless that thing is the object.
 - Facts are looked up or listed as made up. An unofficial piece about a real thing says so.

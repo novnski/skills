@@ -8,7 +8,7 @@ Open-source skills by [novnski](https://github.com/novnski) for Codex, Claude Co
 
 | Package | What it does | Explore |
 | --- | --- | --- |
-| [`better-design`](skills/better-design) | Guides interface design, including optional motion and interactive 3D, with source and browser checks. | [Skill guide](https://better-design-skill.novnski.chatgpt.site/) · [Example gallery](https://better-design-skill.novnski.chatgpt.site/examples/) |
+| [`better-design`](skills/better-design) | Designs and reviews websites, desktop and mobile apps, dashboards, navigation, Liquid Glass and interactive 3D. | [Skill guide](https://better-design-skill.novnski.chatgpt.site/) · [Example gallery](https://better-design-skill.novnski.chatgpt.site/examples/) |
 
 ## Install
 
@@ -46,26 +46,31 @@ Nine first screens built by a coding agent with this skill, each from a prompt o
 
 A short prompt is enough. Each of these six came from the one line under it. The skill has the agent decide what the line left open (a name, a place, real prices and hours) and list it as made up when it hands the page over.
 
-Pages made by a coding agent tend to look alike: the same split first screen, the same three cards, the same accent, the same typeface. better-design gives the agent a way to decide what a page should be before it writes code, a floor of craft rules that hold for any interface, and scripts that measure the built page and fail what is generic.
-
-**Use it when**
-
-- building, restyling or reviewing a website, landing page, app screen, dashboard, form or component;
-- something should look more professional, more original, or less AI-made;
-- directing a moving hero, scroll sequence, spatial explanation or interactive 3D model
-- fixing hierarchy, spacing, typography, color, responsiveness or dark mode.
-
 **How it works**
 
-1. **It reads the request first.** What the request fixes is kept in its own words. A look it names, such as "a 1920s opera palace", is carried out at full strength. What a short request leaves open is decided and written down.
-2. **A brief, saved to a file.** The agent writes down the subject, the audience, the default it would have built, three other directions, and the one it takes, with the headline and the single main action word for word. The three directions are the agent's own ideas for this subject, and a count of the words in the request picks one, so it cannot take its favorite layout every time. Whichever it takes, the first screen has to show the subject, not only name it. The typefaces work the same way: the request deals five starting letters, and every face on the page has a name that begins with one of them, so the same few faces stop turning up on every site.
-3. **A register.** Utility, expression, showpiece or piece. A settings page and a festival site get different amounts of expression and the same care. A piece is one thing the person acts on, such as a game, a kiosk or a configurator: it fills the screen, and the controls sit on it.
-4. **A craft floor.** Tokens, hierarchy, type, color, space, states, content, motion and accessibility, with reference files for each.
-5. **Count.** `scripts/check.mjs` reads the source and prints PASS or FAIL for about twenty limits, such as font sizes off the scale, reflex typefaces, tinted grays, and an accent that does not match the brief.
-6. **Look.** `scripts/look.mjs` opens the page in a real browser at three widths and runs about forty checks on what only shows once it is rendered, such as contrast, overflow, focus, dead buttons, several buttons that lead to one place, a band of stats under the first screen, and numbers in little boxes.
-7. **Controls that work for people and for agents.** A new web front-end takes the behavior of its controls from [UI SDK](https://github.com/vercel-labs/ui) and connects its agent bridge, so the page has proper keyboard and focus handling and an AI agent can read and use it.
+Start with the person, the job and the actual surface. A page selling software and the workspace someone opens every morning need different design decisions. The skill follows the user's brief, the host platform and the product's established system.
 
-The limits come from measurement. Each suspected habit was counted on generated pages and on dozens of well-known real sites, and a check fails only what real sites almost never do.
+- **[Navigation](skills/better-design/references/navigation.md)** comes before layout. Trace what someone needs to reach, where they might arrive and how they get back. Decide which routes deserve persistent space. Some experiences need no dedicated navigation. Preserve familiar conventions where they help.
+- **[Applications](skills/better-design/references/app-design.md)** start with real work, state and recovery. The skill covers [desktop windows](skills/better-design/references/desktop.md), [mobile and adaptive layouts](skills/better-design/references/mobile.md), [data-heavy dashboards](skills/better-design/references/data-apps.md) and [classic Apple UI and Liquid Glass](skills/better-design/references/apple.md) on iOS, iPadOS and macOS. The app chooses its own composition, typography and materials without the website selection rules.
+- **[Websites and interactive pieces](skills/better-design/references/web-pages.md)** use the design brief, alternative directions, source checks and visual review. The method for selecting a website direction never chooses navigation.
+- **[Components](skills/better-design/references/components.md)** follow the user and project. The agent can choose shadcn/ui, UI SDK, native controls or another suitable system. No library or agent bridge is required. When requested, [UI SDK integration](skills/better-design/references/ui-sdk.md) has its own verification steps.
+
+**Reviewing applications**
+
+For substantial app work, the [visual review method](skills/better-design/references/app-craft.md) starts with actual working views of comparable shipping products. Judge the active task, visual finish and return journey at a matching scale. The agent builds the integrated navigation version first and keeps a dedicated region when it demonstrably improves the experience.
+
+To compare two local screenshots privately, run `node skills/better-design/scripts/compare.mjs reference.png build.png --out /tmp/comparison.html`. When logical widths are known, add them in order with `--widths 390,390`. Open the new file locally. It links to the original images and includes their file paths.
+
+For a web app, run the following from this checkout. Replace the paths and URL with the actual project and running route.
+
+```sh
+node skills/better-design/scripts/check.mjs ./project --app
+node skills/better-design/scripts/look.mjs http://localhost:3000/ --app --out ./review
+```
+
+For folder targets, a line containing `Surface: app` in the project's `.interface-design/system.md` also selects this route. The browser samples window resizing, a short touch viewport, appearance preferences, accessibility names and keyboard focus. Inspect the saved states, operate the real controls and check recovery. All web reviews record navigation evidence without prescribing a bar.
+
+For native apps, build and exercise the actual target. The [application review guide](skills/better-design/references/app-review.md) explains which states and evidence to keep. Browser checks cannot verify native interaction or rendering.
 
 **Motion and 3D**
 
@@ -80,27 +85,11 @@ For a moving page, run `node skills/better-design/scripts/look.mjs <project-fold
 
 **What is inside**
 
-```
-skills/better-design/
-├── SKILL.md          the method, the craft floor and the review
-├── references/       reading the request, briefs, color, typography, copy,
-│                     interaction, tokens, page types, generic patterns,
-│                     showpiece pages, pieces, motion, rendering, UI SDK
-└── scripts/
-    ├── check.mjs     counts the limits in the source
-    ├── look.mjs      checks the rendered page in a browser
-    ├── motion.mjs    serves seekable assets and samples motion and failure states
-    ├── habits.mjs    the in-page detectors look.mjs uses
-    └── palette.mjs   measures how much of a screenshot is neutral, tinted and colored
-```
+The [entry point](skills/better-design/SKILL.md) routes to focused [guides](skills/better-design/references/) and dependency-free [browser and source tools](skills/better-design/scripts/). Native work needs the target project's normal development tools.
 
 **Limits worth knowing**
 
-- It was developed and tested on OpenAI Codex, across about 130 real builds. It is written for any agent, and is less tested on others.
-- The scripts count; they cannot tell whether a page was designed. The skill says so, and asks the agent to look at its own captures.
-- Ask for the same subject twice and the two pages will be related. Different subjects come out different.
-- A typeface the agent favors can still come back when its first letter is dealt, which happens for about one request in four.
-- UI SDK is in beta. The skill bundles it into the page, and only your own words in the prompt turn it off.
+The checks sample a rendered state and flag likely problems. They cannot decide whether navigation belongs, a screen feels distinctive, an interaction works end to end or an app is accessible. Inspect actual states and test real journeys. Independent builds can still converge on the same idea. Compare across a set when prior examples are available.
 
 ## Repository layout
 

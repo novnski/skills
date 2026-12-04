@@ -115,10 +115,7 @@ export const HABITS = `(async () => {
   // ---- 8. actions, arrows, the main headline and icons
   const visible = ${visibleLayer};
   const onFirst = (e) => { const r = e.getBoundingClientRect(); return r.top < vh && r.bottom > 0 && r.left < vw && r.right > 0 && visible(e); };
-  // A work screen: no large headline, and either a data table or a vertical navigation (an app, not a page that sells or explains)
-  const bigHeadline = [...document.querySelectorAll("h1")].some(h => txt(h).length > 2 && onFirst(h) && parseFloat(getComputedStyle(h).fontSize) >= 44);
-  const workScreen = !bigHeadline && ([...document.querySelectorAll("table,[role=grid]")].some(t => t.querySelectorAll("tr,[role=row]").length >= 3 && t.getBoundingClientRect().width > 300)
-    || [...document.querySelectorAll("nav,aside,[role=navigation]")].some(n => { const r = n.getBoundingClientRect(); return r.height > r.width && n.querySelectorAll("a,button").length >= 4; }));
+  // The caller selects app review explicitly. Link orientation says nothing about the task.
   const ctl = [...document.querySelectorAll("a[href],button,[role=button]")].filter(e => { const r = e.getBoundingClientRect(), t = txt(e); return r.width >= 24 && r.height >= 16 && r.height <= 90 && r.width <= 560 && getComputedStyle(e).visibility !== "hidden" && t.length >= 2 && t.length < 44; });
   const buttonish = (e) => { const s = getComputedStyle(e); return painted(s.backgroundColor) || (parseFloat(s.borderTopWidth) > 0 && parseFloat(s.borderLeftWidth) > 0 && painted(s.borderTopColor)); };
   const navOnly = (e) => !!e.closest("nav,[role=navigation],aside") && !buttonish(e);
@@ -131,7 +128,7 @@ export const HABITS = `(async () => {
   const placeOf = (e) => { if (e.tagName !== "A") return null; const h = e.getAttribute("href") || ""; if (!h || h === "#" || /^(javascript|mailto|tel):/i.test(h)) return null; const el = targetOf(e);
     if (el) return atTop(el) ? null : "#" + targets.indexOf(rootOf(el)); try { const u = new URL(h, location.href), p = u.origin + u.pathname.replace(/\\/$/, ""); return p === here.replace(/\\/$/, "") || (u.origin === location.origin && u.pathname === "/") ? null : p + u.search; } catch { return null; } };
   const byPlace = new Map(); for (const e of ctl.filter(onFirst)) { const p = placeOf(e); if (p === null) continue; if (!byPlace.has(p)) byPlace.set(p, []); byPlace.get(p).push(e); }
-  const repeated = [...byPlace.values()].filter(g => g.length >= (workScreen ? 3 : 2) && g.some(e => !navOnly(e))).map(g => g.map(e => txt(e).slice(0, 26)));
+  const repeated = [...byPlace.values()].filter(g => g.length >= 2 && g.some(e => !navOnly(e))).map(g => g.map(e => txt(e).slice(0, 26)));
   const ARROW = /[\\u2192\\u2197\\u2198\\u2199\\u2193\\u2191\\u2794\\u279C\\u27F6\\u203A\\u00BB\\u21B3\\u21AA]/;
   const hasArrow = (e) => { const r = e.getBoundingClientRect(), t = txt(e); if (e.matches("[aria-haspopup=menu],[aria-haspopup=listbox],[aria-haspopup=true],[aria-haspopup=tree],[aria-haspopup=grid],[aria-expanded],summary,[role=combobox],[role=tab]") || t.replace(new RegExp(ARROW.source, "g"), "").trim().length < 2) return false;
     if (ARROW.test(t.slice(-2)) || ARROW.test(t.slice(0, 2))) return true;
@@ -144,7 +141,7 @@ export const HABITS = `(async () => {
   // the main headline: its words, whether a block shares its row, italic fragments in headings
   const h1First = [...document.querySelectorAll("h1")].find(h => txt(h).length > 2 && onFirst(h) && getComputedStyle(h).visibility !== "hidden");
   let beside = null, slogan = null;
-  if (h1First && !workScreen) { const rg = document.createRange(); rg.selectNodeContents(h1First); const lines = [...rg.getClientRects()].filter(x => x.width > 2);
+  if (h1First) { const rg = document.createRange(); rg.selectNodeContents(h1First); const lines = [...rg.getClientRects()].filter(x => x.width > 2);
     if (lines.length) { const left = Math.min(...lines.map(x => x.left)), right = Math.max(...lines.map(x => x.right)), top = Math.min(...lines.map(x => x.top)), bottom = Math.max(...lines.map(x => x.bottom)), mid = (left + right) / 2;
       const centered = Math.abs(mid - vw / 2) < vw * 0.05 && left > vw * 0.1;
       if (!centered) { const b = all.filter(e => { if (e.contains(h1First) || h1First.contains(e) || e.closest("nav,[role=navigation],aside")) return false; const r = e.getBoundingClientRect(); if (r.width < 180 || r.height < 60 || r.width > vw * 0.62) return false; const overlap = Math.min(r.bottom, bottom) - Math.max(r.top, top); return r.left >= right - 24 && r.left >= vw * 0.42 && overlap > 0.3 * Math.min(r.height, bottom - top); }).filter((e, i, a) => !a.some(o => o !== e && o.contains(e)))[0];
@@ -163,7 +160,7 @@ export const HABITS = `(async () => {
     icons.push({ size: Math.round(Math.max(ir.width, ir.height)), textSize: Math.round(ft.size), ratio: Math.max(ir.width, ir.height) / ft.size, off: Math.min(Math.abs(mid - (tr.top + tr.bottom) / 2), Math.abs(mid - (fr.top + fr.bottom) / 2)), text: txt(found).slice(0, 22) }); }
   const inlineIcons = icons.filter(i => i.ratio <= 1.6), bySize = {}; for (const i of inlineIcons) (bySize[i.textSize] = bySize[i.textSize] || new Set()).add(i.size);
   const mixed = Object.entries(bySize).map(([k, s]) => ({ text: +k, sizes: [...s].sort((a, b) => a - b) })).filter(g => g.sizes.length >= 3 && g.sizes[g.sizes.length - 1] - g.sizes[0] >= 3);
-  const acts = { workScreen, repeated, arrowsFirst: arrowed.filter(onFirst).map(e => txt(e).slice(0, 24)), arrowsPage: arrowed.length, actionControls: actionCtl.length, beside, slogan, italicHeads,
+  const acts = { repeated, arrowsFirst: arrowed.filter(onFirst).map(e => txt(e).slice(0, 24)), arrowsPage: arrowed.length, actionControls: actionCtl.length, beside, slogan, italicHeads,
     icons: { inline: inlineIcons.length, off: inlineIcons.filter(i => i.off > 2.5).map(i => i.text), mixed } };
 
   // ---- 9. showpiece: what dominates the first screen, how many words are on it, and whether anything moves
@@ -185,7 +182,7 @@ export const HABITS = `(async () => {
   // used throughout, and small labels in tracked capitals
   const wordsOf = (s) => s.split(/\\s+/).filter(Boolean).length;
   const textLeaves = all.filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1));
-  const bandEls = workScreen ? [] : all.filter(e => { const r = e.getBoundingClientRect(); return r.width >= vw * 0.8 && r.height >= 36 && r.height <= 190 && r.top >= 0.4 * vh && r.top <= 1.35 * vh && !/^(NAV|FOOTER|HEADER|TABLE|FORM|TR|THEAD|TBODY)$/.test(e.tagName) && !e.closest("nav,footer,table,form,[role=tablist]") && !e.querySelector("h1,h2,input,select,textarea,table"); });
+  const bandEls = all.filter(e => { const r = e.getBoundingClientRect(); return r.width >= vw * 0.8 && r.height >= 36 && r.height <= 190 && r.top >= 0.4 * vh && r.top <= 1.35 * vh && !/^(NAV|FOOTER|HEADER|TABLE|FORM|TR|THEAD|TBODY)$/.test(e.tagName) && !e.closest("nav,footer,table,form,[role=tablist]") && !e.querySelector("h1,h2,input,select,textarea,table"); });
   let strip = null;
   for (const e of bandEls) { const er = e.getBoundingClientRect(); if (bandEls.some(o => o !== e && e.contains(o) && o.getBoundingClientRect().height >= er.height * 0.7)) continue;
     const t = txt(e), inside = textLeaves.filter(l => e.contains(l)); if (!inside.length || wordsOf(t) > 45 || wordsOf(t) < 4 || e.querySelectorAll("a[href],button").length > 1) continue;
@@ -193,7 +190,7 @@ export const HABITS = `(async () => {
     const caps = inside.filter(l => { const x = txt(l); return getComputedStyle(l).textTransform === "uppercase" || (x === x.toUpperCase() && /[A-Z]{3}/.test(x)); }).length, figures = inside.filter(l => /\\d/.test(txt(l))).length;
     const marks = [...e.querySelectorAll("svg,img,i,span")].filter(g => { const r = g.getBoundingClientRect(); return r.width >= 6 && r.width <= 40 && r.height >= 6 && r.height <= 40 && txt(g).length <= 1; }).length;
     if (caps >= 3 || figures >= 2 || marks >= 3) { strip = t.slice(0, 80); break; } }
-  const h2s = workScreen ? [] : [...document.querySelectorAll("h2")].filter(h => txt(h).length > 2 && getComputedStyle(h).visibility !== "hidden" && h.getBoundingClientRect().width > 2);
+  const h2s = [...document.querySelectorAll("h2")].filter(h => txt(h).length > 2 && getComputedStyle(h).visibility !== "hidden" && h.getBoundingClientRect().width > 2);
   const layout = { sideBySide: [], centered: 0, above: 0 };
   for (const h of h2s) { const rg = document.createRange(); rg.selectNodeContents(h); const ls = [...rg.getClientRects()].filter(x => x.width > 2); if (!ls.length) continue;
     const left = Math.min(...ls.map(x => x.left)), right = Math.max(...ls.map(x => x.right)), top = Math.min(...ls.map(x => x.top)), bottom = Math.max(...ls.map(x => x.bottom));
@@ -224,21 +221,7 @@ export const HABITS = `(async () => {
   const figs = (document.body.innerText.match(/\\bFIG(?:URE)?\\.?\\s*0?\\d\\b/g) || []).slice(0, 4);
   const sections = { strip, sideBySide: layout.sideBySide, centered: layout.centered, above: layout.above, capLabels, boxedMarks, padded, figs };
 
-  // ---- 11. controls and UI SDK. Once the library has run, every control it drives carries data-slot; a control it does
-  // not drive carries none. A ui-* tag whose name was guessed stays an undefined element and does nothing.
-  const uiTags = () => [...new Set([...document.querySelectorAll("*")].map(e => e.localName).filter(t => t.startsWith("ui-")))];
-  for (let i = 0; i < 16 && uiTags().some(t => !customElements.get(t)); i++) await new Promise(r => setTimeout(r, 250));
-  const WIDGET = ["tab", "tablist", "switch", "checkbox", "radio", "combobox", "listbox", "option", "menu", "menuitem", "slider", "spinbutton", "dialog", "alertdialog", "button"];
-  const nativeControls = [...document.querySelectorAll("button, input:not([type=hidden]), select, textarea, dialog")];
-  const roleControls = [...document.querySelectorAll("[role]")].filter(e => WIDGET.includes((e.getAttribute("role") || "").trim().toLowerCase()) && !nativeControls.includes(e));
-  const controlList = [...nativeControls, ...roleControls].filter(e => !e.closest("template"));
-  const controlName = (e) => (e.getAttribute("aria-label") || txt(e) || (e.labels && e.labels[0] ? txt(e.labels[0]) : "") || e.getAttribute("name") || e.getAttribute("placeholder") || e.getAttribute("role") || "").slice(0, 24);
-  const loose = controlList.filter(e => !e.hasAttribute("data-slot"));
-  const sdk = { controls: controlList.length, loose: loose.length, looseSamples: loose.slice(0, 6).map(e => "<" + e.localName + "> " + controlName(e)),
-    undefinedTags: uiTags().filter(t => !customElements.get(t)), defined: uiTags().some(t => !!customElements.get(t)), tools: Array.isArray(window.__lookAgentTools) ? [...new Set(window.__lookAgentTools)] : [],
-    script: [...document.scripts].some(s => /ui-sdk/.test(s.src)) || performance.getEntriesByType("resource").some(r => /ui-sdk/.test(r.name)) };
-
-  // ---- 12. the stage of a piece: the one element marked data-stage, measured on the first screen
+  // ---- 11. the stage of a piece: the one element marked data-stage, measured on the first screen
   scrollTo({ top: 0, left: 0, behavior: "instant" }); await new Promise(r => setTimeout(r, 120));
   const stages = [...document.querySelectorAll("[data-stage]")];
   const stage = { count: stages.length };
@@ -247,7 +230,7 @@ export const HABITS = `(async () => {
     stage.words = ((stages[0].innerText || "").match(/[A-Za-z]{2,}/g) || []).length; stage.rect = { x: Math.round(r.left), y: Math.round(r.top), width: Math.round(r.width), height: Math.round(r.height) }; }
 
   const outside = dots.filter(d => !d.inData && !d.legend);
-  return { props, acts, show, sections, sdk, stage, dots: { total: dots.length, tintedBox: dots.filter(d => d.tintedBox).map(d => d.text), caveat: dots.filter(d => d.caveat).map(d => d.text), outsideData: outside.map(d => d.text), animated: dots.filter(d => d.animated).length },
+  return { props, acts, show, sections, stage, dots: { total: dots.length, tintedBox: dots.filter(d => d.tintedBox).map(d => d.text), caveat: dots.filter(d => d.caveat).map(d => d.text), outsideData: outside.map(d => d.text), animated: dots.filter(d => d.animated).length },
     chips: { total: chips.length, caveat: chips.map(txt).filter(t => CAVEAT.test(t)), samples: chips.slice(0, 5).map(txt) },
     aboveHeadings: above, underHeadings: under,
     corners: { buttons: buttons.length, pillButtons: pill.length, otherRounded: buttons.filter(e => !pill.includes(e) && radius(getComputedStyle(e), e.getBoundingClientRect()) >= 3).length, bigRounded: big.length, bigRoundedMax: Math.round(Math.max(0, ...big.map(e => radius(getComputedStyle(e), e.getBoundingClientRect())))), firstScreenBoxed: heroBox ? Math.round(radius(getComputedStyle(heroBox), heroBox.getBoundingClientRect())) : 0 },
