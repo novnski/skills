@@ -15,7 +15,7 @@ These are the details a person feels without naming. Each is small, and a page t
 
 ## Motion
 
-Decide in this order.
+These timings cover interface feedback. For a moving subject, a spatial interaction or a directed sequence, use `motion.md`. Decide on interface movement in this order.
 
 **1. Should it move at all?** Go by how often the person will see it.
 
@@ -43,7 +43,7 @@ Anything triggered from the keyboard does not animate.
 
 Interface motion stays under 300ms apart from dialogs, drawers and sheets.
 
-**Rules that hold everywhere**
+**Rules for interface feedback**
 
 - Animate `transform` and `opacity`. Animating width, height, top, left, margin or padding makes the page stutter.
 - Never write `transition: all`. Name the properties.

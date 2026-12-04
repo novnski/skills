@@ -8,7 +8,7 @@ Open-source skills by [novnski](https://github.com/novnski) for Codex, Claude Co
 
 | Package | What it does | Explore |
 | --- | --- | --- |
-| [`better-design`](skills/better-design) | Guides interface design and review, with checks for both the source code and the rendered page. | [Skill guide](https://better-design-skill.novnski.chatgpt.site/) · [Example gallery](https://better-design-skill.novnski.chatgpt.site/examples/) |
+| [`better-design`](skills/better-design) | Guides interface design, including optional motion and interactive 3D, with source and browser checks. | [Skill guide](https://better-design-skill.novnski.chatgpt.site/) · [Example gallery](https://better-design-skill.novnski.chatgpt.site/examples/) |
 
 ## Install
 
@@ -52,6 +52,7 @@ Pages made by a coding agent tend to look alike: the same split first screen, th
 
 - building, restyling or reviewing a website, landing page, app screen, dashboard, form or component;
 - something should look more professional, more original, or less AI-made;
+- directing a moving hero, scroll sequence, spatial explanation or interactive 3D model
 - fixing hierarchy, spacing, typography, color, responsiveness or dark mode.
 
 **How it works**
@@ -66,9 +67,15 @@ Pages made by a coding agent tend to look alike: the same split first screen, th
 
 The limits come from measurement. Each suspected habit was counted on generated pages and on dozens of well-known real sites, and a check fails only what real sites almost never do.
 
+**Motion and 3D**
+
+The agent honors explicit requests and uses its own judgment on open briefs. It can choose a still, layered artwork, a directed film, a sequence of rendered views or a live model. The [motion guide](skills/better-design/references/motion.md) covers art direction, input and fallback behavior. The [rendering guide](skills/better-design/references/rendering.md) covers making assets, choosing a runtime and measuring cost.
+
+For a moving page, run `node skills/better-design/scripts/look.mjs <project-folder> --motion` from this checkout. Inspect the desktop and phone sequences, including the extra 320 × 568 stops, and the reduced-motion and failure captures. Use the actual controls too. The report records what the browser sampled and which requests it blocked. Add a quoted `'--motion-block=*/frames/*'` to simulate a missing image sequence. The skill requires no subscription or particular 3D engine.
+
 **What it needs**
 
-- Node.js 18 or later for the scripts. They have no dependencies.
+- Node.js 18 or later for the scripts. Use a supported Node release for development. The scripts have no package dependencies.
 - Any Chromium-based browser for `look.mjs`: Chrome, Chromium, Edge, or one that Playwright or Puppeteer downloaded. Set `CHROME=/path/to/browser` to choose one.
 
 **What is inside**
@@ -78,10 +85,11 @@ skills/better-design/
 ├── SKILL.md          the method, the craft floor and the review
 ├── references/       reading the request, briefs, color, typography, copy,
 │                     interaction, tokens, page types, generic patterns,
-│                     showpiece pages, pieces, UI SDK
+│                     showpiece pages, pieces, motion, rendering, UI SDK
 └── scripts/
     ├── check.mjs     counts the limits in the source
     ├── look.mjs      checks the rendered page in a browser
+    ├── motion.mjs    serves seekable assets and samples motion and failure states
     ├── habits.mjs    the in-page detectors look.mjs uses
     └── palette.mjs   measures how much of a screenshot is neutral, tinted and colored
 ```

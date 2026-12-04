@@ -86,13 +86,13 @@ One authored thing that nobody expects from this kind of site. It answers the qu
 - Never take over the scroll wheel. A scene may stay pinned while the page scrolls under it, but the page always moves at the visitor's speed.
 - No sound until the visitor asks for it, and then a visible way to stop it.
 
-The browser gives you what you need without a library: scroll-driven animations (`animation-timeline`), pinned scenes (`position: sticky`), view transitions, a `<canvas>`, an observer that starts something when a scene arrives. `look.mjs` counts an animation, a playing film, a canvas or a scroll scene. A color change on hover is not counted.
+Read `motion.md` for art direction and `rendering.md` for implementation when a scene uses depth or movement. Browser primitives often suffice. Use a renderer when the experience warrants one.
 
 ## Motion
 
-- One load sequence on the first screen: the picture and the title arriving, done within about a second.
+- Let the first view open composed. An entrance is optional. Keep actions available throughout it.
 - At most one kind of reveal for the scenes that follow, and not on every element.
-- Move `transform` and `opacity` only. Durations and easing follow `references/interaction.md`.
+- Prefer transforms and opacity for interface movement. Choose the timing and medium of the subject for the scene.
 - Under `prefers-reduced-motion: reduce` every movement becomes a quick fade or nothing, and nothing stays hidden.
 - Anything that loops for more than five seconds can be paused.
 
@@ -113,6 +113,6 @@ When the design record says `Register: showpiece`, `scripts/look.mjs`:
 - fails a first screen where nothing dominates (largest picture under 60%, and title under 70% of the width);
 - fails more than 80 words on the first screen;
 - fails a page shorter than 4 screens;
-- fails a page on which nothing moves.
+- looks for signs of motion. Verify actual behavior with `--motion` and the intended input. A detected surface alone cannot prove movement.
 
 Every other check still runs.

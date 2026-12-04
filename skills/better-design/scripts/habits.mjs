@@ -5,6 +5,17 @@
 // dashed rules, a back-to-top link), controls that lead to one place, arrows on controls, the main headline (a
 // slogan shape, a block sharing its row, italic fragments) and icons (size and alignment against their text).
 // It reads rectangles and computed styles only and changes nothing on the page.
+// A pinned chapter can cover the viewport while its parent is fully transparent.
+// Use this only for first-screen counts. Later chapters still need their own review.
+export const visibleLayer = `(el) => {
+  if (getComputedStyle(el).visibility !== "visible") return false;
+  let alpha = 1;
+  for (let e = el; e; e = e.parentElement) {
+    alpha *= Number(getComputedStyle(e).opacity);
+    if (alpha < 0.05) return false;
+  }
+  return true;
+}`;
 export const HABITS = `(async () => {
   // "instant" matters: a page with smooth scrolling would still be moving when the first screen is measured
   for (let y = 0; y < document.documentElement.scrollHeight; y += Math.round(innerHeight * 0.7)) { scrollTo({ top: y, left: 0, behavior: "instant" }); await new Promise(r => setTimeout(r, 80)); } scrollTo({ top: 0, left: 0, behavior: "instant" }); await new Promise(r => setTimeout(r, 250));
@@ -102,7 +113,8 @@ export const HABITS = `(async () => {
   const props = { tilted, paper, dashed, toTop: toTop ? (txt(toTop) || toTop.getAttribute("aria-label") || "to top").slice(0, 24) : null, screens: Math.round(document.documentElement.scrollHeight / vh * 10) / 10 };
 
   // ---- 8. actions, arrows, the main headline and icons
-  const onFirst = (e) => { const r = e.getBoundingClientRect(); return r.top < vh && r.bottom > 0 && r.left < vw && r.right > 0; };
+  const visible = ${visibleLayer};
+  const onFirst = (e) => { const r = e.getBoundingClientRect(); return r.top < vh && r.bottom > 0 && r.left < vw && r.right > 0 && visible(e); };
   // A work screen: no large headline, and either a data table or a vertical navigation (an app, not a page that sells or explains)
   const bigHeadline = [...document.querySelectorAll("h1")].some(h => txt(h).length > 2 && onFirst(h) && parseFloat(getComputedStyle(h).fontSize) >= 44);
   const workScreen = !bigHeadline && ([...document.querySelectorAll("table,[role=grid]")].some(t => t.querySelectorAll("tr,[role=row]").length >= 3 && t.getBoundingClientRect().width > 300)
@@ -155,15 +167,16 @@ export const HABITS = `(async () => {
     icons: { inline: inlineIcons.length, off: inlineIcons.filter(i => i.off > 2.5).map(i => i.text), mixed } };
 
   // ---- 9. showpiece: what dominates the first screen, how many words are on it, and whether anything moves
-  const shareOf = (e) => { const r = e.getBoundingClientRect(), w = Math.min(r.right, vw) - Math.max(r.left, 0), h = Math.min(r.bottom, vh) - Math.max(r.top, 0); return w > 0 && h > 0 ? w * h / (vw * vh) : 0; };
-  const topPicture = [document.body, ...all].filter(e => /^(IMG|VIDEO|CANVAS|SVG|PICTURE)$/i.test(e.tagName) || (getComputedStyle(e).backgroundImage || "").includes("url(")).map(e => ({ kind: (getComputedStyle(e).backgroundImage || "").includes("url(") && !/^(IMG|VIDEO|CANVAS)$/.test(e.tagName) ? "background picture" : e.tagName.toLowerCase(), share: shareOf(e) })).sort((a, b) => b.share - a.share)[0];
+  const shareOf = (e) => { const r = e.getBoundingClientRect(), w = Math.min(r.right, vw) - Math.max(r.left, 0), h = Math.min(r.bottom, vh) - Math.max(r.top, 0); return w > 0 && h > 0 && visible(e) ? w * h / (vw * vh) : 0; };
+  const topPicture = [document.body, ...all].filter(e => /^(IMG|VIDEO|CANVAS|SVG|PICTURE|MODEL-VIEWER|SPLINE-VIEWER)$/i.test(e.tagName) || (getComputedStyle(e).backgroundImage || "").includes("url(")).map(e => ({ kind: (getComputedStyle(e).backgroundImage || "").includes("url(") && !/^(IMG|VIDEO|CANVAS)$/.test(e.tagName) ? "background picture" : e.tagName.toLowerCase(), share: shareOf(e) })).sort((a, b) => b.share - a.share)[0];
   const widestLine = Math.max(0, ...heads.filter(onFirst).map(h => { const rg = document.createRange(); rg.selectNodeContents(h); return Math.max(0, ...[...rg.getClientRects()].map(x => Math.min(x.right, vw) - Math.max(x.left, 0))); })) / vw;
-  let wordsFirst = 0; { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const s = n.textContent.trim(); if (!s || !n.parentElement || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(n.parentElement.tagName)) continue; const ps = getComputedStyle(n.parentElement); if (ps.visibility === "hidden" || parseFloat(ps.opacity) < 0.05) continue;
+  let wordsFirst = 0; { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { const s = n.textContent.trim(); if (!s || !n.parentElement || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(n.parentElement.tagName)) continue; if (!visible(n.parentElement)) continue;
     const rg = document.createRange(); rg.selectNodeContents(n); if ([...rg.getClientRects()].some(x => x.width > 1 && x.height > 1 && x.top < vh && x.bottom > 0 && x.left < vw && x.right > 0)) wordsFirst += s.split(/\\s+/).length; } }
   const moves = []; { const sized = (e) => { const r = e.getBoundingClientRect(); return r.width >= 80 && r.height >= 24; };
     const animated = all.filter(e => { const s = getComputedStyle(e); return s.animationName && s.animationName !== "none" && parseFloat(s.animationDuration) >= 0.15 && sized(e); }).length; if (animated) moves.push(animated + " animated element" + (animated > 1 ? "s" : ""));
     const waapi = (document.getAnimations ? document.getAnimations() : []).filter(a => !(a instanceof CSSAnimation) && !(a instanceof CSSTransition)).length; if (waapi) moves.push(waapi + " scripted animation" + (waapi > 1 ? "s" : ""));
     const films = [...document.querySelectorAll("video")].filter(v => (v.autoplay || !v.paused) && sized(v)).length; if (films) moves.push(films + " playing film" + (films > 1 ? "s" : ""));
+    const viewers = all.filter(e => /^(MODEL-VIEWER|SPLINE-VIEWER)$/i.test(e.tagName) && sized(e)).length; if (viewers) moves.push(viewers + " model viewer surface(s)");
     const canvases = [...document.querySelectorAll("canvas")].filter(c => c.getBoundingClientRect().width >= 300).length; if (canvases) moves.push(canvases + " canvas" + (canvases > 1 ? "es" : ""));
     const scenes = all.filter(e => { const s = getComputedStyle(e); return (s.position === "sticky" && e.getBoundingClientRect().height >= 0.6 * vh) || (s.animationTimeline && s.animationTimeline !== "auto" && s.animationTimeline !== "none"); }).length; if (scenes) moves.push(scenes + " scroll scene" + (scenes > 1 ? "s" : "")); }
   const show = { picture: topPicture && topPicture.share > 0 ? { kind: topPicture.kind, share: Math.round(topPicture.share * 100) } : null, widestLine: Math.round(widestLine * 100), words: wordsFirst, moves, screens: Math.round(document.documentElement.scrollHeight / vh * 10) / 10 };
@@ -192,7 +205,7 @@ export const HABITS = `(async () => {
   // boxed marks: a number or an icon in its own small tinted or bordered box, where the box is not a control,
   // a person's initials, a count that follows its words, a step of a form's progress list, or a picture
   const boxLike = (w, h, s) => w >= 20 && w <= 64 && h >= 20 && h <= 64 && Math.abs(w - h) <= 10 && (painted(s.backgroundColor) || (parseFloat(s.borderTopWidth) > 0 && parseFloat(s.borderLeftWidth) > 0 && painted(s.borderTopColor)));
-  const interactiveBox = (e) => !!e.closest("a[href],button,input,select,textarea,label,summary,[role=button],[role=tab],[role=checkbox],[role=radio],[role=switch],[role=menuitem],[role=option]");
+  const interactiveBox = (e) => !!e.closest("a[href],button,input,select,textarea,label,summary,ui-slider-thumb:has(input[type=range]),[role=slider],[role=button],[role=tab],[role=checkbox],[role=radio],[role=switch],[role=menuitem],[role=option]");
   const inProgress = (e) => { for (let p = e.parentElement, i = 0; p && i < 5; p = p.parentElement, i++) { if ((/^(OL|UL|NAV)$/.test(p.tagName) && p.querySelector("[aria-current]")) || /^(progressbar|tablist)$/.test(p.getAttribute("role") || "")) return true; } return false; };
   const lineMates = (e) => { const r = e.getBoundingClientRect(); let before = false, after = false; const scope = (e.parentElement && e.parentElement.parentElement) || e.parentElement || document.body;
     const w = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { if (e.contains(n) || n.textContent.trim().length < 2) continue; const rg = document.createRange(); rg.selectNodeContents(n);

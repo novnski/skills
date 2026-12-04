@@ -27,7 +27,7 @@ This file holds no filled-in brief on purpose. An example brief gets copied: its
 | Moment (showpiece) | It names one thing the visitor does and what happens. It serves the Concept, and the page still works with it switched off. |
 | Object (piece) | It names one thing, says what it shows before anyone touches it, and says what each action changes on it. It is not a list of the page's parts. |
 | Moment (piece) | It names one thing the person does to the object and what happens. It could not be moved to a different piece unchanged. |
-| Picture | It names the one thing the first screen shows of the subject (the interface, a photograph, a drawing that explains) and what that shows that the words cannot. It says none only when the Register is utility. |
+| Picture | It names what the first screen shows that words cannot. None is allowed on utility. Where motion or depth matters, Picture or Moment says why, who drives it, what changes, where it settles and what works without it. A requested interaction survives the choice of medium. |
 | Shape | It names one row of the radius table and one button shape, with a reason about the audience. |
 | Rules | Each rule can be checked by looking at the finished page. |
 

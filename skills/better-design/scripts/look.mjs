@@ -1,11 +1,13 @@
 // Opens the built page in a real browser, captures it at three widths, and checks what can only be seen once it
 // is rendered. Prints PASS, FAIL or NOTE for each check. This is the mechanical half of the Look step in section 7.
 //
-//   node look.mjs <project folder | URL> [--out <folder>] [--asked-for-split] [--asked-for-drawing] [--showpiece] [--ui-sdk-ruled-out "<words>"] [--no-agent-bridge "<words>"] [--json]
+//   node look.mjs <project folder | URL> [--out <folder>] [--motion] [--asked-for-split] [--asked-for-drawing] [--showpiece] [--ui-sdk-ruled-out "<words>"] [--no-agent-bridge "<words>"] [--json]
 //
 //   <project folder>   a static site with index.html: it is served locally for the run
 //   <URL>              a page that is already being served, e.g. http://localhost:5173/
 //   --out              where the captures and report go (default: .interface-design/review in the current folder)
+//   --motion           also sample forward and reverse scroll, reduced motion and failed enhancements (see references/motion.md)
+//   --motion-block=GLOB  also block matching URLs during the failure sample, e.g. '--motion-block=*/frames/*'. Repeatable.
 //   --asked-for-split  the user's brief or mockup asks for text on one side and a picture on the other
 //   --asked-for-drawing  the user asked for illustration, or the brand already uses an engraved or hatched style
 //   --showpiece        check the page as a showpiece; normally read from "Register: showpiece" in .interface-design/*.md
@@ -36,13 +38,19 @@ import { existsSync } from "node:fs";
 import { tmpdir, homedir } from "node:os";
 import { join, extname, normalize, resolve } from "node:path";
 import { measure, pictureTexture } from "./palette.mjs";
-import { HABITS } from "./habits.mjs";
+import { reviewMotion, sendAsset, textKey } from "./motion.mjs";
+import { HABITS, visibleLayer } from "./habits.mjs";
 
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(name);
 const option = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : null; };
+const block = argv.filter(a => a.startsWith("--motion-block=")).map(a => a.slice("--motion-block=".length));
+if (block.length && (!flag("--motion") || block.some(pattern => !pattern))) {
+  console.error("Use --motion with one or more quoted --motion-block=GLOB arguments.");
+  process.exit(2);
+}
 const target = argv.find((a, i) => !a.startsWith("--") && argv[i - 1] !== "--out" && argv[i - 1] !== "--ui-sdk-ruled-out" && argv[i - 1] !== "--no-agent-bridge");
-if (!target) { console.error("usage: node look.mjs <project folder | URL> [--out <folder>] [--asked-for-split] [--asked-for-drawing] [--showpiece] [--ui-sdk-ruled-out \"<the user's words>\"] [--no-agent-bridge \"<the user's words>\"] [--json]"); process.exit(2); }
+if (!target) { console.error("usage: node look.mjs <project folder | URL> [--out <folder>] [--motion] [--asked-for-split] [--asked-for-drawing] [--showpiece] [--ui-sdk-ruled-out \"<the user's words>\"] [--no-agent-bridge \"<the user's words>\"] [--json]"); process.exit(2); }
 const outDir = resolve(option("--out") || ".interface-design/review");
 // The register the builder declared in the design record. A showpiece (the page for a game, a film, a festival, an
 // exhibition, a launch) lifts three restraint checks and adds three of its own. A line that lists several registers
@@ -138,12 +146,13 @@ if (!/^https?:\/\//.test(target)) {
   const root = resolve(target);
   if (!existsSync(join(root, "index.html"))) { console.error(`No index.html in ${root}. Pass the folder that holds the built page, or the URL where it is served.`); process.exit(2); }
   const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
-    ".avif": "image/avif", ".gif": "image/gif", ".json": "application/json", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".otf": "font/otf", ".ico": "image/x-icon", ".mp4": "video/mp4", ".webm": "video/webm", ".txt": "text/plain" };
+    ".avif": "image/avif", ".gif": "image/gif", ".json": "application/json", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".otf": "font/otf", ".ico": "image/x-icon", ".mp4": "video/mp4", ".webm": "video/webm", ".glb": "model/gltf-binary", ".gltf": "model/gltf+json", ".wasm": "application/wasm", ".ktx2": "image/ktx2", ".hdr": "image/vnd.radiance", ".exr": "image/x-exr", ".txt": "text/plain" };
   server = createServer(async (req, res) => {
     try { let p = decodeURIComponent(new URL(req.url, "http://x").pathname); if (p.endsWith("/")) p += "index.html";
       const file = normalize(join(root, p)); if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
-      if ((await stat(file)).isDirectory()) { res.writeHead(302, { location: p + "/" }).end(); return; }
-      res.writeHead(200, { "content-type": TYPES[extname(file).toLowerCase()] || "application/octet-stream" }).end(await readFile(file));
+      const info = await stat(file);
+      if (info.isDirectory()) { res.writeHead(302, { location: p + "/" }).end(); return; }
+      await sendAsset(req, res, file, info.size, TYPES[extname(file).toLowerCase()] || "application/octet-stream");
     } catch { res.writeHead(404).end("not found"); }
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
@@ -152,24 +161,69 @@ if (!/^https?:\/\//.test(target)) {
 
 // ---- drive the browser over the DevTools protocol
 const profile = await mkdtemp(join(tmpdir(), "look-"));
-const chrome = spawn(browserPath, [/headless[-_]shell/.test(browserPath) ? "--headless" : "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--hide-scrollbars", "--no-first-run", "--no-default-browser-check", "--disable-gpu", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+const chrome = spawn(browserPath, [/headless[-_]shell/.test(browserPath) ? "--headless" : "--headless=new", "--remote-debugging-pipe", `--user-data-dir=${profile}`, "--hide-scrollbars", "--no-first-run", "--no-default-browser-check", ...(flag("--motion") ? ["--enable-gpu"] : ["--disable-gpu"]), "about:blank"], { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] });
 const cleanup = async () => { try { chrome.kill(); } catch {} if (server) server.close(); await sleep(300); await rm(profile, { recursive: true, force: true }).catch(() => {}); };
-let wsUrl;
-try { wsUrl = await new Promise((res, rej) => { let buf = ""; const t = setTimeout(() => rej(new Error("the browser did not start within 20 seconds")), 20000);
-  chrome.stderr.on("data", (d) => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(t); res(m[1]); } }); chrome.on("exit", () => rej(new Error("the browser exited at once"))); }); }
-catch (e) { console.log(`Could not start ${browserPath}: ${e.message}. Set CHROME to another browser and run this again.`); await cleanup(); process.exit(2); }
-const page = await (await fetch(`http://127.0.0.1:${new URL(wsUrl).port}/json/new?about:blank`, { method: "PUT" })).json();
-const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((r) => (ws.onopen = r));
-let seq = 0; const pending = new Map(); let events = [];
-ws.onmessage = (m) => { const msg = JSON.parse(m.data); if (msg.id && pending.has(msg.id)) { const { res, rej } = pending.get(msg.id); pending.delete(msg.id); msg.error ? rej(new Error(msg.error.message)) : res(msg.result); } else if (msg.method) events.push(msg); };
-const cdp = (method, params = {}) => new Promise((res, rej) => { const id = ++seq; pending.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params })); setTimeout(() => { if (pending.has(id)) { pending.delete(id); rej(new Error("timed out: " + method)); } }, 45000); });
+// Chrome's debugging pipe sends UTF-8 JSON followed by NUL. Large full-page PNGs
+// can exceed a WebSocket client's message limit. Keep the exact PNG and use pipes.
+let sessionId, seq = 0, events = [], closed, buffer = "";
+const pending = new Map(), input = chrome.stdio[3], output = chrome.stdio[4];
+function finish(id, error, value) {
+  const request = pending.get(id);
+  if (!request) return;
+  pending.delete(id);
+  clearTimeout(request.timer);
+  if (error) request.reject(error);
+  else request.resolve(value);
+}
+function disconnect(error) {
+  closed ||= error;
+  for (const id of pending.keys()) finish(id, closed);
+}
+chrome.on("error", disconnect);
+chrome.on("exit", code => disconnect(new Error("browser exited (" + code + ")")));
+input.on("error", disconnect);
+output.on("error", disconnect);
+output.on("end", () => disconnect(new Error("browser pipe closed")));
+output.setEncoding("utf8");
+output.on("data", chunk => {
+  const parts = chunk.split("\0");
+  buffer += parts[0];
+  for (let i = 1; i < parts.length; i++) {
+    let msg;
+    try { msg = JSON.parse(buffer); } catch (error) { disconnect(error); return; }
+    buffer = parts[i];
+    if (msg.id) finish(msg.id, msg.error && new Error(msg.error.message), msg.result);
+    else if (sessionId && msg.sessionId === sessionId && msg.method) events.push(msg);
+  }
+});
+function cdp(method, params = {}) {
+  if (closed) return Promise.reject(closed);
+  return new Promise((resolve, reject) => {
+    const id = ++seq;
+    const timer = setTimeout(() => finish(id, new Error("timed out: " + method)), sessionId ? 45000 : 20000);
+    pending.set(id, { resolve, reject, timer });
+    input.write(JSON.stringify({ id, method, params, sessionId }) + "\0", error => {
+      if (error) finish(id, error);
+    });
+  });
+}
+try {
+  const { targetId } = await cdp("Target.createTarget", { url: "about:blank" });
+  ({ sessionId } = await cdp("Target.attachToTarget", { targetId, flatten: true }));
+} catch (e) {
+  console.error(`Could not start ${browserPath}: ${e.message}. Set CHROME to another browser and run this again.`);
+  await cleanup();
+  process.exit(2);
+}
 const evaluate = async (expression) => (await cdp("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })).result.value;
-await mkdir(outDir, { recursive: true });
-await cdp("Page.enable"); await cdp("Runtime.enable"); await cdp("Network.enable"); await cdp("Log.enable");
-// A stand-in for document.modelContext (WebMCP), put in place before any page script runs, so the tools a page registers
-// with a browser's agent can be counted. UI SDK's registerTools calls it. It returns a promise, as the real one does.
-await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `(() => { try { if (document.modelContext) return; const tools = []; Object.defineProperty(window, "__lookAgentTools", { value: tools, configurable: true });
-  Object.defineProperty(document, "modelContext", { configurable: true, value: { registerTool(tool) { tools.push(String(tool && tool.name || "tool")); return Promise.resolve(); }, unregisterTool() { return Promise.resolve(); } } }); } catch {} })()` });
+async function preparePage() {
+  await mkdir(outDir, { recursive: true });
+  await cdp("Page.enable"); await cdp("Runtime.enable"); await cdp("Network.enable"); await cdp("Log.enable");
+  // A stand-in for document.modelContext (WebMCP), put in place before any page script runs, so the tools a page registers
+  // with a browser's agent can be counted. UI SDK's registerTools calls it. It returns a promise, as the real one does.
+  await cdp("Page.addScriptToEvaluateOnNewDocument", { source: `(() => { try { if (document.modelContext) return; const tools = []; Object.defineProperty(window, "__lookAgentTools", { value: tools, configurable: true });
+    Object.defineProperty(document, "modelContext", { configurable: true, value: { registerTool(tool) { tools.push(String(tool && tool.name || "tool")); return Promise.resolve(); }, unregisterTool() { return Promise.resolve(); } } }); } catch {} })()` });
+}
 
 const load = async (settle = 1800) => { events = []; await cdp("Page.navigate", { url: site });
   for (let i = 0; i < 150 && !events.some((e) => e.method === "Page.loadEventFired"); i++) await sleep(100);
@@ -191,13 +245,14 @@ const READABILITY = `(() => {
   const ratio = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
   const backdrop = (el) => { const layers = []; for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.backgroundImage !== "none") return null; const c = rgba(s.backgroundColor); if (c[3] > 0) { layers.push(c); if (c[3] === 1) break; } }
     return layers.reverse().reduce((under, top) => over(top, under), [255, 255, 255, 1]); };
-  let checked = 0, skipped = 0; const low = [];
+  let checked = 0, skipped = 0; const low = [], deferred = [];
   for (const el of document.querySelectorAll("body *")) {
     if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
     const s = getComputedStyle(el), r = el.getBoundingClientRect();
     if (r.width <= 1 || r.height <= 1 || s.visibility === "hidden" || el.closest("[disabled],[aria-disabled=true],[hidden]")) continue;
     const bg = backdrop(el); if (!bg) { skipped++; continue; }
     let alpha = 1; for (let e = el; e; e = e.parentElement) alpha *= parseFloat(getComputedStyle(e).opacity);
+    if (${flag("--motion")} && alpha === 0) { deferred.push((${textKey})(el)); continue; }
     const fg = rgba(s.color); fg[3] *= alpha; const size = parseFloat(s.fontSize), large = size >= 24 || (size >= 18.66 && parseInt(s.fontWeight) >= 700);
     const cr = ratio(over(fg, bg), bg); checked++;
     if (cr < (large ? 3 : 4.5) - 0.01) low.push('"' + el.textContent.trim().replace(/\\s+/g, " ").slice(0, 24) + '" ' + (Math.round(cr * 10) / 10) + ":1");
@@ -206,14 +261,14 @@ const READABILITY = `(() => {
   const tag = (e) => e.outerHTML.replace(/\\s+/g, " ").slice(0, 60);
   const buttons = [...document.querySelectorAll("button,a[href],[role=button]")].filter(e => e.getClientRects().length && !e.textContent.trim() && !named(e) && !e.querySelector("img[alt]:not([alt='']),svg title")).map(tag);
   const fields = [...document.querySelectorAll("input:not([type=hidden]):not([type=submit]):not([type=button]),select,textarea")].filter(e => e.getClientRects().length && !named(e) && !(e.labels && e.labels.length)).map(tag);
-  return { checked, skipped, low: [...new Set(low)], buttons, fields, broken: [...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.getAttribute("src")) };
+  return { checked, skipped, ...(deferred.length ? { deferred } : {}), low: [...new Set(low)], buttons, fields, broken: [...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.getAttribute("src")) };
 })()`;
 
 // The shape of the first screen: where the headline sits, what the main visual is and where, and three habits of
 // generated pages around them.
 const FIRST_SCREEN = `(() => {
   const vw = innerWidth, vh = innerHeight, area = (r) => Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
-  const shown = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 4 && r.height > 4 && r.top < vh && r.bottom > 0 && s.visibility !== "hidden" && +s.opacity > 0.05 && s.display !== "none"; };
+  const shown = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 4 && r.height > 4 && r.top < vh && r.bottom > 0 && s.display !== "none" && (${visibleLayer})(e); };
   const h = [...document.querySelectorAll("h1")].filter(shown).filter(e => e.textContent.trim().length > 3)[0];
   if (!h) return { headline: null };
   const hr = h.getBoundingClientRect(), hs = getComputedStyle(h), text = h.innerText.trim().replace(/\\s+/g, " ");
@@ -221,7 +276,7 @@ const FIRST_SCREEN = `(() => {
   const pictures = [];
   for (const e of document.querySelectorAll("body *")) { if (e.contains(h) || h.contains(e)) continue; const r = e.getBoundingClientRect(), a = area(r); if (a < 0.07 * vw * vh || !shown(e)) continue;
     const tag = e.tagName.toLowerCase(), s = getComputedStyle(e);
-    if (["img", "video", "canvas", "picture", "svg"].includes(tag) || /url\\(/.test(s.backgroundImage)) pictures.push({ r, a, e }); }
+    if (["img", "video", "canvas", "model-viewer", "spline-viewer", "picture", "svg"].includes(tag) || /url\\(/.test(s.backgroundImage)) pictures.push({ r, a, e }); }
   const v = pictures.sort((x, y) => y.a - x.a)[0] || null, hx = (hr.left + hr.right) / 2;
   let split = false, textOver = false;
   if (v) { const vx = (v.r.left + v.r.right) / 2, overlapY = Math.min(v.r.bottom, hr.bottom) - Math.max(v.r.top, hr.top);
@@ -303,6 +358,7 @@ const say = (kind, name, text) => { if (kind === "FAIL") failed++; lines.push(`$
 const list = (a, n = 4) => a.slice(0, n).join("; ") + (a.length > n ? `; and ${a.length - n} more` : "");
 
 try {
+  await preparePage();
   const VIEWS = [["desktop", 1440, 900, 1, false], ["tablet", 768, 1024, 1, false], ["phone", 390, 844, 2, true]];
   for (const [name, width, height, scale, mobile] of VIEWS) {
     await cdp("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: scale, mobile });
@@ -321,12 +377,14 @@ try {
   // Rendering
   const errs = [...new Set([...D.errors, ...T.errors, ...P.errors])];
   say(errs.length ? "FAIL" : "PASS", "console errors", errs.length ? `${errs.length}: ${list(errs, 2)}` : "none on load at any width");
-  const broken = [...new Set([...D.broken, ...P.broken])];
-  if (broken.length) say("FAIL", "broken images", list(broken));
+  const missingImages = [...new Set([...D.broken, ...P.broken])];
+  if (missingImages.length) say("FAIL", "broken images", list(missingImages));
   const wide = [["phone", P], ["tablet", T], ["desktop", D]].filter(([, v]) => v.overflow);
   say(wide.length ? "FAIL" : "PASS", "fits the screen", wide.length ? wide.map(([n, v]) => `${n} (${v.width}px) scrolls sideways by ${v.overflowBy}px`).join("; ") : "no sideways scroll at 390, 768 or 1440");
   const low = [...new Set([...D.low, ...P.low])];
-  say(low.length ? "FAIL" : "PASS", "text contrast", low.length ? `${low.length} text${low.length > 1 ? "s" : ""} under 4.5:1 (3:1 for large text): ${list(low)}` : `${D.checked} texts checked` + (D.skipped ? `, ${D.skipped} over an image or gradient not checked` : ""));
+  const deferred = (D.deferred?.length || 0) + (P.deferred?.length || 0);
+  if (deferred) say("NOTE", "scene contrast", deferred + " initially transparent desktop/phone text samples. Inspect their actual contrast and focus in the later frames marked reviewContrast. Visibility alone does not establish contrast.");
+  say(low.length ? "FAIL" : deferred ? "NOTE" : "PASS", "text contrast", low.length ? `${low.length} text${low.length > 1 ? "s" : ""} under 4.5:1 (3:1 for large text): ${list(low)}` : `${D.checked} texts checked` + (D.skipped ? `, ${D.skipped} over an image or gradient not checked` : ""));
   const unnamed = [...new Set([...D.buttons, ...D.fields])];
   say(unnamed.length ? "FAIL" : "PASS", "names and labels", unnamed.length ? `${unnamed.length} control${unnamed.length > 1 ? "s" : ""} with no accessible name or label: ${list(unnamed, 3)}` : "every button, link and field has one");
   say(P.smallCount ? "NOTE" : "PASS", "touch targets", P.smallCount ? `${P.smallCount} control${P.smallCount > 1 ? "s" : ""} under 24px tall at phone width (aim for 44px): ${list(P.small)}` : "no control under 24px tall at phone width");
@@ -461,7 +519,7 @@ try {
         say(dominant ? "PASS" : "FAIL", "showpiece: first screen", dominant ? (pic >= SHOW_PICTURE ? `a ${S.picture.kind} covers ${pic}% of the first screen` : `the title spans ${S.widestLine}% of the width`) : `nothing dominates the first screen: the largest picture covers ${pic}% of it and the widest line of the title spans ${S.widestLine}% of the width. Let the art, the film or the object fill the screen (${SHOW_PICTURE}% or more), or set the title across the full width (${SHOW_LINE}% or more).`);
         say(S.words <= SHOW_WORDS ? "PASS" : "FAIL", "showpiece: words", S.words <= SHOW_WORDS ? `${S.words} words on the first screen` : `${S.words} words on the first screen (limit ${SHOW_WORDS}). The first screen of a showpiece shows the thing; the explaining comes further down.`);
         say(S.screens >= SHOW_SCREENS ? "PASS" : "FAIL", "showpiece: scenes", S.screens >= SHOW_SCREENS ? `the page runs to ${S.screens} screens` : `the page is ${S.screens} screens long. A showpiece unfolds: four in five of those measured run to ${SHOW_SCREENS} screens or more, with a median of 7. Give each thing worth seeing a screen of its own, as the Scenes line of the brief lists them. Do not pad.`);
-        say(S.moves.length ? "PASS" : "FAIL", "showpiece: motion", S.moves.length ? S.moves.join(", ") : "nothing on the page moves: no animation, no film, no canvas, no scroll scene. A showpiece has at least one authored moment. Build one that serves the concept, and switch it off under prefers-reduced-motion.");
+        say(S.moves.length ? "NOTE" : "FAIL", "showpiece: motion", S.moves.length ? S.moves.join(", ") + ". Verify the movement and its alternative by using the page." : "No motion signal detected. Check the actual trigger. A showpiece has at least one authored moment. Build one that serves the concept, and switch it off under prefers-reduced-motion.");
       }
       say(I.mixed.length ? "FAIL" : "PASS", "icon sizes", I.mixed.length ? I.mixed.slice(0, 2).map((g) => `icons beside ${g.text}px text come in ${g.sizes.length} sizes (${g.sizes.join(", ")}px)`).join("; ") + ". One text size takes one icon size." : "one icon size for each text size");
     }
@@ -496,7 +554,7 @@ try {
   // Color, from the desktop capture
   // Pictures on the first screen, so a photograph in natural color is not mistaken for a tinted interface
   await evaluate('scrollTo({ top: 0, left: 0, behavior: "instant" })'); await sleep(200);
-  const pictures = await evaluate(`[...document.querySelectorAll("body *")].filter(e => { const r = e.getBoundingClientRect(); if (r.width < 40 || r.height < 40 || r.top >= innerHeight || r.bottom <= 0) return false; const t = e.tagName.toLowerCase(); return ["img", "video", "canvas", "picture"].includes(t) || /url\\(/.test(getComputedStyle(e).backgroundImage); }).map(e => { const r = e.getBoundingClientRect(); return { x: Math.max(0, r.left), y: Math.max(0, r.top), width: Math.min(innerWidth, r.right) - Math.max(0, r.left), height: Math.min(innerHeight, r.bottom) - Math.max(0, r.top) }; })`);
+  const pictures = await evaluate(`[...document.querySelectorAll("body *")].filter(e => { const r = e.getBoundingClientRect(); if (r.width < 40 || r.height < 40 || r.top >= innerHeight || r.bottom <= 0 || !(${visibleLayer})(e)) return false; const t = e.tagName.toLowerCase(); return ["img", "video", "canvas", "model-viewer", "spline-viewer", "picture"].includes(t) || /url\\(/.test(getComputedStyle(e).backgroundImage); }).map(e => { const r = e.getBoundingClientRect(); return { x: Math.max(0, r.left), y: Math.max(0, r.top), width: Math.min(innerWidth, r.right) - Math.max(0, r.left), height: Math.min(innerHeight, r.bottom) - Math.max(0, r.top) }; })`);
   out.pictures = pictures || [];
   // A drawing in hatched, engraved or woodcut linework: sharp light-dark jumps inside the picture, on a flat ground.
   // A photograph of leaves or film grain jumps as often, but it runs to its own edges, so the ground test leaves it out.
@@ -515,6 +573,7 @@ try {
   say(m.tinted > 10 ? "FAIL" : "PASS", "one-hue wash", m.tinted > 10 ? `${m.tinted}% of the first screen is gray that leans ${top ? top.name : "toward a hue"} (limit 10%${m.naturalPicturesLeftOut ? ", photographs in natural color left out" : ""}). Make the neutrals gray, and give any picture printed in the accent's ink its own colors or black and white.` : `${m.neutral}% neutral, ${m.tinted}% tinted gray, ${m.colored}% color on the first screen` + (m.naturalPicturesLeftOut ? `, leaving out ${m.naturalPicturesLeftOut} picture${m.naturalPicturesLeftOut > 1 ? "s" : ""} in natural color` : ""));
   if (m.colored > 25) say("NOTE", "color area", `${m.colored}% of the first screen is plain color. A field of flat color is a sound choice. Check that it is one field with black or white on it, and that the page around it stays neutral.`);
 
+  if (flag("--motion")) out.motion = await reviewMotion({ views: VIEWS, cdp, evaluate, load, shot, events: () => events, sleep, say, block, widths: out.widths });
   await writeFile(join(outDir, "report.json"), JSON.stringify(out, null, 1));
   if (flag("--json")) console.log(JSON.stringify(out));
   else {
@@ -524,5 +583,5 @@ try {
     console.log(`\nCaptures and report.json are in ${outDir}`);
     console.log(`${failed ? failed + " FAIL. Fix these and run it again." : "No FAIL."} Now open desktop.png and phone-full.png and go through the checks in section 7 with your own eyes. This script cannot judge whether the page was designed.`);
   }
-} finally { try { ws.close(); } catch {} await cleanup(); }
+} catch (error) { console.error(error.message); broken = true; } finally { await cleanup(); }
 process.exit(broken ? 2 : failed ? 1 : 0);

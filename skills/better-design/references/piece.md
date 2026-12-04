@@ -72,10 +72,11 @@ So the failure of a piece is not ugliness. It is furniture: a header, a title, a
 
 ## Pictures that change
 
-A piece usually needs a picture that responds: a dessert that takes on the chosen flavor, a figure that wears the chosen length, a poster whose plates move. One flat picture with controls beside it that do not change it is the commonest failure.
+For depth or motion, follow `motion.md` and `rendering.md`. Keep meaningful choices available when the enhancement fails. A piece usually needs a picture that responds to the chosen state. A flat picture that never changes while controls beside it change is a common failure.
 
-- Build the object from layers, one for each thing a choice can change. Generate or draw every layer in the same view, at the same scale and under the same light, with a transparent ground, so they register when stacked.
+- For a layered picture, build the object from layers, one for each thing a choice can change. Generate or draw every layer in the same view, at the same scale and under the same light, with a transparent ground, so they register when stacked.
 - Or draw it in SVG or on a canvas, when its parts are simple enough to draw well. Geometry, type, pattern and flat color draw well. Faces, hands, animals and food do not: generate those.
+- For true changes of view, use consistent rendered poses or geometry.
 - Check every combination a person can reach, not only the opening one. A layer that floats, clips or changes scale is a broken piece.
 - Say at hand-over which pictures were generated.
 

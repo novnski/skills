@@ -12,12 +12,12 @@ Register: expression.
 |---|---|---|
 | Software | The real interface doing its job, at a size where it can be read | An abstract illustration, or a tilted screenshot too small to read |
 | A physical product | The product itself, large and whole, from more than one angle | A mood image with the product somewhere in it |
-| A service where people are hired (a clinic, a firm, a studio, a trade) | The people, the work they have done, how it goes and what it costs | Effects and animation |
+| A service where people are hired (a clinic, a firm, a studio, a trade) | The people, the work they have done, how it goes and what it costs | An effect that delays the practical answer |
 | A place people go (a cafe, a shop, a hotel, a gym) | Photographs of the place, what it offers, the hours and the address | Anything that delays the hours and the address |
 
-Shader effects, 3D scenes, dark pages and glowing accents belong to subjects that are themselves technical. A bakery gets photographs and good type.
+Depth, lighting and movement can suit any field. Decide from the brief and the experience they give this visitor. See `motion.md` when the request or the idea calls for them. Keep practical information easy to reach.
 
-When no photographs were supplied, do not fill the gap with a drawing for decoration. Software still shows its interface. A product gets one stand-in photograph, named at hand-over. A place or a service shows a drawing that explains, and the facts people came for (prices, hours, the address, who does the work) move up to the first screen.
+When no photographs were supplied, do not fill the gap with a drawing for decoration. Software still shows its interface. Show a product accurately and identify any stand-in at handover. For a place or service show the work in a useful drawing, render or demonstration. Bring the facts that decide a visit forward.
 
 **How the first screen is arranged.** A generated landing page opens the same way almost every time: a small uppercase label, a two-line headline that ends in a full stop, a button beside a text link, and a picture on the right. Measured in November 2026 on 38 well-known sites and 9 generated test pages:
 

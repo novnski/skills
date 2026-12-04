@@ -1,10 +1,10 @@
 ---
 name: better-design
-description: "Use for any work that changes what a person sees in an interface: building, restyling, redesigning or reviewing a website, landing page, web or mobile app screen, dashboard, form, component or design system. Also use when asked to make something look better, more professional, more polished, more original, or less generic and AI-made, or to fix hierarchy, spacing, typography, color, responsiveness or dark mode. Provides a method for choosing a direction that fits the subject, a craft floor for type, color, layout, states, content and accessibility, and a visual review to run before handing over."
+description: "Use for any work that changes what a person sees in an interface: building, restyling, redesigning or reviewing a website, landing page, web or mobile app screen, dashboard, form, component or design system. Also use when asked to make something look better, more professional, more polished, more original, or less generic and AI-made, or to fix hierarchy, spacing, typography, color, responsiveness or dark mode. Covers 3D web design, interactive models, animated heroes, scroll-driven scenes and motion when requested or when they suit the work. Provides a method for choosing a direction that fits the subject, a craft floor for type, color, layout, states, content and accessibility, and a visual review to run before handing over."
 license: MIT
 metadata:
   author: novnski
-  version: "1.14.0"
+  version: "1.15.0"
 ---
 
 # Better Design
@@ -40,6 +40,8 @@ Before deciding anything, find out what is already decided:
 Existing brand and system constraints outrank every preference in this skill. A supplied mockup or reference is the brief: match its spacing, sizes and colors closely before adding ideas of your own. Use the project's stack and conventions. For a standalone page with no stack given, plain HTML and CSS is enough.
 
 ## 3. Write the brief
+
+**Consider depth and motion before settling the layout.** Honor explicit 3D, interaction, motion and stillness requests. On open briefs, including a single sentence, use your own taste. Imagine what someone could discover, do or feel through a change of view, material or time. Take that idea as far as it deserves, wherever it belongs on the page. Keep the stronger still when movement adds little. No register, layout list or word count decides whether to use 3D. For an invented moving subject, explore different mechanisms and consequences before committing to the object or naming it. Choose by what the visitor discovers. For requested or promising motion, including reviews, read `references/motion.md` now and use `references/rendering.md` for implementation. This applies to small changes too, within their scope.
 
 For new work, write the brief before any code, and save it as a file: the project's design record, `.interface-design/system.md` unless the project already keeps one elsewhere. In an interactive session, show it to the user as well. Writing it down is what makes it binding. A brief kept in your head gets replaced by the default without anyone noticing, including you. Keep the Register line and the Accent line each as one line with one word on it (`Register: showpiece`, `Accent: blue`). The scripts read them: `look.mjs` to decide which checks apply, and `check.mjs` to compare the accent on the page with the one the brief selected.
 
@@ -85,8 +87,8 @@ Moment:     (showpiece and piece) the one authored thing nobody expects from thi
             of site: what the visitor does and what happens
 Object:     (piece only) the one thing the person acts on, what it shows before they
             touch it, and what each action changes on it
-Picture:    what the first screen shows of the subject (the interface, a photograph, a drawing
-            that explains; none only on a utility page) and what it shows that the words cannot
+Picture:    what the first screen shows that words cannot (none allowed on utility). Where depth
+            or motion matters, give the reason, trigger, change, resting view and fallback here or in Moment
 Shape:      the corner character (sharp, balanced or soft), why it suits this audience,
             and the one button shape
 Rules:      three to five concrete rules the chosen direction imposes on layout, type and color
@@ -141,10 +143,10 @@ A direction may call for more than an accent: a page flooded with one color, or 
 - One main action, carried by one control. How a visitor moves around the page is part of the design and yours to decide: where the name sits, whether there is a bar at all, what it holds and where, and how the page ends. A thin strip with the name at the left and one line at the right closed 15 of 15 test pages. A bar across the top with the name at the left and a few links beside it is what a build makes when nothing was decided: 26 of 29 test pages had it. Write yours on the Default line, then decide this page's with the rest of the first screen. A section linked from the navigation is not linked again a few lines lower.
 - No band of facts under the first screen. A row of three or four short facts in a strip (figures, a label over each value, capitals with ornaments between) sat under the first screen of 10 of this skill's 16 test pages and of none of 32 well-known sites. It is a stats bar, and with the words moving it would be a marquee. A fact goes where it is used: the one or two that decide a visit (when, where, how much) as a plain line in the first screen, the price beside the buy button, the hours beside the address. The rest is cut.
 
-**The Picture line.** With no photograph to hand, a model generates a picture, and most often a drawing in an old print style: an engraved dog, an etched shopfront, a woodcut tool. It appeared on about two thirds of this skill's test pages, whatever the subject, usually as decoration beside the headline. So decide what the picture is for:
+**The Picture line.** Show the subject in the medium that serves it. A directed render, film or working spatial scene can do the job of the stills below. A physical subject can move freely. Keep the surrounding interface usable. Respect a supplied look and keep real products accurate.
 
 - Software shows its interface, built in HTML at a size that can be read. No mascot, animal or scene beside it.
-- A product has to be seen. With no photograph supplied, one plain generated photograph stands in, and hand-over says it must be replaced.
+- A product has to be seen. With no approved asset, make the most truthful stand-in available and identify what needs verification or replacement at handover.
 - A place or a service uses real photographs when they are supplied. With none, the first screen shows what it works on or how to find it, as a drawing that explains something a visitor needs and words cannot give. It does not invent photographs of the premises or the staff, and hand-over says which real photographs would help and where they would go.
 - A drawing explains something a visitor needs. It is never decoration, and never an engraving, etching, woodcut or pen-and-ink scene unless the Look line is supplied and asks for it, or the brand already uses that style.
 - "None" is the answer on a utility page. Outside utility the first screen shows the subject, not only names it, and `check.mjs` fails a Picture line that says none there. The page below the first screen is designed as well, and the Concept line says where: five reviewers who had not seen these pages before each found that the design stopped at the first screen, with the same ruled price list and the same form under every one. An empty space is still never filled with a prop built from HTML.
@@ -306,24 +308,23 @@ These hold for every register. Details for specific kinds of interface are in `r
 - No icon and no number sits in a small box of its own. A tinted or bordered tile around an icon adds nothing to it, and a number in a tile is a number pretending to be an icon. Controls, a person's initials, a count after its words and the steps of a form's progress bar are not marks and keep their shape.
 - One icon family at one stroke weight. One icon size for each text size: 16px beside text up to 14px, 20px beside 16 to 18px text, 24px beside anything larger. Center each icon on its line of text, leave a gap of about half its width, and give it the text's own color unless it shows a status. An icon in a tile beside two lines of text is centered on the two lines. Icons support labels and rarely replace them.
 - Use the images the user supplied. Never reference an image URL you have not confirmed resolves; invented stock-photo URLs ship as broken images.
-- With no pictures supplied, follow the brief's Picture line: the built interface for software; one plain stand-in photograph for a product that has to be seen; for a place or a service, a drawing that explains. Only a utility page goes without. A precise SVG or CSS drawing is for a diagram, chart, map, pattern or mark.
-- A generated picture is a stand-in, never decoration. Use one only where the Picture line calls for it, in the plainest truthful medium, and say at hand-over that it was generated and has to be replaced. Do not generate people presented as real customers or staff, logos, or fake screenshots of the product.
-- SVG and CSS are for geometry: diagrams, charts, marks, patterns, linework. A scene of people, animals or objects assembled from SVG shapes reads as clip art. Use a real or generated image for a picture, or use no picture.
+- With no pictures supplied, follow the Picture line, including its choice of depth or motion. For geometry, diagrams, masks and responsive linework, precise SVG or CSS may be enough.
+- Identify generated assets and any invented product details at handover. Never fabricate evidence, customer or staff identities, endorsements or screenshots of the product.
+- For a change of viewpoint, preserve volume, occlusion and material. Do not warp one flat picture to invent unseen sides. A scene assembled from unrelated flat shapes reads as clip art.
 - A picture keeps its own colors or is black and white. Do not print an illustration or photograph in the accent's ink: it spreads that hue over a large part of the screen.
 - Skip filler graphics: abstract blobs, gradient orbs, generic isometric scenes, floating 3D shapes.
 - Give every image dimensions or an `aspect-ratio`, `object-fit`, alt text, and lazy loading below the fold.
 
 ### Motion
-
-- Motion shows cause and effect, keeps continuity between states, or directs attention once. If removing an animation loses no information, remove it.
+- Interface motion clarifies cause, continuity or attention. In artwork or an interactive subject, discovery, expression and play can also earn movement. The timings below govern interface feedback.
 - Decide by how often it is seen. Something used hundreds of times a day, or triggered from the keyboard, does not animate. Something seen occasionally gets a short transition. Only what is seen rarely has room for more.
 - 100–200ms for hover, press and toggles. 200–350ms for panels, dialogs and page elements. Leaving is faster than entering. Ease out for things arriving and leaving, ease in-out for things moving across the screen, linear only for continuous progress. Never ease in.
 - Never `transition: all`. Name the properties. Nothing appears from `scale(0)`.
-- Animate `transform` and `opacity`. Animating layout properties stutters.
-- In expressive work, one orchestrated moment (a staged entrance for the first screen) beats a fade-up on every section. Do not hide content until an animation runs, and do not take over scrolling.
+- Prefer `transform` and `opacity` for moving interface elements. Avoid repeated layout. Direct the subject in its own medium.
+- Decide where movement matters most. Keep content available without animation and preserve native scrolling.
 - No bounce or overshoot unless playfulness is in the brief. Nothing loops beside text someone is reading.
 - Honor `prefers-reduced-motion`.
-- The full decision order, durations and details: `references/interaction.md`.
+- See `references/interaction.md` for controls and `references/motion.md` for directed movement, depth and spatial interaction.
 
 ### Accessibility and robustness
 
@@ -413,7 +414,7 @@ Counted by `look.mjs` in the Look step, from the rendered page:
 | Showpiece: share of the first screen covered by its largest picture or film (or the title spanning 70% of the width) | 60% or more |
 | Showpiece: words on the first screen | 80 at most |
 | Showpiece: length of the page | 4 screens or more |
-| Showpiece: things that move (an animation, a film, a canvas, a scroll scene) | 1 or more |
+| Showpiece: signs of motion (confirm the actual movement by hand) | 1 or more |
 | Gray that leans toward one hue, as a share of the first screen | 10% or less |
 
 Counted by hand. Write the numbers in the design record:
@@ -441,7 +442,7 @@ Do not hand over interface work you have not looked at.
    node <this skill's folder>/scripts/look.mjs <project folder or URL>
    ```
 
-   It needs no packages, only a Chromium-based browser on the machine. If it cannot find one, capture the page with whatever the environment offers and run `scripts/palette.mjs` on the desktop capture.
+   For moving or spatial work add `--motion`. Inspect the forward, reverse, reduced and failed-enhancement captures. Exercise the actual input and record costs, fallback and limitations as described in `references/motion.md`. A detected canvas or timeline proves only its presence. The script needs Node 18 or later and recent Chromium, no packages. If unavailable, capture with another browser and run `scripts/palette.mjs` on the desktop capture.
 2. Capture what the script does not: the dark theme and the key states (a dialog open, an empty list, an error), where they exist. Let entrance animations finish before capturing, then open each capture and confirm it shows what you meant it to.
 3. Look at each capture as a stranger would, and go through the checks below.
 4. Fix what fails, capture again, and repeat until a pass finds nothing. Expect at least one round of fixes. A first render that needs nothing is rare.
@@ -471,21 +472,19 @@ For new work, finish the design record that holds the brief. Add a `Review` sect
 
 ## 8. Hand over
 
-Tell the user, briefly:
-
 - The direction in two or three lines: what the Default was and what you chose in its place.
 - Where the design record is.
 - Assumptions made in place of answers.
-- Placeholders that need real material (images, logos, testimonials, figures), and which images were generated.
+- Placeholders, generated assets and any permissions or real material still needed. For motion or 3D, say what actually renders, how to try it, what it costs to load and what happens when unavailable.
 - What was looked at and at which sizes, and anything not verified.
 - What the check and look scripts reported, including any FAIL or NOTE left in place and why.
 
 ## References
-
 - `references/requests.md`: reading the request: what it fixes, when it supplies the look, and what to decide when it is short. Read before the first line of the brief.
 - `references/briefs.md`: one test question for each line of the brief. Read after writing a brief.
 - `references/piece.md`: the object, the furniture to leave out, the first frame and pictures that change, for a game, a kiosk, a configurator or any piece. Read before a piece brief.
 - `references/ui-sdk.md`: UI SDK, the default source of behavior for a web front-end: when it applies, how to load it, and what stays with this skill. Read before the first control.
+- `references/motion.md` and `references/rendering.md`: decide and direct depth or motion, then choose assets, implement, optimize and verify. Read for requested or self-selected spatial and moving work.
 - `references/showpiece.md`: concept, scenes, the authored moment and motion for a game, film, festival, exhibition or launch page. Read before a showpiece brief.
 - `references/page-types.md`: what quality and failure look like for landing pages, product UI, forms, long-form content, tables and charts, commerce, portfolios, mobile screens and single components. Read the matching section before designing.
 - `references/patterns.md`: the full list of generic patterns, grouped by structure, color and effects, type, components, content and motion. Read before building and again in the review.
@@ -496,5 +495,5 @@ Tell the user, briefly:
 - `references/tokens.md`: token layers with example CSS for color, light and dark themes, spacing, radius, elevation, motion and focus. Read when setting up or extending a design system.
 - `references/reasoning.md`: why the common decisions about surfaces, borders, shadows, inputs, focus, buttons, navigation, overlays, cards and tables work. Read when a value needs adapting or a decision is unclear.
 - `scripts/check.mjs`: counts the limits of section 7 in a project's source and prints PASS or FAIL for each. Run it in the Count step. With `--letters` it prints the five letters a request deals for its typefaces.
-- `scripts/look.mjs`: opens the page in a browser, captures it at three widths and checks the rendered result, including the first-screen layout and the small habits (it loads `scripts/habits.mjs`). Run it in the Look step.
+- `scripts/look.mjs`: capture and check three widths. With `--motion` its helper `scripts/motion.mjs` also records motion and fallback evidence.
 - `scripts/palette.mjs`: measures from a screenshot how much of a screen is neutral, tinted and colored. `look.mjs` runs it for you; use it directly on captures made another way.

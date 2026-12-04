@@ -1,0 +1,64 @@
+# Directing depth and motion
+
+Read this when a request calls for 3D, film, scroll choreography, a motion reference or an interactive scene, or when you think one could improve the work. For routine control feedback use `interaction.md`. For concrete build steps and resources see [Rendering and delivery](rendering.md).
+
+## Make the call
+
+**When asked**, keep the promise in the visitor's terms. “Looks three-dimensional” can be a still. “Moves as I scroll” must follow the visitor in both directions. “Let me turn it over and change the finish” needs those views and choices. A request for real geometry, a named engine or a supplied motion reference binds. If you cannot deliver a requested capability, explain the gap. Never present a tilted screenshot as a working model.
+
+**When the direction is open**, decide for yourself, even on a one-line prompt. Imagine the strongest still. Now imagine what the eye, hand or camera could discover over time. What becomes more legible, desirable, surprising, playful or emotionally right for this particular subject? Consider an ambitious spatial idea when it fits. Give it enough space and time to work. If the still has more force or the movement would slow the visitor down, keep the still. An everyday tool can need spatial inspection. A spectacular commission can live entirely in typography. No register, keyword, word count or quota decides this.
+
+Make the call before composing the directions. If you invent the moving subject, challenge your first idea for what it does before designing three treatments of it (see `requests.md`). Keep an explicit request in all viable directions. On open work let the medium follow the idea. Reconsider after seeing the result. Keep the reason in the existing Picture or Moment line when it matters. Before polishing the opening, design a later moment that answers a different visitor question. Show a consequence at a useful scale, in context, or through direct action. A second camera angle alone can leave the question unanswered. Keep a hero-only commission within scope.
+
+**Test taste by substitution.** Could a different subject be dropped into the same spin, glowing object, pinned camera ride or pointer effect? Find a movement with a cause in this subject, change where it happens, or remove it. Depth can belong inside an explanation halfway down the page. A hero is one opportunity among many. If the visitor would remember only the effect, revisit the idea.
+
+## Work from a reference without inheriting a template
+
+1. Watch the whole reference once at normal speed. For a local recording, use its transcript for intent and sample frames around every change, more densely during transitions. Separate what you can see from guesses about the engine. A recording of an interactive page is a film.
+2. At each significant beat note the trigger, what holds still, the focal point's location and size relative to the viewport, what passes in front, what becomes readable and where the action remains reachable. Distinguish time, pointer, drag and scroll. Check the return journey. Record only the beats the new subject needs.
+3. Decide which relationships to keep. Use a supplied design faithfully. For inspiration, borrow the principle and invent the content, framing, timing and assets for the brief. Never redistribute a library prompt, source or artwork without permission.
+4. Compose a finished still at the hardest pose with real headline, controls and narrow crop. Then compose the landing pose. For a moving hero, separate the background plate, subject, shadow or foreground mask as needed. Keep live text and actions in the DOM. Check readable space along the entire path, including when the font loads.
+5. Build one transition in the real layout. Compare it with the still. Fix art, scale, reading order and the handoff to the next section before adding effects. Carry a strong idea into the rest of the page without repeating the trick.
+
+## Choose the least costly medium that preserves the idea
+
+| What the person can see or do | Start here | Change course when |
+| --- | --- | --- |
+| One decisive viewpoint | Art-directed photo, illustration or offline render | A hidden surface, transition or choice matters |
+| Shallow depth, shifting occlusion, responsive type | Separate planes, CSS transforms, SVG masks or a vector state machine | A turn reveals a side that was never drawn |
+| A directed shot with difficult light, fur, fluid or glass | Film with a still from the same shot | The visitor needs precise reversible control |
+| A bounded path through known views | Seekable short film, sparse registered poses or a window of decoded frames | Seeking lags, decoded memory grows, or options multiply |
+| Independent viewpoints, materials, assembly, simulation or play | A real model viewer or a custom live scene | The useful views turn out to be fixed, or a smaller hybrid gives the same result |
+
+Combine media selectively. A single live part can sit in a photographed environment. A shader may be the subject itself. A handful of stills may deliver exact interaction better than a long clip. Match the project stack. Check what tools and assets are actually available before promising generation. One capable agent can direct, make, integrate and judge the assets. No particular subscription is required.
+
+## Direct the shot
+
+- **Position.** Block the silhouette at phone size. Decide what the visitor sees first and what is deliberately outside the frame. Allow for the whole motion envelope, including enlarged text, notches and short landscape screens. Change framing, path or staging on narrow screens. Shrinking everything together rarely works.
+- **Depth.** Establish scale and a stable point of attention. Use overlap, perspective, changing highlights, contact and cast shadows consistently. Match horizon, lens, light direction, softness, grain and exposure across layers. Check the easiest-to-fake edge against both light and dark. The art keeps its own colors.
+- **Material.** A bevel catches light. Roughness controls how sharply it reflects. A curved polished surface needs something interesting to reflect. Light the important contour first. Check the unlit silhouette and grayscale values before adding bloom, blur or particles.
+- **Mechanics.** Put pivots at actual joints. Preserve thickness, proportions and registration. Let weight affect acceleration and settling. When the subject moves between sections, keep one continuous instance or match the last and first poses exactly. A moving shadow must agree with the object. Do not stretch a flat cutout to simulate an unseen side.
+- **Time.** Decide who owns it. Direct manipulation follows input immediately. For a directed shot, hold the important view long enough to read. Choose stillness around it. Let an entrance start from a presentable frame. No compulsory intro, scrolling takeover or waiting for animation before the first action works.
+
+## Make failure uneventful
+
+Start with readable HTML, a correctly sized still and a working primary action. Keep them until a real enhanced frame has painted. Restore them on load, decode, context or playback failure. Preserve choices, focus and scroll position. On missing geometry give equivalent views and text for essential details. Hide controls that genuinely cannot work in the fallback. Decorative media ignores pointers and assistive technology. Meaningful state and instructions have accessible names and DOM equivalents.
+
+Keep native scroll, zoom, deep links and back navigation. Reserve vertical touch travel for the page. Give meaningful drags a keyboard and single-pointer alternative such as named views, a slider or step controls. Do not depend on hover, sound or device tilt. Keep focus visible through pinned scenes. Moving content must never cover the active control. No surprise audio. Caption meaningful speech and convey essential visual information in text.
+
+Check reduced motion **before** requesting optional assets and listen for changes. Stop travel, parallax, autoplay, inertia and long pinned distances. Show a good still or ordered views with the same information and immediate user-controlled changes. A CSS duration reset alone leaves script loops running. Offer pause, stop or hide for persistent automatic movement alongside content, especially beyond five seconds. Respect pause after returning to the tab. Avoid flashing. Prefer a quiet path under data saving or weak rendering, with deliberate opt-in where useful. Never assume that a phone implies low capability.
+
+## Verify the experience
+
+Run `node <skill>/scripts/look.mjs <folder-or-url> --motion --out <review-folder>` with a recent Chromium and Node 18 or later. This also runs the ordinary checks. It allows the browser's graphics backend. Open the images, including the in-between frames. A canvas, animation declaration or sticky box is only a signal.
+
+- `report.json` has `motion` entries for desktop and an emulated touch phone. Each has filenames, actual scroll positions, canvas sizes, video times, encoded bytes on completed requests at the end of the initial load wait and across the sample, the five largest completed requests and diagnostics. Normal samples travel down the document and back. A further 320 × 568 touch run samples different intermediate stops where fixed controls can cover text. Two independent reloads test reduced motion and a failure simulation. The latter denies common film/model URLs and WebGL canvas contexts in the page. Inspect blocked paths. Add a quoted `'--motion-block=*/frames/*'` with your own URL pattern for sequences or unusual file names. Repeat for other assets. Keep a separate poster outside the blocked set. Exercise worker, WebGPU and embed failures separately. Expected failures in the simulation are reported for review. A context probe indicates availability only. For initially transparent text, inspect the later captures marked `reviewContrast` against the actual background. The helper flags text it could not find opaque at a sampled stop. Verify missed custom triggers separately.
+- **Exercise the real trigger.** Capture rest, transition, result and return, plus the hardest pose at both widths. For a timed shot watch playback, including its seam. For drag, try two genuinely different angles and the equivalent keyboard and touch actions. For scroll, reverse quickly, stop midway, reload there, resize and follow a deep link. Stop between the planned beats, including on a short phone. At rest, keep the relevant copy readable. Avoid leaving it half faded or under pinned controls. Reserve the whole control footprint, including focus and wrapping, or move it into flow. Check identity, continuity, contrast and the next action. Document scroll samples miss short, nested, timed and input-driven scenes. Save separate evidence for them.
+- **Measure.** Compare cold normal and reduced transfers. Record the largest asset, when the still and usable scene appear, and the cost that matters during interaction, such as missed frames, seek delay or drawing-buffer pixels. Check idle and offscreen work. Trim or simplify and measure again where costly. The helper disables the browser cache for its samples. Its totals exclude unfinished requests and say nothing about GPU time, decoded memory or field performance.
+- **Record.** In Review save the route chosen, asset origins, fallback result, timings or sizes with test conditions, input steps and capture paths. Identify simulated devices, untested browsers, stand-ins and limitations at handover. If WebGL was unavailable, verify live rendering separately before claiming it works. A software render can prove appearance and interaction only.
+
+## References to study by question
+
+- How does a subject persist while copy changes? Compare MotionSites' [scroll film](https://www.motionsites.ai/lesson/build-scroll-animated-website-with-ai), [pointer tracking](https://www.motionsites.ai/lesson/cursor-tracking-website-with-motionsites) and [actual model](https://www.motionsites.ai/lesson/build-3d-scroll-animated-website-with-ai). The [gallery](https://www.motionsites.ai/3d-websites) shows previews. Respect its [terms](https://www.motionsites.ai/terms).
+- How little has to be live? Study the illustrated model, flat scenery and photography in [De Bijenkorf](https://dogstudio.co/cases/de-bijenkorf/). For spatial explanation inside ordinary reading, try [Mechanical Watch](https://ciechanow.ski/mechanical-watch/). For expressive motion with a literary subject see [David Whyte](https://immersive-g.com/projects/david-whyte-experience/).
+- What must remain operable? See W3C on [drag alternatives](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html), [automatic motion](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) and [interaction animation](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html).
