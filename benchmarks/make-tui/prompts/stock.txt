@@ -1,0 +1,1 @@
+Build a CLI that compares two warehouse stock counts by SKU. Show additions, removals and quantity changes, with a JSON option for scripts.

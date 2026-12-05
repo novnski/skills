@@ -1,0 +1,1 @@
+Rebuild Discord for my terminal. I want it to feel like Discord when I switch servers, browse channels, catch up on pings and reply to people. Give me a CLI for scripts too.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make TUI"
+  short_description: "Build standalone CLIs and interactive terminal apps"
+  default_prompt: "Use $make-tui to turn this project into a scriptable CLI with an optional keyboard-driven terminal interface."

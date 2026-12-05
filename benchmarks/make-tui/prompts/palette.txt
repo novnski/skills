@@ -1,0 +1,1 @@
+Make a terminal color palette editor for developers. Let me adjust colors, check the text contrast of a pair and export CSS variables.

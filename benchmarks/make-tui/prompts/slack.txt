@@ -1,0 +1,1 @@
+Rebuild Slack for my terminal. I want it to feel like Slack when I catch up on mentions, switch channels or DMs, and reply in a thread. Give me a CLI for scripts too.

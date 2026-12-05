@@ -1,0 +1,1 @@
+Build a read-only terminal inbox for a folder of .eml files. I need to search messages, read the full email and keep a local list of follow-ups.

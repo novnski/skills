@@ -9,6 +9,7 @@ Open-source skills by [novnski](https://github.com/novnski) for Codex, Claude Co
 | Package | What it does | Explore |
 | --- | --- | --- |
 | [`better-design`](skills/better-design) | Designs and reviews websites, desktop and mobile apps, dashboards, navigation, Liquid Glass and interactive 3D. | [Skill guide](https://better-design-skill.novnski.chatgpt.site/) · [Example gallery](https://better-design-skill.novnski.chatgpt.site/examples/) |
+| [`make-tui`](skills/make-tui) | Builds standalone CLIs and interactive terminal apps, including tools for existing websites, APIs and projects. | [Skill guide](https://make-tui-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-tui-skill.novnski.chatgpt.site/) |
 
 ## Install
 
@@ -103,6 +104,26 @@ The [color guide](skills/better-design/references/color.md) discourages repeated
 After running `look.mjs` on website studies, use `node skills/better-design/scripts/structure.mjs review-a review-b --out comparison.html` to compare screenshots and approximate structure at desktop and phone sizes. Keep the HTML beside its review folders. When there is no other work to compare against, the skill includes [six examples of repeated structure](skills/better-design/references/repetition.png) for the final review. The sketches suppress names, imagery and color so repeated composition is easier to see.
 
 The checks sample a rendered state and flag likely problems. They cannot decide whether navigation belongs, a screen feels distinctive, an interaction works end to end or an app is accessible. Inspect actual states and test real journeys. Independent builds can still converge on the same idea. Compare across a set when prior examples are available.
+
+## Make TUI
+
+[![Six terminal apps made with Make TUI, including an aquarium, drum machine, mini golf, Slack and Discord clients, and a mechanical orrery](.github/assets/make-tui-examples.jpg)](https://make-tui-skill.novnski.chatgpt.site/)
+
+[Browse the terminal projects](https://make-tui-skill.novnski.chatgpt.site/), [try the drum machine](https://make-tui-skill.novnski.chatgpt.site/projects/beat/?tab=play) or [read the guide](https://make-tui-skill.novnski.chatgpt.site/guide/).
+
+Give the agent a task, a website URL, an installed app or a source project. Ask for a scriptable command, an interactive terminal interface, or both. The skill helps the agent find a usable backend, design commands and keyboard interactions, and check the result through the real entry point. Website support depends on the interfaces and access available.
+
+```sh
+npx skills@latest add novnski/skills --skill make-tui
+```
+
+Try “Make a CLI for this project so I can export jobs as JSON” or “Build a terminal browser for my archive and let me use the same selections from scripts.”
+
+The [terminal component guide](skills/make-tui/references/components.md) adapts Better Design to the character grid. It covers focus, layout, color, wording, compact states and visual review. The [visual review](skills/make-tui/references/visual-review.md), [illustrated comparison](skills/make-tui/references/comparison.png) and [finishing guide](skills/make-tui/references/finish.md) show how to compare working designs without losing useful controls. For an open brief, Make TUI can develop alternatives from the task alone, critique the rendered results and check the revised design against the original interaction. Its optional [comparison helper](skills/make-tui/scripts/compare.py) assembles matched PNG or terminal captures in an offline HTML file. Make TUI works independently.
+
+The [multilingual text guide](skills/make-tui/references/text.md) covers input, editing, terminal widths, mixed writing directions and exact readback. The [text fixture helper](skills/make-tui/scripts/text_cases.py) supplies portable examples and checks exact UTF-8 results. The [editor journey generator](skills/make-tui/scripts/text_journeys.py) turns a working interaction into 17 input, resize and deletion checks. For familiar app recreations, the [adapter guide](skills/make-tui/references/adapters.md) covers navigation and product identity. The separate [benchmark prompts](benchmarks/make-tui) include offline Slack and Discord exercises.
+
+The skill works across stacks. Its [TypeScript guide](skills/make-tui/references/tui-sdk.md) covers Vercel Labs tui and optional native builds. The optional [terminal replay helper](skills/make-tui/references/verification.md) uses Python 3.9+ and modern tmux on Unix. Projects can use their own test tools.
 
 ## Repository layout
 

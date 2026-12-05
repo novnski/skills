@@ -1,0 +1,1 @@
+Make a CLI for hikers that reads a GPX track and prints a useful elevation profile, distance and total ascent. Include a JSON option.

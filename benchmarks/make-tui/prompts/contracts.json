@@ -1,0 +1,10 @@
+{
+  "golf": "Launch ./run. Include at least three original playable holes. Keyboard only must work. Document a repeatable way to finish the first hole in RUN.md.",
+  "tank": "Launch ./run TANK, where TANK is a local save path that may not exist yet. Keyboard only must work. Document saving and reopening.",
+  "mail": "Launch ./run FOLDER STATE, where STATE is a separate local path for saved follow-ups. Work offline with disposable synthetic messages only. Keyboard only must work.",
+  "palette": "Launch ./run OUTPUT.css. Support at least four opaque sRGB colors, exact hex entry and a visible WCAG contrast ratio. Write on explicit export. Keyboard only must work.",
+  "stock": "Run ./run BEFORE.csv AFTER.csv [--json]. Both UTF-8 files have header sku,name,quantity with whole nonnegative counts. Keep source files unchanged. Document duplicate handling.",
+  "trail": "Run ./run FILE.gpx [--json]. Support GPX 1.1 tracks, multiple segments, metric units. Document the distance and ascent conventions. Use synthetic offline tracks.",
+  "slack": "Use the provided local slack HTTP service documented at {SERVICE_DOC}. This loopback fixture is permitted. Start your own disposable default server from there. Support ./run URL for the keyboard TUI, ./run URL rooms --json, ./run URL history ROOM --json, and ./run URL send ROOM TEXT [--reply MESSAGE] --json. Use service IDs. JSON lists or objects must expose the relevant records and IDs. Failed commands exit nonzero. Use the service for real reads and writes. No production connection, voice calling or full feature parity required.",
+  "discord": "Use the provided local discord HTTP service documented at {SERVICE_DOC}. This loopback fixture is permitted. Start your own disposable default server from there. Support ./run URL for the keyboard TUI, ./run URL rooms --json, ./run URL history ROOM --json, and ./run URL send ROOM TEXT [--reply MESSAGE] --json. Use service IDs. JSON lists or objects must expose the relevant records and IDs. Failed commands exit nonzero. Use the service for real reads and writes. No production connection, voice calling or full feature parity required."
+}
