@@ -1,37 +1,32 @@
 // Opens the built page in a real browser, captures it at three widths, and checks what can only be seen once it
 // is rendered. Prints PASS, FAIL or NOTE for each check. Inspect the captures and exercise the actual routes separately.
 //
-//   node look.mjs <project folder | URL> [--out <folder>] [--motion] [--asked-for-split] [--asked-for-drawing] [--showpiece] [--app] [--probe-bridge] [--json]
+//   node look.mjs <project folder | URL> [--out <folder>] [--motion] [--app] [--probe-bridge] [--json]
 //
 //   <project folder>   a static site with index.html: it is served locally for the run
 //   <URL>              a page that is already being served, e.g. http://localhost:5173/
 //   --out              where the captures and report go (default: .interface-design/review in the current folder)
 //   --motion           also sample forward and reverse scroll, reduced motion and failed enhancements (see references/motion.md)
 //   --motion-block=GLOB  also block matching URLs during the failure sample, e.g. '--motion-block=*/frames/*'. Repeatable.
-//   --asked-for-split  the user's brief or mockup asks for text on one side and a picture on the other
-//   --asked-for-drawing  the user asked for illustration, or the brand already uses an engraved or hatched style
-//   --showpiece        check the page as a showpiece; normally read from "Register: showpiece" in .interface-design/*.md
-// A piece (one object the person acts on: a game, a kiosk, a configurator) is read from "Register: piece" in the same
-// record, and its object is the one element marked data-stage. A line `Look: supplied: "<the request's words>"` there
-// says the request names the look, which allows a drawn picture.
+//   --allow-green       reviewed exception for required color or accurate subject matter
+// Historical layout flags are accepted for compatibility. They do not determine composition.
 //   --app              review an app workspace. Also enabled by Surface: app in .interface-design/system.md.
 //   --probe-bridge     separate reload with a simulated WebMCP registration target. Use only to test that integration.
 // Legacy --ui-sdk-ruled-out and --no-agent-bridge with their quoted reasons are accepted and no longer needed.
 //
-// Besides contrast, overflow, focus and console errors, it checks the habits of generated pages: the first-screen
-// layout, dots and badges, lines beside headings, paper props, several controls that lead to one place, arrows on
-// controls, a slogan headline, italic fragments in headings, and icon size and alignment.
+// Structure sketches approximate composition. Review them beside the actual captures.
 // Captures: desktop.png, tablet.png, phone.png (first screen) and desktop-full.png, phone-full.png (whole page).
 // The exit code is 1 when any line is a FAIL, and 2 when no browser could be started or the in-page checks broke.
 // Needs Node 18 or later and any Chromium-based browser: one that Playwright or Puppeteer downloaded, or Chrome,
 // Chromium or Edge. Set CHROME=/path/to/browser to choose one. No packages to install.
 import { spawn, execFileSync } from "node:child_process";
 import { createServer } from "node:http";
-import { readFile, writeFile, mkdir, mkdtemp, rm, readdir, stat } from "node:fs/promises";
+import { readFile, writeFile, mkdir, mkdtemp, rm, readdir, realpath, stat } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir, homedir } from "node:os";
-import { join, extname, normalize, resolve } from "node:path";
-import { measure, pictureTexture } from "./palette.mjs";
+import { join, extname, relative, resolve, sep } from "node:path";
+import { measure, greenReview } from "./palette.mjs";
+import { structure, svg, cues } from "./structure.mjs";
 import { reviewMotion, sendAsset, textKey } from "./motion.mjs";
 import { appSurface, reviewApp, probeBridge, navigationEvidence } from "./app.mjs";
 import { HABITS, visibleLayer } from "./habits.mjs";
@@ -45,58 +40,9 @@ if (block.length && (!flag("--motion") || block.some(pattern => !pattern))) {
   process.exit(2);
 }
 const target = argv.find((a, i) => !a.startsWith("--") && argv[i - 1] !== "--out" && argv[i - 1] !== "--ui-sdk-ruled-out" && argv[i - 1] !== "--no-agent-bridge");
-if (!target) { console.error("usage: node look.mjs <project folder | URL> [--out <folder>] [--motion] [--asked-for-split] [--asked-for-drawing] [--showpiece] [--app] [--probe-bridge] [--json]"); process.exit(2); }
+if (!target) { console.error("usage: node look.mjs <project folder | URL> [--out <folder>] [--motion] [--app] [--probe-bridge] [--json]"); process.exit(2); }
 const outDir = resolve(option("--out") || ".interface-design/review");
-// The register the builder declared in the design record. A showpiece (the page for a game, a film, a festival, an
-// exhibition, a launch) lifts three restraint checks and adds three of its own. A line that lists several registers
-// is the form's placeholder, not a declaration.
-const REGISTERS = ["utility", "between", "expression", "showpiece", "piece"];
-// Showpiece limits, set from 33 expressive real sites (games, studios, launches, festivals, museums). With these
-// limits 22 of the 33 pass the first-screen check, 18 the word count (their menus and cookie notices are counted),
-// 27 the length and 21 the motion check; 6 pass all four and 21 pass three. Together they are a target.
-const SHOW_PICTURE = 60, SHOW_LINE = 70, SHOW_WORDS = 80, SHOW_SCREENS = 4;
-// Limits for habits of section layout, set by measuring 36 well-known real sites
-const SECTION_SAME = 3, CAP_LABELS = 6;
-// A piece (a game, a kiosk, a configurator: one object the person acts on) is declared by "Register: piece". Its object
-// is the one element marked data-stage. The floor is the showpiece floor; the word limit stops the marker being put on
-// the page instead of the object. Ten builds of pieces measured 30% to 69% (median 42%), and all fit on one screen.
-const STAGE_SHARE = 60, STAGE_WORDS = 80;
 const APP = await appSurface(target, flag("--app"));
-if (APP && flag("--showpiece")) {
-  console.error("Choose either a web app workspace or a showpiece page.");
-  process.exit(2);
-}
-// The Look line of the design record. `Look: supplied: "<the request's words>"` says the request names a look (a period,
-// a material, a way of printing or drawing). Without quoted words it counts as open: a bare word is not a switch.
-// The Picture line of the design record, as written. A drawing that explains (a diagram, a labeled drawing, a plan, a map)
-// is what the skill asks of a place or a service with no photographs, so the old-print check must not fail it.
-async function declaredPicture() {
-  if (/^https?:/i.test(target)) return "";
-  const dir = join(resolve(target), ".interface-design");
-  let files = []; try { files = (await readdir(dir)).filter((f) => f.endsWith(".md")).sort(); } catch { return ""; }
-  for (const f of files) { let text = ""; try { text = await readFile(join(dir, f), "utf8"); } catch { continue; }
-    for (const line of text.split(/\r?\n/)) { const m = line.match(/^[\s>*_`#-]{0,6}picture\b[\s*_`:]*(.*)$/i); if (m) return m[1].trim(); } }
-  return "";
-}
-async function declaredLook() {
-  if (/^https?:/i.test(target)) return { supplied: false };
-  const dir = join(resolve(target), ".interface-design");
-  let files = []; try { files = (await readdir(dir)).filter((f) => f.endsWith(".md")).sort(); } catch { return { supplied: false }; }
-  for (const f of files) { let text = ""; try { text = await readFile(join(dir, f), "utf8"); } catch { continue; }
-    for (const line of text.split(/\r?\n/)) { const m = line.match(/^[\s>*_`#-]{0,6}look\b[\s*_`:]*(.*)$/i); if (!m) continue;
-      const q = m[1].match(/supplied\b[^"\u201C]*["\u201C]([^"\u201D]{6,})["\u201D]/i); return q ? { supplied: true, words: q[1].trim() } : { supplied: false, bare: /supplied/i.test(m[1]) }; } }
-  return { supplied: false };
-}
-async function declaredRegister() {
-  if (flag("--showpiece")) return { name: "showpiece", from: "the --showpiece option" };
-  if (/^https?:/i.test(target)) return { name: null, from: null };
-  const dir = join(resolve(target), ".interface-design");
-  let files = []; try { files = (await readdir(dir)).filter((f) => f.endsWith(".md")).sort(); } catch { return { name: null, from: null }; }
-  for (const f of files) { let text = ""; try { text = await readFile(join(dir, f), "utf8"); } catch { continue; }
-    for (const line of text.split(/\r?\n/)) { if (!/register/i.test(line)) continue; const after = line.slice(line.search(/register/i) + 8, line.search(/register/i) + 60).toLowerCase();
-      const named = REGISTERS.filter((r) => new RegExp("\\b" + r + "\\b").test(after)); if (named.length === 1) return { name: named[0], from: ".interface-design/" + f }; } }
-  return { name: null, from: null };
-}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---- find a browser
@@ -125,17 +71,45 @@ if (!browserPath) {
 // ---- serve a folder, or use the URL
 let site = target, server = null;
 if (!/^https?:\/\//.test(target)) {
-  const root = resolve(target);
+  const root = await realpath(target);
   if (!existsSync(join(root, "index.html"))) { console.error(`No index.html in ${root}. Pass the folder that holds the built page, or the URL where it is served.`); process.exit(2); }
   const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
-    ".avif": "image/avif", ".gif": "image/gif", ".json": "application/json", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".otf": "font/otf", ".ico": "image/x-icon", ".mp4": "video/mp4", ".webm": "video/webm", ".glb": "model/gltf-binary", ".gltf": "model/gltf+json", ".wasm": "application/wasm", ".ktx2": "image/ktx2", ".hdr": "image/vnd.radiance", ".exr": "image/x-exr", ".txt": "text/plain" };
+    ".avif": "image/avif", ".gif": "image/gif", ".json": "application/json", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".otf": "font/otf", ".ico": "image/x-icon", ".mp4": "video/mp4", ".webm": "video/webm", ".glb": "model/gltf-binary", ".gltf": "model/gltf+json", ".wasm": "application/wasm", ".ktx2": "image/ktx2", ".hdr": "image/vnd.radiance", ".exr": "image/x-exr", ".wav": "audio/wav", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".ogg": "audio/ogg", ".frag": "text/plain", ".vert": "text/plain", ".glsl": "text/plain", ".txt": "text/plain" };
+  // Keep private notes, the capture directory and sibling trees off the preview.
+  // Check both the path that was requested and the real target of an alias.
+  await mkdir(outDir, { recursive: true });
+  const reviewRoot = await realpath(outDir);
+  if (root === reviewRoot) {
+    console.error("Choose a separate review directory so captures stay private.");
+    process.exit(2);
+  }
+  const reviewedInside = reviewRoot.startsWith(root + sep);
+  const privatePath = (parts) => parts.some(p => p.startsWith(".") || p === "node_modules");
   server = createServer(async (req, res) => {
-    try { let p = decodeURIComponent(new URL(req.url, "http://x").pathname); if (p.endsWith("/")) p += "index.html";
-      const file = normalize(join(root, p)); if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
+    try {
+      if (!["GET", "HEAD"].includes(req.method)) return res.writeHead(405).end();
+      if (req.headers.host !== "127.0.0.1:" + server.address().port) return res.writeHead(403).end();
+      const url = new URL(req.url, "http://localhost");
+      let p = decodeURIComponent(url.pathname);
+      if (privatePath(p.split(/[\\/]/))) return res.writeHead(403).end();
+      if (p.endsWith("/")) p += "index.html";
+      const file = await realpath(join(root, p));
+      const parts = relative(root, file).split(sep);
+      if (!file.startsWith(root + sep) || privatePath(parts) ||
+          (reviewedInside && (file === reviewRoot || file.startsWith(reviewRoot + sep)))) {
+        return res.writeHead(403).end();
+      }
       const info = await stat(file);
-      if (info.isDirectory()) { res.writeHead(302, { location: p + "/" }).end(); return; }
+      if (info.isDirectory()) {
+        const location = "/" + url.pathname.replace(/^\/+/, "") + "/" + url.search;
+        return res.writeHead(302, { location }).end();
+      }
+      if (!info.isFile()) return res.writeHead(404).end();
       await sendAsset(req, res, file, info.size, TYPES[extname(file).toLowerCase()] || "application/octet-stream");
-    } catch { res.writeHead(404).end("not found"); }
+    } catch {
+      if (!res.headersSent) res.writeHead(404);
+      res.end();
+    }
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   site = `http://127.0.0.1:${server.address().port}/`;
@@ -241,7 +215,7 @@ const READABILITY = `(() => {
   const tag = (e) => e.outerHTML.replace(/\\s+/g, " ").slice(0, 60);
   const buttons = [...document.querySelectorAll("button,a[href],[role=button]")].filter(e => e.getClientRects().length && !e.textContent.trim() && !named(e) && !e.querySelector("img[alt]:not([alt='']),svg title")).map(tag);
   const fields = [...document.querySelectorAll("input:not([type=hidden]):not([type=submit]):not([type=button]),select,textarea")].filter(e => e.getClientRects().length && !named(e) && !(e.labels && e.labels.length)).map(tag);
-  return { checked, skipped, ...(stateDependent.length ? { stateDependent } : {}), ...(deferred.length ? { deferred } : {}), low: [...new Set(low)], buttons, fields, broken: [...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.getAttribute("src")) };
+  return { checked, skipped, ...(stateDependent.length ? { stateDependent } : {}), ...(deferred.length ? { deferred } : {}), low: [...new Set(low)], buttons, fields, broken: [...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.currentSrc || i.getAttribute("src")) };
 })()`;
 
 // The shape of the first screen: where the headline sits, what the main visual is and where, and three habits of
@@ -329,11 +303,7 @@ const WORD_GAPS = `(() => {
     if (worst) out.push({ gap: Math.round(worst.gap * 1000) / 1000, words: worst.words.slice(0, 40), px: worst.px, tag: box.tagName.toLowerCase() }); }
   return out.sort((x, y) => x.gap - y.gap).slice(0, 40);
 })()`;
-// Under this share of the type size the words of a heading sit too close. Between the two measured groups (0.168, 0.199).
-const WORD_GAP_MIN = 0.18;
-
 const out = { site, captures: outDir, widths: {} }, lines = []; let failed = 0, broken = false;
-const REG = await declaredRegister(), SHOW = REG.name === "showpiece", PIECE = REG.name === "piece", LOOK = await declaredLook(), PICTURE = await declaredPicture(), EXPLAINS = /(?<!\b(?:no|not|without|never)\b[^.]{0,14})\b(?:diagrams?|label+ed|elevations?|plans?|maps?|charts?|schematics?|blueprints?|cutaways?|exploded views?)\b/i.test(PICTURE); out.register = REG; out.look = LOOK;
 const say = (kind, name, text) => { if (kind === "FAIL") failed++; lines.push(`${kind}  ${name.padEnd(22)} ${text}`); };
 const list = (a, n = 4) => a.slice(0, n).join("; ") + (a.length > n ? `; and ${a.length - n} more` : "");
 
@@ -345,12 +315,27 @@ try {
     await cdp("Emulation.setTouchEmulationEnabled", { enabled: mobile });
     await load();
     await shot(`${name}.png`);
+    const sketch = async suffix => {
+      const view = await evaluate("(" + structure.toString() + ")()");
+      if (!view) throw Error("Could not inspect visible structure");
+      await writeFile(join(outDir, name + suffix + "-structure.svg"), svg(view));
+      return { ...view, cues: cues(view) };
+    };
+    const shapes = !APP && name !== "tablet" ? { opening: await sketch("") } : null;
     const total = await evaluate(`(async () => { const h = () => document.documentElement.scrollHeight; for (let y = 0; y < h(); y += Math.round(innerHeight * 0.6)) { scrollTo({ top: y, left: 0, behavior: "instant" }); await new Promise(r => setTimeout(r, 120)); } scrollTo({ top: 0, left: 0, behavior: "instant" }); await new Promise(r => setTimeout(r, 400)); return h(); })()`);
     if (name !== "tablet") await shot(`${name}-full.png`, { x: 0, y: 0, width, height: total, scale: Math.min(1, 6000 / (total * scale)) });
     const errors = [...new Set(events.map((e) => e.method === "Runtime.exceptionThrown" ? (e.params.exceptionDetails.exception?.description || e.params.exceptionDetails.text)
       : e.method === "Log.entryAdded" && e.params.entry.level === "error" ? e.params.entry.text + " " + (e.params.entry.url || "")
       : e.method === "Runtime.consoleAPICalled" && e.params.type === "error" ? e.params.args.map((a) => a.value ?? a.description ?? "").join(" ") : null).filter(Boolean).map((t) => t.replace(/\s+/g, " ").slice(0, 140)))];
-    out.widths[name] = { width, navigation: await navigationEvidence(cdp, evaluate), ...(await evaluate(LAYOUT(width))), ...(await evaluate(READABILITY)), errors, firstScreen: name === "desktop" ? await evaluate(FIRST_SCREEN) : undefined };
+    if (shapes && total > height + 4) {
+      await evaluate("scrollTo({top:Math.round((document.documentElement.scrollHeight-innerHeight)*0.45),behavior:'instant'})");
+      await sleep(420);
+      await shot(name + "-later.png");
+      shapes.later = await sketch("-later");
+      await evaluate("scrollTo({top:0,behavior:'instant'})");
+      await sleep(300);
+    }
+    out.widths[name] = { width, ...(shapes ? {structure:shapes} : {}), navigation: await navigationEvidence(cdp, evaluate), ...(await evaluate(LAYOUT(width))), ...(await evaluate(READABILITY)), errors, firstScreen: name === "desktop" ? await evaluate(FIRST_SCREEN) : undefined };
   }
   const D = out.widths.desktop, T = out.widths.tablet, P = out.widths.phone;
 
@@ -361,7 +346,7 @@ try {
   // Rendering
   const errs = [...new Set([...D.errors, ...T.errors, ...P.errors])];
   say(errs.length ? "FAIL" : "PASS", "console errors", errs.length ? `${errs.length}: ${list(errs, 2)}` : "none on load at any width");
-  const missingImages = [...new Set([...D.broken, ...P.broken])];
+  const missingImages = [...new Set([...D.broken, ...T.broken, ...P.broken])];
   if (missingImages.length) say("FAIL", "broken images", list(missingImages));
   const wide = [["phone", P], ["tablet", T], ["desktop", D]].filter(([, v]) => v.overflow);
   say(wide.length ? "FAIL" : "PASS", "fits the screen", wide.length ? wide.map(([n, v]) => `${n} (${v.width}px) scrolls sideways by ${v.overflowBy}px`).join("; ") : "no sideways scroll at 390, 768 or 1440");
@@ -371,8 +356,9 @@ try {
   const deferred = (D.deferred?.length || 0) + (P.deferred?.length || 0);
   if (deferred) say("NOTE", "scene contrast", deferred + " initially transparent desktop/phone text samples. Inspect their actual contrast and focus in the later frames marked reviewContrast. Visibility alone does not establish contrast.");
   say(low.length ? "FAIL" : (deferred || conditional) ? "NOTE" : "PASS", "text contrast", low.length ? `${low.length} text${low.length > 1 ? "s" : ""} under 4.5:1 (3:1 for large text): ${list(low)}` : `${D.checked} texts checked` + (D.skipped ? `, ${D.skipped} over an image or gradient not checked` : ""));
-  const unnamed = [...new Set([...D.buttons, ...D.fields])];
-  if (!APP) say(unnamed.length ? "FAIL" : "PASS", "names and labels", unnamed.length ? `${unnamed.length} control${unnamed.length > 1 ? "s" : ""} with no accessible name or label: ${list(unnamed, 3)}` : "every button, link and field has one");
+  const unnamed = Object.entries(out.widths).flatMap(([name, view]) =>
+    [...new Set([...view.buttons, ...view.fields])].map(control => name + " " + control));
+  if (!APP) say(unnamed.length ? "FAIL" : "PASS", "names and labels", unnamed.length ? `${unnamed.length} control${unnamed.length > 1 ? "s" : ""} with no accessible name or label: ${list(unnamed, 3)}` : "no unnamed controls found in the sampled views");
   say(P.smallCount ? "NOTE" : "PASS", "touch targets", P.smallCount ? `${P.smallCount} control${P.smallCount > 1 ? "s" : ""} under 24px tall at phone width (aim for 44px): ${list(P.small)}` : "no control under 24px tall at phone width");
 
   // Keyboard focus
@@ -394,106 +380,27 @@ try {
   else say("NOTE", "keyboard focus", "Tab reached nothing; check that the page has focusable controls");
 
   if (!APP) {
-    // First screen
-    const F = D.firstScreen;
-    if (!F || !F.headline) say("NOTE", "first screen", "no h1 is visible on the first screen at 1440 wide");
-    else {
-      if (F.card) say("NOTE", "card over the picture", `a small card ("${F.card}") is laid over the main picture. If it stands in for the product, show the real interface at a size that can be read.`);
-      if (F.split && (SHOW || PIECE)) say("PASS", "first-screen layout", `${F.split} (allowed in a ${REG.name})`);
-      else if (F.split) say(flag("--asked-for-split") ? "NOTE" : "FAIL", "first-screen layout", `${F.split}: the arrangement every generated page opens with` + (flag("--asked-for-split") ? " (allowed: the brief asks for it)." : ". Build the arrangement on the brief's First screen line. If the user's own brief or mockup asks for this split, run again with --asked-for-split."));
-      else say("PASS", "first-screen layout", F.textOver ? "the headline sits over the picture" : F.picture ? "headline and picture are stacked" : "type and interface, no large picture");
-      if (/[.!]$/.test(F.headline) && F.headline.split(" ").length <= 7) say("NOTE", "headline", `"${F.headline}" is a short line ending in a full stop, the shape generated pages favor. 29 of 38 well-known sites end theirs without one, and most say plainly what the product is.`);
-      say(F.decorativePicture ? "FAIL" : "PASS", "picture on a work screen", F.decorativePicture ? `"${F.decorativePicture}" sits on a screen that has a data table. A work screen carries no illustration: take it out. If it is something the person works with (a product photo, a map of real routes, a document), mark it up as a <figure> with a caption.` : "none");
-      if (SHOW || PIECE) say("PASS", "headline size", `${F.px}px (no limit in a ${REG.name})`);
-      else say(F.px > 96 ? "FAIL" : "PASS", "headline size", F.px > 96 ? `${F.px}px at 1440 wide (limit 96px). Of 28 well-known sites measured, none set its main headline larger.` : `${F.px}px`);
-      say(F.tracking < -0.06 ? "FAIL" : "PASS", "headline letter spacing", F.tracking < -0.06 ? `${F.tracking}em (no tighter than -0.06em). Letters this close lose their shapes. About -0.02em is usual, and none of 28 well-known sites went past -0.06em.` : `${F.tracking}em`);
-      if (F.uppercase) say("NOTE", "headline case", "the main headline is set in capitals. Of 28 well-known sites measured, none did that.");
-    }
-    if (D.sizes.length > 9) say("NOTE", "sizes on screen", `${D.sizes.length} different text sizes are rendered: ${D.sizes.join(", ")}px`);
-
-    // Small habits across the whole page, at desktop width
+    // Preserve descriptive measurements for comparison tools. There is no preferred shape.
     const H = await evaluate(HABITS); out.habits = H;
-
-    // Words that run together, and the last practical step
-    try { const G = await evaluate(WORD_GAPS), tight = G.filter((g) => g.gap < WORD_GAP_MIN); out.wordGaps = G;
-      if (tight.length) say("FAIL", "words run together", `${tight.length} heading${tight.length > 1 ? "s leave" : " leaves"} too little space between words: ${list(tight.map((g) => `"${g.words}" ${g.gap}em at ${g.px}px`), 3)}. The space between two words in a heading is at least ${WORD_GAP_MIN}em of the type size; under that the words start to read as one ("underthe arch" was 0.159em). Negative letter-spacing comes off the space as well as the letters: ease it on these headings, or add word-spacing, until the space is there.`);
-      else if (G.length) say("PASS", "words run together", `the tightest space between two words in a heading is ${G[0].gap}em ("${G[0].words}")`);
-    } catch (e) { say("NOTE", "words run together", "the word-space check could not run: " + e.message); }
+    for (const [size, view] of [["desktop", D], ["phone", P]]) {
+      const { opposite, edges } = view.structure.opening.cues;
+      if (opposite) say("NOTE", size + " opening", "Small elements sit opposite actions at the top. Compare the whole arrangement with your other work. If the whole arrangement recreates the automatic layout on an open brief, set it aside as the control. Compare two other rendered contenders. Keep required structures.");
+      if (edges.length > 1) say("NOTE", size + " boundaries", edges.length + " wide horizontal edges in view. Check whether the divisions belong to this material or repeat an inherited arrangement.");
+    }
+    say("NOTE", "composition", "Inspect the opening and later captures with their structure sketches. Compare against other directions using structure.mjs. A clean report cannot establish originality.");
+    try {
+      out.wordGaps = await evaluate(WORD_GAPS);
+      if (out.wordGaps?.some(g=>g.gap<0.18)) say("NOTE","word spacing","Inspect tight headings at actual size for words that run together.");
+    } catch (e) { say("NOTE","word spacing","Inspect the rendered words manually."); }
     try { const S = await evaluate(LAST_STEP); out.lastStep = S;
-      const invent = "the real one if the request gives it, else one made up that can belong to no one (a number from a range kept for fiction, such as 01632 960xxx in Britain or 555 0100 to 555 0199 in North America; an address at the business's name on .example), set as if it were real and listed at hand-over";
-      if (S.said) say(S.number ? "PASS" : "FAIL", "phone with no number", S.number ? "the page says to phone and shows a number" : `the page says "${S.said}" and shows no number to call. Put a number on the page and link it with tel: ${invent}.`);
-      if (S.holes.length) say("FAIL", "empty contact detail", `${list(S.holes, 4)}. An empty slot leaves the visitor with a control that goes nowhere. Fill it: ${invent}. A form with no server to send to opens an email to that address (mailto:) with what the visitor typed.`);
-      if (S.notes.length) say("FAIL", "note to the owner", `the visitor can read: ${list(S.notes.map((n) => `"${n}"`), 2)}. That is a sentence for the owner. Take it off the page and say it at hand-over, and make the step work in place of explaining why it does not: ${invent}.`);
+      const contact = "Use verified contact details when supplied. In a demo, label any reserved example clearly, provide a configurable destination or reviewable draft and disclose what still needs connecting.";
+      if (S.said) say(S.number ? "PASS" : "FAIL", "phone with no number", S.number ? "a number is shown; verify the destination" : "The page offers a call without a number. " + contact);
+      if (S.holes.length) say("FAIL", "empty contact detail", list(S.holes, 4) + ". " + contact);
+      if (S.notes.length) say("NOTE", "contact copy", list(S.notes, 2) + ". Keep visitor-facing limitations clear and move private implementation notes to the handoff.");
     } catch (e) { say("NOTE", "last step", "the contact check could not run: " + e.message); }
     // If the in-page checks did not run, say so loudly: a page must never pass because the script broke.
     if (!H || !H.dots) { broken = true; lines.push("ERROR habit checks           the in-page checks did not run on this page. This is a fault in look.mjs or habits.mjs, not in the page: the result below is incomplete."); }
-    const quote = (a, n = 4) => list([...new Set(a)].map((t) => `"${t}"`), n);
-    if (H && H.dots) {
-      say(H.dots.tintedBox.length ? "FAIL" : "PASS", "status shown once", H.dots.tintedBox.length ? `${H.dots.tintedBox.length} label${H.dots.tintedBox.length > 1 ? "s put" : " puts"} a dot inside a tinted chip beside the word (${quote(H.dots.tintedBox, 3)}). Show a status one way: colored text with an icon, a dot with plain text, or a tinted chip with text.` : "no dot inside a tinted chip");
-      const notes = [...new Set([...H.dots.caveat, ...H.chips.caveat])];
-      say(notes.length ? "FAIL" : "PASS", "notes as badges", notes.length ? `${quote(notes)}: a note about the content is dressed as a badge or given a status dot. Write it as a short plain sentence near what it describes, or leave it out.` : "none");
-      if (H.dots.outsideData.length > 3) say("NOTE", "dot labels", `${H.dots.outsideData.length} labels outside rows of data carry a dot (${quote(H.dots.outsideData)}). A dot is for a state that can change; take it off anything that is always the same.`);
-      const beside = [...H.aboveHeadings.map((a) => `"${a.text}" above "${a.heading}" (${a.style})`), ...H.underHeadings.map((a) => `"${a.text}" under "${a.heading}" (${a.style})`)];
-      say(beside.length ? "FAIL" : "PASS", "lines beside headings", beside.length ? `${beside.length}: ${list(beside, 3)}. A heading stands alone. Remove the line, or put what it says into the heading or the sentence after it.` : "no small styled line above or under a heading");
-      const C = H.corners;
-      say(C.firstScreenBoxed ? "FAIL" : "PASS", "boxed first screen", C.firstScreenBoxed ? `the first screen sits inside a rounded card (${C.firstScreenBoxed}px corners). Let it sit on the page, or run the field of color to the edges of the screen.` : "the first screen is not wrapped in a rounded card");
-      if (C.pillButtons && C.otherRounded) say("NOTE", "button shape", `${C.pillButtons} pill button${C.pillButtons > 1 ? "s" : ""} beside ${C.otherRounded} with other corners. The brief's Shape line names one button shape; check these follow it.`);
-      if (C.bigRoundedMax >= 12 && C.pillButtons) say("NOTE", "soft shape", `large containers with ${C.bigRoundedMax}px corners together with pill buttons: the stock shape of a generated page. It is right only if the brief's Shape line chose a round character for this subject.`);
-      const dashShort = [...new Set([...H.dashes.inHeadings, ...H.dashes.inShortText])], dense = H.dashes.total >= 5 && H.dashes.total / Math.max(1, H.dashes.chars) > 1 / 600;
-      say(dashShort.length || dense ? "FAIL" : "PASS", "long dashes", dashShort.length ? `in headings, labels or buttons: ${quote(dashShort, 3)}. Use a comma, a colon or two sentences.` : dense ? `${H.dashes.total} in ${H.dashes.chars} characters of text. One or two on a page is ordinary; this many reads as generated.` : `${H.dashes.total} on the page`);
-      const P = H.props;
-      if (P) {
-        const tiltTop = P.tilted.filter((t) => t.top), tiltLow = P.tilted.filter((t) => !t.top), deg = (list) => quote(list.map((t) => `${t.text}, ${t.degrees} degrees`), 2);
-        say(tiltTop.length ? "FAIL" : "PASS", "tilted block", tiltTop.length ? `${tiltTop.length} block${tiltTop.length > 1 ? "s" : ""} with words on the first screen ${tiltTop.length > 1 ? "are" : "is"} set at an angle (${deg(tiltTop)}): a page dressed as a paper object. None of 38 well-known sites does that. Set it upright in a plain rectangle.` : "nothing with words on the first screen is set at an angle");
-        if (tiltLow.length) say("NOTE", "tilted block", `${tiltLow.length} block${tiltLow.length > 1 ? "s" : ""} with words lower on the page ${tiltLow.length > 1 ? "are" : "is"} set at an angle (${deg(tiltLow)}). 4 of 38 well-known sites have one. Keep it only if the brief asks for it.`);
-        say(P.paper.length ? "FAIL" : "PASS", "paper behind content", P.paper.length ? `squared or dotted paper is drawn behind the first screen (${quote(P.paper, 3)}). One of 38 well-known sites does that. Use a plain background.` : "no squared or dotted paper behind the first screen");
-        say(P.dashed.length ? "FAIL" : "PASS", "dashed rules", P.dashed.length ? `${P.dashed.length} dashed or dotted rule${P.dashed.length > 1 ? "s" : ""} (${quote(P.dashed, 3)}): the perforation of a drawn ticket or receipt. One of 38 well-known sites has any. Use a solid hairline, or space.` : "no dashed or dotted rules");
-        const shortPage = P.toTop && P.screens < 6;
-        say(shortPage ? "FAIL" : "PASS", "back to top", shortPage ? `"${P.toTop}" on a page ${P.screens} screens tall. 11 of 12 generated landing pages carry this link; 2 of 38 well-known sites do, both on very long pages. Remove it.` : P.toTop ? `the page is ${P.screens} screens tall, long enough for one` : "no back-to-top link");
-      }
-      const A = H.acts;
-      if (A) {
-        const groups = A.repeated.map((g) => g.map((x) => `"${x}"`).join(", "));
-        if (groups.length) say("NOTE", "repeated destinations", groups.slice(0,3).join("; ") + ". Keep another route only when it helps a distinct trip or input. Remove redundant nearby actions.");
-        const manyArrows = A.arrowsFirst.length >= 2 || (A.arrowsPage >= 3 && A.arrowsPage * 2 >= A.actionControls);
-        say(manyArrows ? "FAIL" : "PASS", "arrows on controls", manyArrows ? `${A.arrowsFirst.length} control${A.arrowsFirst.length === 1 ? "" : "s"} on the first screen and ${A.arrowsPage} of ${A.actionControls} on the page end in an arrow (${quote(A.arrowsFirst, 4)}). Two or more on a first screen appears on 2 of 39 well-known sites. A button needs no arrow; keep at most one, where it says something: the link leaves the site, or the button moves to the next step.` : `${A.arrowsFirst.length} on the first screen, ${A.arrowsPage} on the page`);
-        if (A.slogan) say("FAIL", "slogan headline", `"${A.slogan}" is a slogan shape and names no kind of product, service or place. Cover the logo: would a stranger know what this is? Say what it is and who or where it is for.`); else say("PASS", "slogan headline", "the main headline is not one of the stock slogan shapes");
-        say(A.italicHeads.length ? "FAIL" : "PASS", "italics in headings", A.italicHeads.length ? `${A.italicHeads.length} heading${A.italicHeads.length > 1 ? "s carry" : " carries"} an italic fragment (${quote(A.italicHeads, 3)}). One of 39 well-known sites does that. Set the whole heading in one style.` : "no heading mixes in an italic fragment");
-        if (A.beside && (SHOW || PIECE)) say("PASS", "beside the headline", `a block shares the headline's row (allowed in a ${REG.name})`);
-        else if (A.beside && !F.split) say("NOTE", "beside the headline", `a block sits beside the main headline ("${A.beside}"). That is yours to decide, from the thing the arrangement was taken from. What it must not become is the split every generated page opens with: text on the left, a picture or a panel on the right.`);
-        else if (!F.split) say("PASS", "beside the headline", "the main headline has its row to itself");
-        const I = A.icons, offMany = I.off.length >= 3 && I.off.length > 0.2 * I.inline;
-        say(offMany ? "FAIL" : "PASS", "icon alignment", offMany ? `${I.off.length} of ${I.inline} icons sit more than 2.5px off the middle of the text beside them (${quote(I.off, 4)}). Center each icon on its line of text.` : `${I.inline} icons beside text, ${I.off.length} off the line`);
-        const Z = H.sections;
-        if (Z) {
-          if (PIECE && Z.strip) say("PASS", "facts strip", `a status line sits by the object ("${Z.strip.slice(0, 60)}"): allowed in a piece, where a score, a price or a total docks beside it`);
-          else say(Z.strip ? "FAIL" : "PASS", "facts strip", Z.strip ? `a band of short facts sits directly under the first screen ("${Z.strip}"). It is a stats bar, the same on every generated page, and most of what it holds is not what the visitor came for. Put the one or two facts that decide a visit (when, where, how much) in the first screen as a plain line, move the rest to the section they belong to, and delete what is left.` : "no band of facts under the first screen");
-          const side = Z.sideBySide.length, headed = side + Z.centered + Z.above, same = side >= SECTION_SAME && side * 2 > headed;
-          say(same ? "FAIL" : "PASS", "section layout", same ? `${side} of ${headed} sections put the heading on the left and the content on the right (${quote(Z.sideBySide, 4)}). One arrangement repeated down the page is a template. Keep it for at most ${SECTION_SAME - 1}, and give the others their own: heading above, centered, or no heading where the content speaks for itself.` : `${side} of ${headed} sections put the heading on the left with the content on the right`);
-          say(Z.boxedMarks.length ? "FAIL" : "PASS", "boxed marks", Z.boxedMarks.length ? `${Z.boxedMarks.length} ${Z.boxedMarks.length > 1 ? "marks each sit" : "mark sits"} in a small tinted or bordered box (${list([...new Set(Z.boxedMarks)], 4)}). A number in a box is a number pretending to be an icon, and a frame adds nothing to an icon. Take the box away: a step is numbered in plain text, and an icon stands beside its label.` : "no number or icon is set in a box of its own");
-          say(Z.padded >= 3 ? "FAIL" : "PASS", "numbered markers", Z.padded >= 3 ? `${Z.padded} markers are written 01, 02, 03. None of 32 well-known sites carries three or more. Number real steps 1, 2, 3 in plain text, and number nothing else.` : `${Z.padded} zero-padded markers`);
-          say(Z.figs.length ? "FAIL" : "PASS", "figure captions", Z.figs.length ? `${quote(Z.figs, 3)}: a caption numbered like a plate in a manual, which none of 32 well-known sites does. Say what the picture shows.` : "no picture is captioned as a numbered figure");
-          say(Z.capLabels.length > CAP_LABELS ? "FAIL" : "PASS", "capital labels", Z.capLabels.length > CAP_LABELS ? `${Z.capLabels.length} small labels are set in spaced capitals (${quote(Z.capLabels, 5)}); the limit is ${CAP_LABELS}. Spaced capitals on every small line are a costume. Write labels in ordinary letters and keep capitals for the few that are truly headings of columns.` : `${Z.capLabels.length} small labels in spaced capitals`);
-        }
-        if (PIECE) { const T = H.stage || { count: 0 }, label = "piece: the object";
-          if (!T.count) say("FAIL", label, "the design record says this is a piece, and no element is marked data-stage. Put that attribute on the one element that is the object: the thing the person acts on. See references/piece.md.");
-          else if (T.count > 1) say("FAIL", label, `${T.count} elements are marked data-stage. A piece has one object: mark that element only.`);
-          else if (T.words > STAGE_WORDS) say("FAIL", label, `the element marked data-stage holds ${T.words} words of text (limit ${STAGE_WORDS}). That is the page, not the object. Mark the object itself, and let it take the screen.`);
-          else if (T.share < STAGE_SHARE) say("FAIL", label, `the object covers ${T.share}% of the first screen (floor ${STAGE_SHARE}%). At that size it is one panel of a product screen. Take out the header band, the page title and the box around it, let the object fill the screen, and put the controls on it or in one dock along an edge.`);
-          else if (!T.spansX && !T.spansY) say("FAIL", label, `the object covers ${T.share}% of the first screen but sits inside margins on every side. It runs from one edge of the screen to the opposite edge: left to right, or top to bottom.`);
-          else say("PASS", label, `the object covers ${T.share}% of the first screen and runs ${T.spansX && T.spansY ? "to every edge" : T.spansX ? "from the left edge to the right" : "from the top edge to the bottom"}`);
-        }
-        if (SHOW && H.show) { const S = H.show, pic = S.picture ? S.picture.share : 0, dominant = pic >= SHOW_PICTURE || S.widestLine >= SHOW_LINE;
-          say(dominant ? "PASS" : "FAIL", "showpiece: first screen", dominant ? (pic >= SHOW_PICTURE ? `a ${S.picture.kind} covers ${pic}% of the first screen` : `the title spans ${S.widestLine}% of the width`) : `nothing dominates the first screen: the largest picture covers ${pic}% of it and the widest line of the title spans ${S.widestLine}% of the width. Let the art, the film or the object fill the screen (${SHOW_PICTURE}% or more), or set the title across the full width (${SHOW_LINE}% or more).`);
-          say(S.words <= SHOW_WORDS ? "PASS" : "FAIL", "showpiece: words", S.words <= SHOW_WORDS ? `${S.words} words on the first screen` : `${S.words} words on the first screen (limit ${SHOW_WORDS}). The first screen of a showpiece shows the thing; the explaining comes further down.`);
-          say(S.screens >= SHOW_SCREENS ? "PASS" : "FAIL", "showpiece: scenes", S.screens >= SHOW_SCREENS ? `the page runs to ${S.screens} screens` : `the page is ${S.screens} screens long. A showpiece unfolds: four in five of those measured run to ${SHOW_SCREENS} screens or more, with a median of 7. Give each thing worth seeing a screen of its own, as the Scenes line of the brief lists them. Do not pad.`);
-          say(S.moves.length ? "NOTE" : "FAIL", "showpiece: motion", S.moves.length ? S.moves.join(", ") + ". Verify the movement and its alternative by using the page." : "No motion signal detected. Check the actual trigger. A showpiece has at least one authored moment. Build one that serves the concept, and switch it off under prefers-reduced-motion.");
-        }
-        say(I.mixed.length ? "FAIL" : "PASS", "icon sizes", I.mixed.length ? I.mixed.slice(0, 2).map((g) => `icons beside ${g.text}px text come in ${g.sizes.length} sizes (${g.sizes.join(", ")}px)`).join("; ") + ". One text size takes one icon size." : "one icon size for each text size");
-      }
-    }
   }
-
   // Controls that do nothing: a button outside a form, or a link whose address is "#", empty, missing or a fragment
   // with no target, that has no inline handler and no click, pointer or key listener on it or on any ancestor up to
   // the window. A page whose framework listens at the root passes, because the script cannot tell there.
@@ -539,33 +446,44 @@ try {
     await evaluate('scrollTo({ top: 0, left: 0, behavior: "instant" })'); await sleep(200);
     const pictures = await evaluate(`[...document.querySelectorAll("body *")].filter(e => { const r = e.getBoundingClientRect(); if (r.width < 40 || r.height < 40 || r.top >= innerHeight || r.bottom <= 0 || !(${visibleLayer})(e)) return false; const t = e.tagName.toLowerCase(); return ["img", "video", "canvas", "model-viewer", "spline-viewer", "picture"].includes(t) || /url\\(/.test(getComputedStyle(e).backgroundImage); }).map(e => { const r = e.getBoundingClientRect(); return { x: Math.max(0, r.left), y: Math.max(0, r.top), width: Math.min(innerWidth, r.right) - Math.max(0, r.left), height: Math.min(innerHeight, r.bottom) - Math.max(0, r.top) }; })`);
     out.pictures = pictures || [];
-    // A drawing in hatched, engraved or woodcut linework: sharp light-dark jumps inside the picture, on a flat ground.
-    // A photograph of leaves or film grain jumps as often, but it runs to its own edges, so the ground test leaves it out.
-    const HATCHED = 5, GROUND = 45, drawn = out.pictures.filter((r) => r.width * r.height >= 0.03 * 1440 * 900 && r.width * r.height < 0.9 * 1440 * 900).map((r) => ({ ...r, ...pictureTexture(join(outDir, "desktop.png"), r) })).filter((r) => r.edges >= HATCHED && r.ground >= GROUND);
-    out.hatchedPictures = drawn;
-    const stageRect = PIECE && out.habits && out.habits.stage && out.habits.stage.rect, inStage = (r) => stageRect && r.x >= stageRect.x - 2 && r.y >= stageRect.y - 2 && r.x + r.width <= stageRect.x + stageRect.width + 2 && r.y + r.height <= stageRect.y + stageRect.height + 2;
-    const loose = drawn.filter((r) => !inStage(r));
-    if (drawn.length && !loose.length) say("PASS", "old-print drawing", `${drawn.length} drawn picture${drawn.length > 1 ? "s are" : " is"} part of the piece's object`);
-    else if (drawn.length && LOOK.supplied) say("NOTE", "old-print drawing", `${drawn.length} picture${drawn.length > 1 ? "s" : ""} on the first screen ${drawn.length > 1 ? "are" : "is"} drawn in hatched or engraved linework. Allowed: the design record says the request supplies the look ("${LOOK.words.slice(0, 120)}"). Repeat those words at hand-over.`);
-    else if (drawn.length && EXPLAINS) say("NOTE", "old-print drawing", `${drawn.length} picture${drawn.length > 1 ? "s" : ""} on the first screen ${drawn.length > 1 ? "are" : "is"} drawn in fine linework. Allowed: the Picture line calls it a drawing that explains ("${PICTURE.slice(0, 110)}"). It has to carry labels that name what it shows. An engraving set beside the headline for decoration is still out.`);
-    else if (drawn.length) say(flag("--asked-for-drawing") ? "NOTE" : "FAIL", "old-print drawing", `${drawn.length} picture${drawn.length > 1 ? "s" : ""} on the first screen ${drawn.length > 1 ? "are" : "is"} drawn in hatched or engraved linework` + (flag("--asked-for-drawing") ? " (allowed: the user asked for illustration)." : `. That is the picture a generated page reaches for. Follow the brief's Picture line: the interface for software, a plain photograph for a product, a drawing that explains (with its labels) for a place or service without photographs. If the user asked for illustration or the brand uses this style, run again with --asked-for-drawing.`));
-    else say("PASS", "old-print drawing", "no hatched or engraved drawing on the first screen");
     const m = measure(join(outDir, "desktop.png"), { pictures: pictures || [] });
     out.palette = m;
-    const top = [...m.families].sort((a, b) => b.tinted - a.tinted)[0];
-    say(m.tinted > 10 ? "FAIL" : "PASS", "one-hue wash", m.tinted > 10 ? `${m.tinted}% of the first screen is gray that leans ${top ? top.name : "toward a hue"} (limit 10%${m.naturalPicturesLeftOut ? ", photographs in natural color left out" : ""}). Make the neutrals gray, and give any picture printed in the accent's ink its own colors or black and white.` : `${m.neutral}% neutral, ${m.tinted}% tinted gray, ${m.colored}% color on the first screen` + (m.naturalPicturesLeftOut ? `, leaving out ${m.naturalPicturesLeftOut} picture${m.naturalPicturesLeftOut > 1 ? "s" : ""} in natural color` : ""));
-    if (m.colored > 25) say("NOTE", "color area", `${m.colored}% of the first screen is plain color. A field of flat color is a sound choice. Check that it is one field with black or white on it, and that the page around it stays neutral.`);
   }
 
   if (flag("--motion")) out.motion = await reviewMotion({ views: VIEWS, cdp, evaluate, load, shot, events: () => events, sleep, say, block, widths: out.widths });
+  // Check actual art as well as CSS. Use the largest visible share across scenes.
+  const frames = new Set(["desktop.png", "phone.png"]);
+  if (!APP) for (const size of ["desktop", "phone"]) {
+    if (out.widths[size].structure.later) frames.add(size + "-later.png");
+  }
+  for (const sample of out.motion || []) for (const frame of sample.frames || []) {
+    if (frame.file && sample.mode === "normal") frames.add(frame.file);
+  }
+  out.sceneColors = [...frames].map(file => {
+    const palette = measure(join(outDir, file));
+    return { file, ...greenReview(palette), families: palette.families };
+  });
+  const green = out.sceneColors.filter(s => s.review).sort((a,b) => b.share-a.share)[0];
+  if (green) {
+    const exception = flag("--allow-green");
+    // One chapter can contain a real forest or other naturally green subject.
+    // Flag that for inspection without forcing an entire scene to be recolored.
+    const openingCast = out.sceneColors.some(s => /^(desktop|phone)\.png$/.test(s.file) && s.review);
+    say(APP || exception || !openingCast ? "NOTE" : "FAIL", "scene color review",
+      green.file + " has " + green.share + "% green or teal, including artwork. " +
+      (exception ? "Keep the reason for the reviewed exception in the design record." :
+      "Inspect the image. Correct a default cast. For required colors, accurate subjects or a false positive, document the reason and rerun with --allow-green."));
+  } else {
+    say("NOTE", "scene color review", "Inspect the visible palette across scenes and projects, including artwork. See sceneColors in the report.");
+  }
   if (flag("--probe-bridge")) out.bridgeProbe = await probeBridge({ cdp, load, evaluate, say });
-  if (APP) out.findings = lines;
+  out.findings = lines;
   await writeFile(join(outDir, "report.json"), JSON.stringify(out, null, 1));
   if (flag("--json")) console.log(JSON.stringify(out));
   else {
     console.log(`better-design look: ${target}`);
     if (APP) console.log("Web application review (" + APP + ")");
-    else console.log(`register: ${REG.name ? `${REG.name} (from ${REG.from})` : "not declared, so the page is checked as an ordinary page. A showpiece or a piece is declared by a line \"Register: showpiece\" or \"Register: piece\" in .interface-design/"}\n`);
+    else console.log("Website review. Judge the composition in the captures.");
     console.log(lines.join("\n"));
     console.log(`\nCaptures and report.json are in ${outDir}`);
     console.log(`${failed ? failed + " FAIL. Fix these and run it again." : "No FAIL."} Inspect the captures and verify the actual workflow. This script cannot judge whether the page was designed.`);

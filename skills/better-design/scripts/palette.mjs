@@ -107,25 +107,26 @@ export function pictureTexture(file, rect) {
   return { edges: pairs ? Math.round((1000 * jumps) / pairs) / 10 : 0, ground };
 }
 
-function report(m) {
-  const lines = [`${m.image}  ${m.size}`, `  neutral ${m.neutral}%   tinted ${m.tinted}%   colored ${m.colored}%`];
-  if (m.families.length) lines.push("  hues: " + m.families.map((f) => `${f.name} ${f.all}% (tinted ${f.tinted}, colored ${f.colored})`).join("; "));
-  const top = [...m.families].sort((a, b) => b.tinted - a.tinted)[0];
-  if (m.tinted > 10 && top) lines.push(`  FAIL   ${m.tinted}% of this image is gray that leans toward a hue, mostly ${top.name} (limit 10%). That is a one-hue wash.`,
-    "         Find what carries it: neutral tokens above 0.01 chroma, a tinted panel or section, or an illustration printed in the accent's ink.",
-    "         Make the neutrals gray, and give pictures their own colors or black and white. A full-color photograph is the one exception.");
-  else lines.push(`  PASS   the grays are gray (tinted share ${m.tinted}%, limit 10%).`);
-  if (m.colored > 25) lines.push(`  NOTE   ${m.colored}% of this image is plain color. That is right only if the brief's Palette line names a flooded field or the`, "         screen is mostly pictures.");
-  const strong = m.families.filter((f) => f.colored >= 1).map((f) => f.name);
-  if (strong.length) lines.push(`  hues with real color on screen: ${strong.join(", ")}. Each one should be named on the Palette line, be a status color, or belong to a picture.`);
-  return lines.join("\n");
+// Include all pixels here. A cast in a full-bleed photo can dominate a neutral UI.
+// This broad signal needs visual review, especially near hue boundaries.
+export function greenReview(m) {
+  const share = Math.round(10 * m.families.filter(f => f.name === "green" || f.name === "teal")
+    .reduce((sum, f) => sum + f.all, 0)) / 10;
+  return { share, review: share >= 30 };
 }
 
-if (process.argv[1] && process.argv[1].endsWith("palette.mjs")) {
-  const args = process.argv.slice(2), json = args.includes("--json"), files = args.filter((a) => a !== "--json");
+function report(m) {
+  const colors = m.families.map(f => f.name + " " + f.all + "%").join(", ");
+  const signal = greenReview(m);
+  return [m.image + " (" + m.size + ")", "  Visible colors including artwork: " + (colors || "neutral"),
+    "  " + (signal.review ? "REVIEW" : "INFO") + "  Green and teal " + signal.share + "%. Inspect the whole scene and its source."].join("\n");
+}
+
+if (process.argv[1]?.endsWith("palette.mjs")) {
+  const args = process.argv.slice(2), json = args.includes("--json"), files = args.filter(a => a !== "--json");
   if (!files.length) { console.error("usage: node palette.mjs [--json] <screenshot.png> [...]"); process.exit(2); }
-  let failed = false;
-  for (const f of files) { const m = measure(f); if (m.tinted > 10) failed = true; console.log(json ? JSON.stringify(m) : report(m)); }
-  if (!json) console.log("\nFor scale: of the first screens of 32 well-known product and brand sites, 20 had under 5% tinted. Tinted is the share to keep low. How much is plainly colored is the design's own decision.");
-  process.exit(failed ? 1 : 0);
+  for (const file of files) {
+    const m = measure(file);
+    console.log(json ? JSON.stringify({ ...m, green: greenReview(m) }) : report(m));
+  }
 }

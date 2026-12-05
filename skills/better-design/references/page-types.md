@@ -1,54 +1,18 @@
-# By Kind of Interface
+# Questions by task
 
-Use the route in `SKILL.md` that fits the surface. This file adds what quality looks like, and what usually goes wrong, for common kinds of interface. Read the section that matches the task. Many projects combine several.
+Use these for coverage. Invent the composition independently.
 
-## Marketing and landing pages
+## Public sites
 
-Register: expression.
+What is worth experiencing here? What must someone know before they act? Make the identity, material and next useful step understandable together. Where facts matter, keep costs, availability, location, terms and contact routes easy to find. Verify actual links and forms. Publish only supportable claims. With sparse source material, invest in something meaningful to show. Decide whether photography, illustration, interaction, language or another medium serves it best.
 
-**What to show depends on what is being sold.** Decide this before the layout.
-
-| The subject is | Lead with | Not with |
-|---|---|---|
-| Software | The real interface doing its job, at a size where it can be read | An abstract illustration, or a tilted screenshot too small to read |
-| A physical product | The product itself, large and whole, from more than one angle | A mood image with the product somewhere in it |
-| A service where people are hired (a clinic, a firm, a studio, a trade) | The people, the work they have done, how it goes and what it costs | An effect that delays the practical answer |
-| A place people go (a cafe, a shop, a hotel, a gym) | Photographs of the place, what it offers, the hours and the address | Anything that delays the hours and the address |
-
-Depth, lighting and movement can suit any field. Decide from the brief and the experience they give this visitor. See `motion.md` when the request or the idea calls for them. Keep practical information easy to reach.
-
-When no photographs were supplied, do not fill the gap with a drawing for decoration. Software still shows its interface. Show a product accurately and identify any stand-in at handover. For a place or service show the work in a useful drawing, render or demonstration. Bring the facts that decide a visit forward.
-
-**How the first screen is arranged.** A generated landing page opens the same way almost every time: a small uppercase label, a two-line headline that ends in a full stop, a button beside a text link, and a picture on the right. Measured in November 2026 on 38 well-known sites and 9 generated test pages:
-
-| First screen | Real sites | Generated pages |
-|---|---|---|
-| Text on the left, picture on the right | 5 of 38 | 8 of 9 |
-| An uppercase or wide-tracked label above the headline | 3 of 38 | 8 of 9 |
-| A headline that ends in a full stop | 9 of 38 | 9 of 9 |
-
-What the 38 real first screens did instead varied: no arrangement was on more than 11 of them. An earlier version of this file listed the arrangements with their counts, and every generated page then came out as one of the listed ones. So the arrangement is not chosen from a stock. It is taken from the subject: from how a real thing in its field is laid out, as the brief's First screen line records. Write the choice on the brief's First screen line, and build that. `scripts/look.mjs` fails a first screen that comes out as the split or carries the uppercase label.
-
-- Build the page from what the visitor needs to know, in the order they need it: what is this, is it for me, why should I believe it, what does it cost, what do I do next. A section exists to answer one of those. Cut sections that answer nothing, and do not follow the stock sequence because it is the sequence.
-- The first screen says what the product is in plain words, shows it, and offers one next step. After five seconds a visitor should be able to say what it does.
-- One primary call to action. A second is fine when it serves a different readiness ("See pricing" beside "Start free").
-- Show the product: the real interface built in HTML and CSS, a real screenshot the user supplied, real output, a working demo. An abstract illustration of productivity shows nothing.
-- Let each section's layout follow its content. A comparison is a table, a process is a sequence, a single claim is a large statement, a quote is a quote. Sections that all share one construction blur together.
-- Explain a few features in depth with a visual each, in place of twelve with an icon each.
-- Proof must be real. With none supplied, leave it out: a page without testimonials beats a page with invented ones.
-- Pricing: plans comparable at a glance, what the price is per, and one plan highlighted only when there is a reason.
-- Decide movement with `navigation.md`. A dedicated navigation surface is optional. Repeat an action at the end only when the reading journey earns it.
-- Section spacing is generous and varies. Text width stays capped however wide the screen.
-- On a phone, the headline fits without shrinking to nothing and the primary action is visible early.
-- Give the largest first-screen image priority (`fetchpriority="high"`) and lazy-load what is below the fold.
+Give the actual largest early media priority when appropriate. Defer expensive offscreen work. Respect keyboard navigation, zoom and the user's motion preferences. Check the opening, a transition, the most practical destination and the way back.
 
 ## Working applications
 
 Use `app-design.md`, `navigation.md` and the relevant platform guide. For dashboards, editors and tables see `data-apps.md`. Application review follows `app-review.md`. A product does not inherit the surrounding site's navigation or promotional composition.
 
 ## Forms and flows
-
-Register: utility.
 
 - One column. Labels above fields. Field width hints at the expected length of the answer.
 - Ask for less. Mark the optional fields when most are required.
@@ -63,8 +27,6 @@ Register: utility.
 
 ## Long-form content: articles, documentation, blogs
 
-Register: utility, or expression for editorial pieces.
-
 - The text column is the design: 60–75 characters wide, 17–20px body, line height 1.6–1.7, generous space between paragraphs.
 - A clear heading hierarchy, with more space above each heading than below it.
 - Links are underlined.
@@ -72,7 +34,7 @@ Register: utility, or expression for editorial pieces.
 - Figures have captions, and some may break out wider than the text column.
 - For documentation, test finding a topic from outside the collection and continuing from a deep link. Choose the routes that the collection size, reading order and lookup habits justify. See `navigation.md`.
 - Wide tables scroll inside their own container on small screens.
-- Pull quotes, drop caps and side notes belong to the editorial register only.
+- Use editorial devices when they improve reading or give the material a fitting voice.
 - Readers expect a dark theme on documentation. Check code blocks in both themes.
 
 ## Tables and charts
@@ -102,8 +64,6 @@ Register: utility, or expression for editorial pieces.
 
 ## Commerce
 
-Register: between.
-
 - The product image is the design: large, consistent in aspect ratio and background, with a gallery and zoom.
 - Product card: image, name, price, one cue for variants. Equal heights, few badges.
 - Product page: price, variant choice and the add-to-cart action high on the page on mobile, with delivery and returns facts near the button.
@@ -113,8 +73,6 @@ Register: between.
 - Checkout follows the forms section.
 
 ## Portfolio, personal and brand sites
-
-Register: the most expressive.
 
 - The work or the voice is the content. Lead with it, at scale.
 - One strong idea in type and layout. Avoid the template structure of hero, about, skill bars, project cards and contact form.

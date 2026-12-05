@@ -17,7 +17,7 @@ Cover the following in proportion to the work. A few sentences can be enough.
 - **Adaptation.** What remains, moves, combines or becomes another route as space, input or text size changes? Say where the active item, draft, focus and scroll anchor go. Name the hardest intermediate size.
 - **Proof.** Pick a normal task and a difficult case before building. State what someone should see, what changes elsewhere, and how to repeat it. Record assumptions, component choices, sample data and limits.
 
-Do not force site word counts, font initials, reference hues, hero art, slogans, decorative variation or page-length requirements onto an app. Treat the app name and any area reserved for it as part of the layout decision. Start directly in the work. Compare the real navigation alternatives in [navigation.md](navigation.md) before committing to surrounding chrome. A short request deserves a considered workflow. Respect the requested scope. A screen request need not become a new navigation system, persistence service or redesign.
+Let the work and platform determine typography, color, space and controls. Treat the app name and any area reserved for it as part of the layout decision. Start directly in the work. Compare the real navigation alternatives in [navigation.md](navigation.md) before committing to surrounding chrome. A short request deserves a considered workflow. Respect the requested scope. A screen request need not become a new navigation system, persistence service or redesign.
 
 ## Find the right composition
 

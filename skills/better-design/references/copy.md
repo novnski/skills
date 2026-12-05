@@ -18,21 +18,18 @@ The words are part of the design. A page with careful type and stock sentences s
 - One action keeps one name through the whole flow. The "Publish" button leads to a "Published" confirmation, not "Your post is live".
 - An error says what happened and what to do next, beside the thing that went wrong. It does not apologize, joke or blame.
 - An empty state says what belongs here and offers the first action.
-- Sentence case for headings, labels and buttons. Capitals only for names and the first word.
 - Numbers as numerals with their unit: "8 deliveries", "3 min late". Keep a number and its unit together with a non-breaking space.
 - Plurals are real plurals. "1 member", "2 members", through `Intl.PluralRules` when the count varies.
 - Dates and times go through `Intl.DateTimeFormat`. A relative time ("3 hours ago") becomes an absolute date after about a week.
 - Use the typographic characters: curly quotes, a real ellipsis (…), a multiplication sign for dimensions. A loading label ends in an ellipsis: "Saving…".
-- No long dashes in headings, labels or buttons. In running text, one or two on a page is ordinary. A count of 40 well-known sites found at least one on 19 of them and five or more on only 2.
 - A note about the content ("sample data", "illustrative figures") is a short plain sentence near the thing it describes. It is not a badge, and it is not needed on every panel.
 - A label and a placeholder do different jobs. The label names the field. The placeholder shows an example of what to type.
 
 ## A page that sells
 
-- The first screen says what the thing is, who it is for and one hard fact about it. A reader who leaves after that screen should be able to say what was on offer.
-- The main headline says what the thing is. On 38 well-known sites measured in November 2026, most main headlines were a plain description of the product and who it is for, 29 had no full stop at the end, and 11 fit on one line. All 9 generated test pages wrote a two-line slogan ending in a full stop.
+- Make the purpose and audience understandable early. Place practical facts where people need them.
+- Let the first view establish the subject through words and material together. Choose the headline for this particular composition.
 - Headings name what the section holds. A reader skimming only the headings should get the outline of the offer.
-- One primary action on the first screen and at most one secondary. The same action appears at most twice on any one screen.
 - A fact is worded the same everywhere. The price, the trial length and the product name do not vary between sections.
 - Put a number in the sentence it proves. A row of three or four big figures over one-word labels is a template, and readers skip it.
 - Show the thing doing its job in place of adjectives about it: the real interface, a real example, a real result.

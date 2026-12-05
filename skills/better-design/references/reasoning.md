@@ -1,30 +1,6 @@
-# Design Reasoning
+# Interface detail
 
-Why common decisions work. Knowing the reason lets you adapt a value to a new context where copying it would fail. The examples lean toward product UI because these decisions repeat most there. The reasoning applies wherever surfaces, edges and controls appear.
-
-## The goal
-
-A viewer should take in the structure without noticing the styling that produces it: where regions begin and end, what can be pressed, what matters most. If someone notices the borders, the borders are too strong.
-
-This holds in expressive work too. The loud element is loud by decision, and everything supporting it stays out of the way.
-
-## Surfaces
-
-**Why small steps between levels?** A surface only has to be distinguishable from its neighbor. A few percent of lightness is invisible in isolation and clear once surfaces stack. Large jumps make every panel compete with its content.
-
-**Why the same hue at every level?** A change of hue between levels reads as a change of meaning. Shift lightness and hold hue and chroma steady, so the levels read as one material at different heights.
-
-**Why do light and dark differ?** In a light theme the canvas is usually a very light gray and raised surfaces are white. Nothing is lighter than white, so shadows or borders carry elevation. In a dark theme shadows barely show, so higher surfaces get lighter and borders do more of the work.
-
-**What breaks it:** dramatic jumps, a different tint on every panel, white cards on a saturated background with no tonal relationship to it.
-
-## Borders and dividers
-
-**Why low alpha instead of a solid color?** A border made from the text color at low opacity, roughly 6–15%, adapts to whatever is behind it and stays in the same tonal family. A fixed solid gray is right on one surface and wrong on the next.
-
-**The arm's-length test.** Look from a distance. If borders are the first thing you see, lower them. If you cannot tell where a region ends, raise them.
-
-**Why are controls different?** A divider can whisper, because the content on either side already shows the structure. The edge of an input is the only thing that says "you can type here", so it needs real contrast: about 3:1 against the surface behind it.
+Use the following as considerations for controls and repeated working surfaces. Follow the project's visual language. Decide the organization before introducing shared components. Examine where separation actually helps a task. Spacing, shared alignment, typography and the edges of the material itself may already make relationships clear. Edges can also be a purposeful part of the composition. Check what a separator does at actual size. Avoid automatically drawing a line between regions or carrying the same treatment into every project.
 
 **Why fewer lines?** Space and alignment separate things as well as lines do. Remove a divider and see whether the grouping still reads. Often it does.
 

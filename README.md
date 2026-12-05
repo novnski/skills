@@ -46,13 +46,18 @@ Nine first screens built by a coding agent with this skill, each from a prompt o
 
 A short prompt is enough. Each of these six came from the one line under it. The skill has the agent decide what the line left open (a name, a place, real prices and hours) and list it as made up when it hands the page over.
 
+These images show earlier experiments. Independent generations can differ, even with identical wording.
+
 **How it works**
+
+Better Design installs as one skill. Its short entry point routes a job to shared principles, website composition or application craft, optional depth and motion, and a private [self-review](skills/better-design/references/self-review.md). A mixed project uses the appropriate method on each surface. The builder checks real behavior, rates only what it can verify, fixes the weakest actionable issue and records the result outside the interface.
 
 Start with the person, the job and the actual surface. A page selling software and the workspace someone opens every morning need different design decisions. The skill follows the user's brief, the host platform and the product's established system.
 
 - **[Navigation](skills/better-design/references/navigation.md)** comes before layout. Trace what someone needs to reach, where they might arrive and how they get back. Decide which routes deserve persistent space. Some experiences need no dedicated navigation. Preserve familiar conventions where they help.
-- **[Applications](skills/better-design/references/app-design.md)** start with real work, state and recovery. The skill covers [desktop windows](skills/better-design/references/desktop.md), [mobile and adaptive layouts](skills/better-design/references/mobile.md), [data-heavy dashboards](skills/better-design/references/data-apps.md) and [classic Apple UI and Liquid Glass](skills/better-design/references/apple.md) on iOS, iPadOS and macOS. The app chooses its own composition, typography and materials without the website selection rules.
-- **[Websites and interactive pieces](skills/better-design/references/web-pages.md)** use the design brief, alternative directions, source checks and visual review. The method for selecting a website direction never chooses navigation.
+- **[Applications](skills/better-design/references/app-design.md)** start with real work, state and recovery. The skill covers [desktop windows](skills/better-design/references/desktop.md), [mobile and adaptive layouts](skills/better-design/references/mobile.md), [data-heavy dashboards](skills/better-design/references/data-apps.md) and [classic Apple UI and Liquid Glass](skills/better-design/references/apple.md) on iOS, iPadOS and macOS. The work and platform guide the composition, type and materials.
+- **[Websites and interactive pieces](skills/better-design/references/web-pages.md)** start from their subject. For open projects the builder compares rendered alternatives and chooses by eye. The user’s words no longer select a layout, hue or set of font initials.
+- **[Supplied material](skills/better-design/references/supplied-material.md)** guides work from an existing product, design frame or screenshot. Match the intended state, reuse the actual implementation where appropriate and check a neighboring use. Local assets and source are enough.
 - **[Components](skills/better-design/references/components.md)** follow the user and project. The agent can choose shadcn/ui, UI SDK, native controls or another suitable system. No library or agent bridge is required. When requested, [UI SDK integration](skills/better-design/references/ui-sdk.md) has its own verification steps.
 
 **Reviewing applications**
@@ -68,7 +73,7 @@ node skills/better-design/scripts/check.mjs ./project --app
 node skills/better-design/scripts/look.mjs http://localhost:3000/ --app --out ./review
 ```
 
-For folder targets, a line containing `Surface: app` in the project's `.interface-design/system.md` also selects this route. The browser samples window resizing, a short touch viewport, appearance preferences, accessibility names and keyboard focus. Inspect the saved states, operate the real controls and check recovery. All web reviews record navigation evidence without prescribing a bar.
+Always pass `--app` when checking a web app URL. For folder targets, a line containing `Surface: app` in the project's `.interface-design/system.md` also selects this route. The browser samples window resizing, a short touch viewport, appearance preferences, accessibility names and keyboard focus. Inspect the saved states, operate the real controls and check recovery. All web reviews record navigation evidence without prescribing a bar.
 
 For native apps, build and exercise the actual target. The [application review guide](skills/better-design/references/app-review.md) explains which states and evidence to keep. Browser checks cannot verify native interaction or rendering.
 
@@ -87,7 +92,15 @@ For a moving page, run `node skills/better-design/scripts/look.mjs <project-fold
 
 The [entry point](skills/better-design/SKILL.md) routes to focused [guides](skills/better-design/references/) and dependency-free [browser and source tools](skills/better-design/scripts/). Native work needs the target project's normal development tools.
 
+**Reviewing safely**
+
+Use the local preview only on trusted project folders. Keep private design notes and captures outside anything you publish. The checker limits its own temporary file server to the selected tree and excludes hidden paths and its review folder. Other servers have their own behavior.
+
+The [color guide](skills/better-design/references/color.md) discourages repeated default palettes, including a green cast in generated imagery. The browser tool flags large green or teal areas for visual inspection. Preserve the user’s colors, accurate subjects and necessary states. Use `--allow-green` for a reviewed exception.
+
 **Limits worth knowing**
+
+After running `look.mjs` on website studies, use `node skills/better-design/scripts/structure.mjs review-a review-b --out comparison.html` to compare screenshots and approximate structure at desktop and phone sizes. Keep the HTML beside its review folders. When there is no other work to compare against, the skill includes [six examples of repeated structure](skills/better-design/references/repetition.png) for the final review. The sketches suppress names, imagery and color so repeated composition is easier to see.
 
 The checks sample a rendered state and flag likely problems. They cannot decide whether navigation belongs, a screen feels distinctive, an interaction works end to end or an app is accessible. Inspect actual states and test real journeys. Independent builds can still converge on the same idea. Compare across a set when prior examples are available.
 
