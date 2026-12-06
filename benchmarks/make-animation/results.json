@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "research_date": "2026-12-06",
+  "matched": [
+    {
+      "id": "chain-v06",
+      "prompt": "prompts/chain.txt",
+      "medium": "true 3D film",
+      "skill_version": "v0.6.0",
+      "jurors": 4,
+      "old_mean": { "skill": 4.14, "control": 3.88 },
+      "preference_votes": { "skill": 4, "control": 0, "tie": 0, "neither": 0 },
+      "exhibition_yes": { "skill": 0, "control": 0 },
+      "decision": "both diagnostic only"
+    },
+    {
+      "id": "sky-tear-v08",
+      "prompt": "prompts/sky-tear.txt",
+      "medium": "full-viewport interactive artwork and film",
+      "skill_version": "v0.8.0",
+      "jurors": 4,
+      "old_mean": { "skill": 4.13, "control": 3.61 },
+      "preference_votes": { "skill": 4, "control": 0, "tie": 0, "neither": 0 },
+      "appearance_votes": { "skill": 4, "control": 0, "tie": 0, "neither": 0 },
+      "use_votes": { "skill": 4, "control": 0, "tie": 0, "neither": 0 },
+      "exhibition_yes": { "skill": 0, "control": 0 },
+      "decision": "both diagnostic only"
+    }
+  ],
+  "staged": [
+    {
+      "id": "splice-style-v06",
+      "prompt": "prompts/splice.txt",
+      "skill_version": "v0.6.0",
+      "moving_studies": 3,
+      "blind_style_jurors": 4,
+      "selected_direction_votes": 3,
+      "matched_full_film_comparison": false,
+      "decision": "style process diagnostic, no current study exhibited"
+    }
+  ],
+  "directed": [
+    {
+      "id": "counterform",
+      "skill_version": "v0.7.0",
+      "first_full_film_jurors": 4,
+      "first_full_film_overall_mean": 4.25,
+      "first_full_film_exhibition_votes": { "yes": 2, "no": 2 },
+      "focused_repair": "contact-timed pigment transfer, parent accepted",
+      "repair_rejured": false,
+      "matched_first_attempt": false,
+      "decision": "directed original gallery film"
+    },
+    {
+      "id": "the-intake",
+      "skill_version": "v0.7.0",
+      "first_full_film_jurors": 4,
+      "first_full_film_overall_mean": 3.625,
+      "first_full_film_exhibition_votes": { "yes": 0, "no": 4 },
+      "focused_repair": "editable salt and brine response, frames 99–130 only, parent accepted",
+      "repair_rejured": false,
+      "matched_first_attempt": false,
+      "decision": "directed stylized 3D gallery film with negative first-cut jury disclosed",
+      "original_film_sha256": "9387e8671d462cb8e71fd45e825f33b7f4031f586c3097e315a3dbfdf393cd03",
+      "selected_repair_film_sha256": "ded0eb476a222aae1ab660b052bad1062584136b6a5a453a927ea0d071077c31"
+    }
+  ],
+  "limits": [
+    "Scores are diagnostics, not automatic public-release decisions.",
+    "No sound was perceptually auditioned by the scored automated jurors.",
+    "The repaired Counterform and The Intake films were not substituted for the earlier sealed jury inputs.",
+    "This public summary omits raw ballots, private media packets and branded fidelity reference material."
+  ]
+}

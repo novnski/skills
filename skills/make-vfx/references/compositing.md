@@ -1,0 +1,23 @@
+# Compositing and finishing
+
+Inventory the plate, its frame range, resolution, frame rate, color interpretation, lens and camera movement. Locate occluders, reflections, shadows, transparency and motion blur. Decide whether the work is an insert, cleanup, set extension, key, matte, grade or an invisible correction. Keep the original plate intact. If capture is still possible, collect useful camera, lens, scale, light, clean plate and color references. If only a supplied plate exists, work from it and identify uncertain estimates without requiring missing set data.
+
+For a featured film, judge the intervention inside the shot and its edit. Establish what the audience believes before the change, the precise beat that alters that belief and the image that follows. Let a spectacular element affect nearby light, depth, surfaces, air and performance. For invisible work, keep the actor, lens, grain and timing coherent enough that the story remains the focus. A technically clean element can still be narratively empty or arrive a beat late.
+
+Keep before/after labels, wipes, pass names and interface framing in private review artifacts. The requested final shot contains only the shot. Where a hero element has physical consequence, render or inspect its effect-only/matte, receiving-environment response and final composite at meaningful frames. If the scene does not visibly respond where physics or light demands it, repair the responsible pass. An invisible correction may intentionally alter only a small region.
+
+Choose tracking from geometry. A planar surface, object, moving face and parallax scene can need different methods. Check residual alignment at the start, middle, end and difficult crossings. Match lens distortion and work area before judging a corner. Use locators, object IDs, depth or deep passes when upstream work provides them and they help with occlusion. Avoid extra complexity when a 2D patch is sufficient.
+
+Separate motion of the surface from motion of the effect on it. For a sign reflected in glass, track the window or camera first, then animate the sign inside that space if the brief calls for movement. Compare stable frame corners and existing reflections against the plate while the added element moves. A low residual on a feature track can still hide a lens mismatch near the edge. Check the actual insert at first, middle, final and occluded frames.
+
+Inspect matte and paint elements apart from the finished image. Check edges against bright and dark backgrounds, fine detail, transparency, motion blur, disocclusion and temporal chatter. AI masks and removals need the same checks plus subject identity over the range. Preserve editable masks, paint-only elements or source passes when handoff benefits.
+
+When an edge looks dark, bright or colored, inspect both the RGB beneath its alpha and the alpha itself. Confirm whether each input is straight or premultiplied before applying blur, color correction or a transform. Fix spill, edge color, premultiplication or matte shape at the responsible layer. A larger feather can hide detail without solving the mismatch. Check the repair during motion and across both dark and bright plate regions.
+
+Composite in a known color chain. Keep input, working and display views consistent during comparison. Match light direction, contact, exposure, black levels, sharpness, noise, grain, motion blur and atmospheric depth to the plate. For an invisible effect, restraint and consistent integration can be the visual success. A beautiful isolated element can still fail the shot.
+
+When the plate's camera encoding is known, transform it deliberately into the chosen working space. A chart may be a reference for one shot, but it does not by itself establish a new camera input transform. Inspect a neutral patch, saturated color, highlight above display white and semitransparent edge through the intended input, working, view and output chain. Return grain and lens character after the graphic element is integrated so the whole shot belongs together.
+
+Decode and inspect the final export in addition to the app viewer. Verify range, dimensions, cadence, alpha, audio where present, color tags and source reopening. Compare before/after at normal playback and at frames most likely to expose the edit. State which proprietary features or third-party assets were required.
+
+For invisible work, also watch the shot in its edit and check nearby cuts. A first-time viewer can identify distractions that an artist who knows the intervention may overlook. Use detailed frame inspection to find the technical cause of any mismatch.

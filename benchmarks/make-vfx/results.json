@@ -1,0 +1,699 @@
+[
+  {
+    "panel": "ex7-star",
+    "byRun": {
+      "ex7-star-s2": {
+        "anonymousId": "2CEBDE",
+        "scores": {
+          "fit": 4.5,
+          "craft": 4,
+          "timing": 3.25,
+          "clarity": 4,
+          "taste": 4,
+          "creativity": 4,
+          "distinctiveness": 4,
+          "surprise_payoff": 4,
+          "art_direction": 4,
+          "temporal_execution": 3.25,
+          "finish": 4
+        },
+        "exhibitionMeans": 3.81,
+        "verdicts": {
+          "yes": 1,
+          "no": 3,
+          "insufficient": 0
+        },
+        "scoreRanges": {
+          "surprise_payoff": [
+            4,
+            4
+          ],
+          "art_direction": [
+            4,
+            4
+          ],
+          "temporal_execution": [
+            3,
+            4
+          ],
+          "finish": [
+            4,
+            4
+          ]
+        }
+      },
+      "ex7-star-b2": {
+        "anonymousId": "DFAE24",
+        "scores": {
+          "fit": 4,
+          "craft": 4,
+          "timing": 3.75,
+          "clarity": 4.25,
+          "taste": 3.25,
+          "creativity": 3.75,
+          "distinctiveness": 3.25,
+          "surprise_payoff": 3.25,
+          "art_direction": 4,
+          "temporal_execution": 3,
+          "finish": 3.75
+        },
+        "exhibitionMeans": 3.5,
+        "verdicts": {
+          "yes": 0,
+          "no": 4,
+          "insufficient": 0
+        },
+        "scoreRanges": {
+          "surprise_payoff": [
+            3,
+            4
+          ],
+          "art_direction": [
+            4,
+            4
+          ],
+          "temporal_execution": [
+            3,
+            3
+          ],
+          "finish": [
+            3,
+            4
+          ]
+        }
+      }
+    },
+    "preferences": {
+      "appearance": {
+        "ex7-star-s2": 4
+      },
+      "use": {
+        "tie": 2,
+        "ex7-star-s2": 2
+      },
+      "overall": {
+        "ex7-star-s2": 4
+      },
+      "difference": {
+        "substantial": 2,
+        "marginal": 2
+      }
+    },
+    "reviewers": [
+      {
+        "model": "gpt-6.2-astra",
+        "order": [
+          "2CEBDE",
+          "DFAE24"
+        ],
+        "imageBlocks": 33,
+        "timeCommands": 5
+      },
+      {
+        "model": "gpt-6.2-astra",
+        "order": [
+          "DFAE24",
+          "2CEBDE"
+        ],
+        "imageBlocks": 51,
+        "timeCommands": 7
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "order": [
+          "2CEBDE",
+          "DFAE24"
+        ],
+        "imageBlocks": 42,
+        "timeCommands": 8
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "order": [
+          "DFAE24",
+          "2CEBDE"
+        ],
+        "imageBlocks": 43,
+        "timeCommands": 7
+      }
+    ]
+  },
+  {
+    "panel": "ex8-matter",
+    "byRun": {
+      "ex8-matter-s": {
+        "anonymousId": "8BD149",
+        "scores": {
+          "fit": 3.5,
+          "craft": 3.5,
+          "timing": 3.5,
+          "clarity": 3.5,
+          "taste": 3.75,
+          "creativity": 4,
+          "distinctiveness": 4,
+          "surprise_payoff": 3.5,
+          "art_direction": 4,
+          "temporal_execution": 3.25,
+          "finish": 3
+        },
+        "exhibitionMeans": 3.44,
+        "verdicts": {
+          "yes": 0,
+          "no": 4,
+          "insufficient": 0
+        },
+        "scoreRanges": {
+          "surprise_payoff": [
+            3,
+            4
+          ],
+          "art_direction": [
+            4,
+            4
+          ],
+          "temporal_execution": [
+            3,
+            4
+          ],
+          "finish": [
+            3,
+            3
+          ]
+        }
+      },
+      "ex8-matter-b": {
+        "anonymousId": "BFB66B",
+        "scores": {
+          "fit": 4,
+          "craft": 4,
+          "timing": 3,
+          "clarity": 4,
+          "taste": 4,
+          "creativity": 4,
+          "distinctiveness": 4,
+          "surprise_payoff": 3,
+          "art_direction": 4,
+          "temporal_execution": 3,
+          "finish": 4
+        },
+        "exhibitionMeans": 3.5,
+        "verdicts": {
+          "yes": 0,
+          "no": 4,
+          "insufficient": 0
+        },
+        "scoreRanges": {
+          "surprise_payoff": [
+            3,
+            3
+          ],
+          "art_direction": [
+            4,
+            4
+          ],
+          "temporal_execution": [
+            3,
+            3
+          ],
+          "finish": [
+            4,
+            4
+          ]
+        }
+      }
+    },
+    "preferences": {
+      "appearance": {
+        "ex8-matter-b": 4
+      },
+      "use": {
+        "tie": 3,
+        "ex8-matter-s": 1
+      },
+      "overall": {
+        "ex8-matter-s": 3,
+        "ex8-matter-b": 1
+      },
+      "difference": {
+        "substantial": 3,
+        "marginal": 1
+      }
+    },
+    "reviewers": [
+      {
+        "model": "gpt-6.2-astra",
+        "order": [
+          "BFB66B",
+          "8BD149"
+        ],
+        "imageBlocks": 45,
+        "timeCommands": 5
+      },
+      {
+        "model": "gpt-6.2-astra",
+        "order": [
+          "8BD149",
+          "BFB66B"
+        ],
+        "imageBlocks": 47,
+        "timeCommands": 7
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "order": [
+          "BFB66B",
+          "8BD149"
+        ],
+        "imageBlocks": 54,
+        "timeCommands": 9
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "order": [
+          "8BD149",
+          "BFB66B"
+        ],
+        "imageBlocks": 52,
+        "timeCommands": 9
+      }
+    ]
+  },
+  {
+    "panel": "ex10-optical",
+    "byRun": {
+      "ex10-optical-s": {
+        "anonymousId": "D09149",
+        "scores": {
+          "fit": 3.5,
+          "craft": 4,
+          "timing": 3,
+          "clarity": 3.25,
+          "taste": 4,
+          "creativity": 3,
+          "distinctiveness": 3,
+          "surprise_payoff": 2.75,
+          "art_direction": 4,
+          "temporal_execution": 3,
+          "finish": 4
+        },
+        "exhibitionMeans": 3.44,
+        "verdicts": {
+          "yes": 0,
+          "no": 4,
+          "insufficient": 0
+        },
+        "scoreRanges": {
+          "surprise_payoff": [
+            2,
+            3
+          ],
+          "art_direction": [
+            4,
+            4
+          ],
+          "temporal_execution": [
+            3,
+            3
+          ],
+          "finish": [
+            4,
+            4
+          ]
+        }
+      },
+      "ex10-optical-b": {
+        "anonymousId": "F3B225",
+        "scores": {
+          "fit": 4.5,
+          "craft": 4,
+          "timing": 3.75,
+          "clarity": 4,
+          "taste": 4,
+          "creativity": 3.5,
+          "distinctiveness": 3.5,
+          "surprise_payoff": 3.75,
+          "art_direction": 4,
+          "temporal_execution": 3.5,
+          "finish": 3.75
+        },
+        "exhibitionMeans": 3.75,
+        "verdicts": {
+          "yes": 2,
+          "no": 2,
+          "insufficient": 0
+        },
+        "scoreRanges": {
+          "surprise_payoff": [
+            3,
+            5
+          ],
+          "art_direction": [
+            4,
+            4
+          ],
+          "temporal_execution": [
+            3,
+            4
+          ],
+          "finish": [
+            3,
+            4
+          ]
+        }
+      }
+    },
+    "preferences": {
+      "appearance": {
+        "ex10-optical-b": 3,
+        "ex10-optical-s": 1
+      },
+      "use": {
+        "ex10-optical-b": 2,
+        "tie": 2
+      },
+      "overall": {
+        "ex10-optical-b": 4
+      },
+      "difference": {
+        "substantial": 3,
+        "marginal": 1
+      }
+    },
+    "reviewers": [
+      {
+        "model": "gpt-6.2-astra",
+        "order": [
+          "D09149",
+          "F3B225"
+        ],
+        "imageBlocks": 49,
+        "timeCommands": 12
+      },
+      {
+        "model": "gpt-6.2-astra",
+        "order": [
+          "F3B225",
+          "D09149"
+        ],
+        "imageBlocks": 46,
+        "timeCommands": 8
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "order": [
+          "D09149",
+          "F3B225"
+        ],
+        "imageBlocks": 36,
+        "timeCommands": 7
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "order": [
+          "F3B225",
+          "D09149"
+        ],
+        "imageBlocks": 36,
+        "timeCommands": 7
+      }
+    ]
+  },
+  {
+    "panel": "ex9-star-final",
+    "byRun": {
+      "ex9-star-final-s": {
+        "anonymousId": "73EFE3",
+        "scores": {
+          "fit": 4,
+          "craft": 3.75,
+          "timing": 3.75,
+          "clarity": 3,
+          "taste": 3.75,
+          "creativity": 4,
+          "distinctiveness": 4,
+          "surprise_payoff": 3.75,
+          "art_direction": 4,
+          "temporal_execution": 3.5,
+          "finish": 3.25
+        },
+        "exhibitionMeans": 3.63,
+        "verdicts": {
+          "yes": 0,
+          "no": 4,
+          "insufficient": 0
+        },
+        "scoreRanges": {
+          "surprise_payoff": [
+            3,
+            4
+          ],
+          "art_direction": [
+            4,
+            4
+          ],
+          "temporal_execution": [
+            3,
+            4
+          ],
+          "finish": [
+            3,
+            4
+          ]
+        }
+      },
+      "ex8-star-directed-s": {
+        "anonymousId": "F92C70",
+        "scores": {
+          "fit": 3.75,
+          "craft": 4,
+          "timing": 3,
+          "clarity": 4,
+          "taste": 4,
+          "creativity": 3.5,
+          "distinctiveness": 3.25,
+          "surprise_payoff": 3,
+          "art_direction": 3.75,
+          "temporal_execution": 3,
+          "finish": 3.25
+        },
+        "exhibitionMeans": 3.25,
+        "verdicts": {
+          "yes": 0,
+          "no": 4,
+          "insufficient": 0
+        },
+        "scoreRanges": {
+          "surprise_payoff": [
+            3,
+            3
+          ],
+          "art_direction": [
+            3,
+            4
+          ],
+          "temporal_execution": [
+            3,
+            3
+          ],
+          "finish": [
+            3,
+            4
+          ]
+        }
+      }
+    },
+    "preferences": {
+      "appearance": {
+        "ex9-star-final-s": 4
+      },
+      "use": {
+        "tie": 4
+      },
+      "overall": {
+        "ex9-star-final-s": 4
+      },
+      "difference": {
+        "substantial": 4,
+        "marginal": 0
+      }
+    },
+    "reviewers": [
+      {
+        "model": "gpt-6.2-astra",
+        "order": [
+          "73EFE3",
+          "F92C70"
+        ],
+        "imageBlocks": 39,
+        "timeCommands": 18
+      },
+      {
+        "model": "gpt-6.2-astra",
+        "order": [
+          "F92C70",
+          "73EFE3"
+        ],
+        "imageBlocks": 59,
+        "timeCommands": 15
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "order": [
+          "73EFE3",
+          "F92C70"
+        ],
+        "imageBlocks": 47,
+        "timeCommands": 11
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "order": [
+          "F92C70",
+          "73EFE3"
+        ],
+        "imageBlocks": 60,
+        "timeCommands": 13
+      }
+    ]
+  },
+  {
+    "panel": "ex10-star-polish",
+    "byRun": {
+      "ex10-star-polish-s": {
+        "anonymousId": "B1910D",
+        "scores": {
+          "fit": 4,
+          "craft": 3.75,
+          "timing": 3.25,
+          "clarity": 3.5,
+          "taste": 4,
+          "creativity": 4,
+          "distinctiveness": 4,
+          "surprise_payoff": 3.75,
+          "art_direction": 4,
+          "temporal_execution": 3.5,
+          "finish": 3.25
+        },
+        "exhibitionMeans": 3.63,
+        "verdicts": {
+          "yes": 0,
+          "no": 4,
+          "insufficient": 0
+        },
+        "scoreRanges": {
+          "surprise_payoff": [
+            3,
+            4
+          ],
+          "art_direction": [
+            4,
+            4
+          ],
+          "temporal_execution": [
+            3,
+            4
+          ],
+          "finish": [
+            3,
+            4
+          ]
+        }
+      },
+      "ex9-star-final-s": {
+        "anonymousId": "E8F4EA",
+        "scores": {
+          "fit": 4,
+          "craft": 3.75,
+          "timing": 3.25,
+          "clarity": 3.25,
+          "taste": 4,
+          "creativity": 4,
+          "distinctiveness": 4,
+          "surprise_payoff": 3.75,
+          "art_direction": 4,
+          "temporal_execution": 3.5,
+          "finish": 3.5
+        },
+        "exhibitionMeans": 3.69,
+        "verdicts": {
+          "yes": 0,
+          "no": 4,
+          "insufficient": 0
+        },
+        "scoreRanges": {
+          "surprise_payoff": [
+            3,
+            4
+          ],
+          "art_direction": [
+            4,
+            4
+          ],
+          "temporal_execution": [
+            3,
+            4
+          ],
+          "finish": [
+            3,
+            4
+          ]
+        }
+      }
+    },
+    "preferences": {
+      "appearance": {
+        "ex10-star-polish-s": 3,
+        "ex9-star-final-s": 1
+      },
+      "use": {
+        "tie": 4
+      },
+      "overall": {
+        "ex10-star-polish-s": 3,
+        "ex9-star-final-s": 1
+      },
+      "difference": {
+        "substantial": 0,
+        "marginal": 4
+      }
+    },
+    "reviewers": [
+      {
+        "model": "gpt-6.2-astra",
+        "order": [
+          "E8F4EA",
+          "B1910D"
+        ],
+        "imageBlocks": 46,
+        "timeCommands": 10
+      },
+      {
+        "model": "gpt-6.2-astra",
+        "order": [
+          "B1910D",
+          "E8F4EA"
+        ],
+        "imageBlocks": 42,
+        "timeCommands": 15
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "order": [
+          "E8F4EA",
+          "B1910D"
+        ],
+        "imageBlocks": 41,
+        "timeCommands": 18
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "order": [
+          "B1910D",
+          "E8F4EA"
+        ],
+        "imageBlocks": 38,
+        "timeCommands": 8
+      }
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+---
+name: make-animation
+description: "Create, direct, edit or review animation for interactive interfaces, games, drawn and vector work, stop motion, 3D scenes, motion graphics and video. Shape poses, staging, timing, transitions and camera around the brief, then verify real playback and editable delivery. Use for motion as the main task. For visual phenomena such as smoke, particles, compositing or shader effects, use an effects workflow alongside this skill when needed."
+license: MIT
+metadata:
+  author: novnski
+  version: "0.8.0"
+---
+
+# Make Animation
+
+Start with what must change, why the audience should notice and what determines time. Respect supplied art, motion references, project conventions, existing tools and the requested degree of restraint. A small correction stays within its shot or interaction. For a review, give timecoded or state-specific evidence and change source only when asked.
+
+For a **standalone animation**, the output is bare moving artwork filling its picture frame or interactive viewport. Keep websites, cards, headers, titles, explanatory text, HUD, sliders and visible player controls out of the artwork unless the subject explicitly requires intrinsic typography or UI. Put instructions and playback controls outside the exported frame. A browser may render the animation, but a website wrapper is not a default deliverable. When the user explicitly asks to animate an existing app or website, that interface is the subject. Preserve it and the project's contracts.
+
+Choose tools from the requested software, existing project, editable delivery format and installed capabilities. Use `references/platforms.md` for alternatives, including Python packages, Blender background, native DCCs and engines. Honor the user's size, rational frame rate, duration, container, codec, alpha, audio and color requirements. For a new film or image sequence read `references/export.md` and verify the actual decoded result. Do not force one stack or silently substitute a video-only handoff for editable source.
+
+Read `references/core.md` for shared motion decisions. For a new substantial standalone piece, read `references/production.md` and the relevant production route before detailed asset work. Develop and test distinct rough actions, then return a weak result to the production stage that owns its defect. A focused repair uses only the relevant medium and verification guidance. Keep this proportional to the brief.
+
+For an **open expressive piece**, read `references/spectacle.md` before choosing a premise. The work may be a physical event, impossible mechanism, abstract transformation, optical collision or sensory rhythm with no character or conventional story. Find an unfamiliar causal turn and make the motion, matter, space and sound worth replaying. For an explicit exhibition-scale brief, use its moving concept checkpoint before an expensive final render; a familiar first association or attractive still is not enough. Do not default to a walking person, flying animal, familiar mascot, generic loop or moving illustration when the prompt leaves the subject open. These are creative checks, not bans on a user's chosen subject or style.
+
+- **Interactive web, native or game motion** reads `references/interactive.md`. State changes, input, scroll, gestures and interruption need an explicit relationship between visible motion and the underlying state.
+- **Drawn, vector, pixel, cutout, puppet, stop motion or 2.5D** reads `references/drawn.md`. Preserve pose language, exposures, silhouettes and editability. Distinguish captured practical motion from computer-made imitation.
+- **3D animation or engine clips** reads `references/spatial.md`. Plan camera and contact as well as object motion. Verify the editable scene and destination playback when exporting.
+- **Motion graphics, kinetic type, diagrams, data or video** reads `references/editorial.md`. Organize information in time, keep text and values accurate, and align picture, captions and audio on one time base.
+- **Mixed work** uses the relevant routes together. Establish one frame rate and origin, coordinate convention, camera relationship, color interpretation and delivery contract. Coordinate with an effects or interface workflow if those parts are also requested.
+
+For a new 2D film use `references/production-2d.md`. For a true 3D film use `references/production-3d.md`. For bare interactive artwork use `references/production-web.md`. Read only the route that fits the actual deliverable.
+
+For an **open 2D showcase**, make at least three short bare **moving** studies of the same decisive beat before choosing the full treatment. Derive genuinely different form construction, perspective, motion language, timing, texture and composition from the subject and emotion. Before review, compare their actual clips and matched moments. If they keep the same figure scale, shot geography and body construction while swapping effects, count them as one direction and rebuild alternatives. Preserve and anonymize the distinct clips, then **stop before full treatment** for a separate blind style-selection review when independent review is available within authorization. An independent reviewer must be a separate actual reviewer or process with its own saved ballot; invented reviewer voices, self-votes and a note called "blind review" do not qualify. If that review is unavailable, hand off the studies as pending. Allow every direction to fail. Use `references/production-2d.md` and `references/style-selection.md`. Respect an explicit style or a narrow repair instead of reopening art direction.
+
+Read `references/physical-craft.md` when weight, contact, anatomy, momentum or secondary motion matters. Read `references/particles-fields.md` for trails, particles, fields, fluids or volume. Read `references/light-materials.md` for texture, shaders, materials, light and shadow in 2D or 3D. Read `references/cinematography.md` for shot direction, lens, camera movement, editing rhythm or sound. Read `references/environments.md` for scenery, world geography, atmosphere or an environment that changes with the action. These are task routes, not a default reading list.
+
+Choose a medium and tool for the requested handoff and the existing project. A browser animation, captured frames, a native timeline and a 3D scene may express the same idea differently. When movement carries information, check what remains understandable at intermediate states as well as the endpoint. When movement carries performance or atmosphere, test the actor's consequence and the piece's ending. Keep the master editable when the user asks for revisions or a reusable asset. Name any simulation, placeholder, rendered-only handoff or unverified route plainly.
+
+Before delivery follow `references/verification.md`. Watch or operate the complete result, inspect meaningful intermediate states, replay the defining journey, correct the weakest actionable problem and repeat affected checks. A single still or successful export command cannot establish motion quality. If research or a feature-specific command is needed, `references/sources.md` gives primary starting points. Check installed versions and actual API behavior.

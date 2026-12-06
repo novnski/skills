@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Quicksilver</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body,
+      canvas {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      html,
+      body {
+        background: #aa3724;
+        overscroll-behavior: none;
+      }
+      canvas {
+        display: block;
+        touch-action: none;
+        outline: none;
+        cursor: none;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      data-animation-stage
+      tabindex="0"
+      role="application"
+      aria-label="Quicksilver, a liquid metal bass instrument. Press and drag to pull a strand, then release to pluck. Keyboard A, S, D, F, G and H play the six strands."
+    ></canvas>
+    <script src="source/geometry.js"></script>
+    <script src="source/performance.js"></script>
+    <script src="source/response.js"></script>
+    <script src="source/sound.js"></script>
+    <script src="source/material.js"></script>
+    <script src="source/renderer.js"></script>
+    <script src="source/canvas.js"></script>
+    <script src="source/instrument.js"></script>
+  </body>
+</html>

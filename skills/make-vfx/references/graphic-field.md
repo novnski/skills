@@ -1,0 +1,21 @@
+# Nonliteral 2D fields and optical material
+
+Read this when negative space, liquid marks, interference, erosion, light or another graphic field is the subject of a 2D effect. Keep an explicitly requested figure, object or style. For an open nonliteral brief, let the phenomenon organize the full image. A specific carrier can give the change meaning when its own features become the new field; choose it for that relationship rather than as a familiar motif. The viewer should be able to describe what the field did as well as what transformed.
+
+## Construct the changing field
+
+Define what can be occupied and what is void. Store the changing state in image or world coordinates as drawn shapes, masks, signed distances, particles, a flow field, photographed material or another editable representation. Decide where change begins, how it travels, which regions resist it, and what remains. Give large masses a readable direction before adding grain. A liquid void can pool, split, bridge, pull marks toward it and leave a new contour. An erasure that only scales a drawing down has removed pixels without making the promised material behavior visible.
+
+Keep the active edge and its receiver in the same clock and coordinate system. Let nearby marks deform, detach, recolor, blur, tear, cast a graphic shadow or persist as residue according to the chosen visual rules. In a procedural field, transport stable features through time; new independent noise each frame makes texture flicker instead of flow. In hand-drawn work, author decisive changes in silhouette and the in-between paths. For a multilayer scene, let near and far marks respond differently if the effect promises depth. A flat design can still be powerful when its 2D spatial rules are deliberate.
+
+## Make distinct moving studies
+
+For an open 2D showcase, follow [graphic exploration](graphic-exploration.md). Build three short actual moving clips at the target aspect and approximate scale. Vary the construction of the field, the composition, the way empty and filled regions exchange roles, and the rhythm of the change. Different nouns, palettes or decorative overlays on one shrink/fade do not establish different directions. A painted fluid, vector contour system, filmed tactile material, optical print process or limited 2.5D support are possible means, selected from the brief and available tools. They are examples, not a preset menu or a requirement to use them all.
+
+Watch each clip at speed and inspect adjacent frames through its decisive beat. Ask whether the field reaches beyond a small object, whether changed marks affect the rest of the depicted space, and whether the ending reveals a new relation that the opening did not contain. An opening that already looks liquid needs a later event beyond gradual color depletion. If a representational carrier appears, follow recognizable features into the new field and check that they add a specific surprise. At small size, check that the main masses still read; at final size, inspect edge and texture stability. If all three studies repeat one disappearing-object trick, reject the set and build another actual moving direction before polishing. Preserve the rejected clips as honest development evidence.
+
+## Finish the actual effect
+
+Keep editable layers or source for the base field, active front, displaced marks and persistent state when they exist. `scripts/compare_layers.py` can assemble these in a private review. Inspect the opening, peak and final third as a continuous sequence. The final image need not be crowded, but it should be earned by the preceding movement. Verify requested size, rational cadence, decoded frame count, alpha and color interpretation with [production tools](production-tools.md) and [finish](finish.md). The exported artwork remains bare and full-frame.
+
+For current tool behavior, check primary documentation before relying on a feature. [SideFX's 2025 COP Pyro color explosion](https://www.sidefx.com/contentlibrary/color-explosion/) is one example of a field-driven 2D simulation; [Blender Conference 2025's Grease Pencil and Geometry Nodes research talk](https://www.youtube.com/watch?v=j5Nh3D6tIlA) describes possible hybrid layers. These are technique leads and not styles to imitate or assets to reuse.

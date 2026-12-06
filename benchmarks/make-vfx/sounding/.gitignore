@@ -1,0 +1,7 @@
+.work/
+__pycache__/
+receipts/
+proofs/
+passes/
+inputs/
+Sounding.mp4

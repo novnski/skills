@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sounding</title>
+<style>
+*{box-sizing:border-box}
+html,body,video{width:100%;height:100%;margin:0;background:#000}
+video{display:block;object-fit:contain;outline:0}
+body{overflow:hidden;cursor:none}
+</style>
+<video src="Sounding.mp4" preload="auto" playsinline disablepictureinpicture aria-label="Sounding"></video>
+<script>
+const film=document.querySelector('video');
+function playPause(){
+  if(film.paused || film.ended) film.play().catch(()=>{});
+  else film.pause();
+}
+film.addEventListener('click',playPause);
+addEventListener('keydown',event=>{
+  if(event.repeat)return;
+  if(event.code==='Space'){event.preventDefault();playPause()}
+  if(event.code==='KeyR'){film.currentTime=0;film.play().catch(()=>{})}
+});
+</script>
+</html>

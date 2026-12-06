@@ -10,6 +10,8 @@ Open-source skills by [novnski](https://github.com/novnski) for Codex, Claude Co
 | --- | --- | --- |
 | [`better-design`](skills/better-design) | Designs and reviews websites, desktop and mobile apps, dashboards, navigation, Liquid Glass and interactive 3D. | [Skill guide](https://better-design-skill.novnski.chatgpt.site/) · [Example gallery](https://better-design-skill.novnski.chatgpt.site/examples/) |
 | [`make-tui`](skills/make-tui) | Builds standalone CLIs and interactive terminal apps, including tools for existing websites, APIs and projects. | [Skill guide](https://make-tui-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-tui-skill.novnski.chatgpt.site/) |
+| [`make-animation`](skills/make-animation) | Directs and builds 2D, 3D, interactive and filmed motion, including timing, performance, camera and delivery. | [Skill guide](https://make-animation-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-animation-skill.novnski.chatgpt.site/) |
+| [`make-vfx`](skills/make-vfx) | Creates and integrates visual effects, from interactive shaders and particles to simulations, invisible repairs and compositing. | [Skill guide](https://make-vfx-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-vfx-skill.novnski.chatgpt.site/) |
 
 ## Install
 
@@ -124,6 +126,38 @@ The [terminal component guide](skills/make-tui/references/components.md) adapts 
 The [multilingual text guide](skills/make-tui/references/text.md) covers input, editing, terminal widths, mixed writing directions and exact readback. The [text fixture helper](skills/make-tui/scripts/text_cases.py) supplies portable examples and checks exact UTF-8 results. The [editor journey generator](skills/make-tui/scripts/text_journeys.py) turns a working interaction into 17 input, resize and deletion checks. For familiar app recreations, the [adapter guide](skills/make-tui/references/adapters.md) covers navigation and product identity. The separate [benchmark prompts](benchmarks/make-tui) include offline Slack and Discord exercises.
 
 The skill works across stacks. Its [TypeScript guide](skills/make-tui/references/tui-sdk.md) covers Vercel Labs tui and optional native builds. The optional [terminal replay helper](skills/make-tui/references/verification.md) uses Python 3.9+ and modern tmux on Unix. Projects can use their own test tools.
+
+## Make Animation
+
+[Explore the films and interactive work](https://make-animation-skill.novnski.chatgpt.site/) · [Read the skill](skills/make-animation/SKILL.md) · [See the benchmarks](benchmarks/make-animation)
+
+```sh
+npx skills@latest add novnski/skills --skill make-animation
+```
+
+Give the agent a subject, an existing scene or a reference performance. It can plan the motion, develop contrasting moving studies, stage the camera, refine timing and contact, and verify the delivered sequence. A standalone film fills its frame. If you ask for motion in an existing interface, the agent works inside that interface.
+
+Try “Animate an impossible object suspended from a chain. The chain fails.” For a specific handoff, add the editable format, duration, dimensions, rate and sound requirements.
+
+## Make VFX
+
+[Explore the effects](https://make-vfx-skill.novnski.chatgpt.site/) · [Read the skill](skills/make-vfx/SKILL.md) · [See the benchmarks](benchmarks/make-vfx)
+
+```sh
+npx skills@latest add novnski/skills --skill make-vfx
+```
+
+Describe what sets the effect in motion, or supply a shot to repair. The skill covers graphic and spatial effects, particles, shaders, materials, lighting, simulation, tracking and compositing. A quiet reflection and a stellar rupture need different tests. Inspect the affected surfaces, temporal continuity and the result after the event.
+
+Try “Make a full-screen instrument where my fingertip plays a pool of liquid metal like a bass string.” [Play Quicksilver](https://make-animation-skill.novnski.chatgpt.site/media/quicksilver/index.html) or [explore Molt](https://make-vfx-skill.novnski.chatgpt.site/media/molt/index.html).
+
+### Using the motion skills together
+
+Each package works independently. Use both for a shot that combines choreography and effects. They share guidance on [physical motion](skills/make-animation/references/physical-craft.md), [particles and simulation](skills/make-vfx/references/particles-fields.md), [shading and light](skills/make-vfx/references/light-materials.md), [cinematography](skills/make-animation/references/cinematography.md) and [environments](skills/make-animation/references/environments.md).
+
+The required software depends on the requested output. An agent can use available Python packages, Blender, a browser renderer, an engine or a native editor. Proprietary applications, plugins and compatible hardware must be available for workflows that depend on them. The optional movie helpers use Python 3.9+ and recent FFmpeg and ffprobe executables. The [delivery examples](benchmarks/motion-delivery) include a PyAV and Pillow alternative, reproducible export checks and the source of two interactive pieces.
+
+The galleries are curated and include directed revisions. [Comparison notes](benchmarks/motion-delivery/comparisons.md) distinguish first attempts from later art direction, record split votes and explain the limits of model reviews. A project’s prompt and build details are on its notes page, separate from the artwork.
 
 ## Repository layout
 

@@ -1,0 +1,1 @@
+Animate an impossible object suspended from a chain. The chain fails.

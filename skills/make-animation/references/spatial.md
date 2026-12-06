@@ -1,0 +1,17 @@
+# Spatial animation
+
+Begin with staging and a useful camera. Establish scale, units, axes, pivots, ground, lens and the subject's readable silhouette. Block object or character motion and camera motion separately, then test them together. Check what movement reveals at beginning, middle and end. A generic orbit can conceal an unclear action. Contact, overlap, shadows and reflections can betray a floating object even when key frames look good.
+
+For characters and creatures, match the rig to anatomy and range. Test extreme poses, constraints, inverse kinematics, skin deformation, foot or hand contact, root movement and transitions. Mocap, generated inbetweens and procedural methods remain editable material to direct. A smooth boundary can still slide, sink or lose intent. For facial or lip sync, use the actual performance and phonetic timing when supplied. Check expression clarity and mouth/eye coherence across the shot, not merely at keys. Preserve consent and rights for any captured person or voice.
+
+For product and camera work, inspect lens, focus, occlusion, backfaces, clipping and physically plausible handling at intermediate frames. In a stylized piece, test whether parallax and realistic lighting support the intended visual language. When an effect is the main brief, coordinate timing and camera with an effects workflow.
+
+Keep the native scene editable and name actions or clips. On export to glTF, USD or an engine, round-trip with the intended consumer. Check clip count, names, first and last frames, transforms, units, up axis, materials, root motion and contact. Verify actual playback and blending under input. A nonempty model file is only a transport check. Choose application-specific procedures from current installed documentation. Preview status and version-dependent behavior should not be presented as stable universal capabilities.
+
+## Block the physical event
+
+Make a short contact map for a consequential reach, landing or prop movement. Mark the approach, first contact, force direction, release and rest. Inspect the contact point's world position in neighboring frames. A sliding foot or hovering prop often needs a pivot, root path, constraint or pose correction at that event. Smooth curves alone can hide the symptom at a few samples while leaving the cause. Test the actual camera at the same frames for occlusion and depth. Keep intentional stylization when it reads more clearly.
+
+For a reveal, preview the object motion with a fixed camera, then the camera move with objects held, then both together. Ask what the subject learns or causes and what the viewer learns. A camera cut can reveal evidence, and a lamp or hand may actively uncover it. Choose the relationship that fits the story. If the subject seems passive, change its timing, target or reaction. If the action is clear but the reveal is flat, change viewpoint or lighting. Check the held outcome and export it from the editable scene.
+
+For an ambitious shot or short, block the action and camera in a neutral material pass first. Use a wide view to establish geography when needed, a closer view for a consequential contact or reaction, and enough stillness to let it land. These are possible shot purposes, not a mandatory shot list. Compare final texture, lighting, atmosphere and depth at the same frames as the neutral pass. If the polished version hides the goal, expression or contact, move the light, camera or material instead of adding more effects. Test the smallest subject at the smallest intended screen size.

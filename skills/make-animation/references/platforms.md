@@ -1,0 +1,15 @@
+# Choose a production environment
+
+Start with the user's requested software, existing project and editable target. Check what is installed and which version is actually available before giving commands. Do not migrate a working DCC or engine scene into a browser because an agent knows web code. Do not claim a native editor has a headless exporter without testing its current interface.
+
+| Work and delivery | Useful routes when available | Check before choosing |
+| --- | --- | --- |
+| Deterministic 2D film or sprite sequence | Python with Pillow and NumPy for raster frames, CairoSVG/Pycairo or Skia for vector drawing, OpenCV for image processing, MoviePy v2 for Python editing, Manim for mathematical diagrams | Keep `frame(index, rate)` deterministic, retain layers or source, verify package/version and final export |
+| Editable drawn timeline | Existing Krita, OpenToonz, Tahoma2D, Harmony, TVPaint, Procreate Dreams, Aseprite or Dragonframe project | Preserve native cels, exposure, tags, pivots, drawing identity and actual export support |
+| True 3D film | Blender background Python, or the user's existing Cinema 4D, Houdini, Maya, Unreal, Unity or Godot project and its supported batch route | Check geometry, rigs, camera, render engine/version, scene reopen, dependencies and target playback |
+| Interactive motion | Existing web/native/game stack, CSS/Web Animations, Rive, Motion, Three.js, game state machine or platform animation APIs | State/input model, direct interaction, reduced motion, touch/keyboard, actual runtime and performance |
+| Finishing and mixed video | Existing Resolve/Fusion, After Effects, Cavalry, Nuke or code timeline, plus FFmpeg for interchange | Color space, timecode, audio, alpha, passes, editability and output rights |
+
+For a standalone film on a machine with only Python packages, Pillow or NumPy can render numbered frames and PyAV can encode H.264 through its bundled FFmpeg libraries. Check the installed PyAV/Pillow versions and decode the output. This is a fallback, not a required stack. Where FFmpeg and FFprobe are available, `scripts/export_sequence.py` offers a checked sequence exporter. If neither route exists, keep a numbered source sequence and state the unverified encode rather than inventing a film. Use the user's project environment and package manager. Obtain dependencies only as the task permits and keep them out of the public artifact unless licensed.
+
+The exact choices change with installed versions and target format. Primary starting points include [Pillow](https://pillow.readthedocs.io/en/stable/), [NumPy](https://numpy.org/doc/stable/), [PyAV](https://pyav.org/docs/stable/), [MoviePy v2](https://zulko.github.io/moviepy/), [Blender 5.3 Python](https://docs.blender.org/api/5.3/), [Godot AnimationTree](https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html), [Remotion skills](https://www.remotion.dev/docs/agents/skills) and [FFmpeg](https://ffmpeg.org/documentation.html). Read only the source relevant to the chosen route and verify live behavior.

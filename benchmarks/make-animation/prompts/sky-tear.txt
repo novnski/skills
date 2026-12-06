@@ -1,0 +1,1 @@
+Make an interactive animation of a sky that can be torn open with a drag.

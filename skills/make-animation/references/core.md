@@ -1,0 +1,21 @@
+# Directing time
+
+Name the task, audience and final surface. Find the time driver. A fixed film plays on a clock, an interaction responds to state or input, a scroll piece maps position to progress, a performance may follow sound, and procedural work may follow a seeded simulation. Decide whether pause, reverse, restart, seek, loop and interruption must work. An effect is useful only if it communicates the intended change in the chosen setting.
+
+Sketch the beginning, consequence and exit. For short work, a few poses, storyboard panels or state snapshots may be enough. Mark what must stay still, what is readable at each beat and the focal point. For character work, identify intent, anticipation, contact, reaction and recovery as the scene needs them. For an interface, identify the value or state before and after motion. For a camera, identify what new information the movement reveals. Do not manufacture a story beat for a precise microinteraction or apply the same rhythm to unrelated subjects.
+
+Explore genuinely different treatments when the brief is open and the choice is consequential. Try a restrained treatment as one viable direction. Compare actual rough playback, including transitions, at the intended size and speed. Select by clarity, character, taste and fit, then refine. Avoid using a movement, preset, camera orbit, spring, hover effect or graphic flourish because it worked in another project. Holds and abrupt cuts can be expressive. So can realistic weight, stylized exaggeration, intentional low frame exposure or quiet responsiveness.
+
+Preserve the source of truth. If revising an existing piece, identify its layers, timing, constraints, state machine or footage before changing it. Protect unrelated timing and manual edits. For multi-tool work record the frame rate, origin, units, axes, object identity, audio sync and color interpretation. Keep output rights and provenance clear for supplied, generated and third-party material. Verify the delivered master opens, edits and exports in the intended environment.
+
+Plan the delivery early. A playable film does not substitute for a reusable scene, sprite action, interactive component or editable timeline when the brief asks for one. A source file does not substitute for a viewable preview. Preserve original aspect and cadence unless asked to change them. Use a reasonable fallback if the requested target cannot play the preferred technique.
+
+For a standalone animation, review the first, middle and final picture without any presentation layer. Keep labels, player chrome and instructions in separate files or an out-of-frame accessibility route unless the animated subject explicitly includes them. For an existing UI integration request, the interface remains the material being animated. Use the exact output size, rate and format the user chose, then verify decode and source editability.
+
+## Cause and attention through time
+
+For a scene with a goal, distinguish what starts the action, what the subject does, what changes because of it and how the change lands. Make a rough version of the consequential moment before polishing an opening. When a camera reveals an object, compare that reveal with the subject's visible search or reaction. If the camera carries everything, decide whether that is the intended story. Reframe, change the subject's action or simplify the camera as the piece needs. Test the final hold separately. It should let the audience register the result without waiting on dead time.
+
+For an explanatory change, name the fact visible at each beat and the supporting evidence. At an intermediate state, ask a viewer what changed and why. If the value is accurate but hard to find, adjust emphasis, proximity or timing. Preserve useful comparative information while improving the surface. A quieter background or a longer reading hold can help more than another layer of motion. These are diagnostics, not required layouts or beat counts.
+
+When exploring alternatives, compare how two rough treatments solve the same cause or information problem. A different color or easing curve alone rarely tests the idea. Keep the choice proportional to the brief and protect supplied direction. Revisit the chosen rough at the intended size before adding detail.
