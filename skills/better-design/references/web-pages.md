@@ -6,7 +6,7 @@ What can a visitor discover, compare or do here that a competitor could not offe
 
 Research the open question. Inspect a relevant working experience and subject material where available. Look closely at the part a screenshot usually omits, such as the transition into use or how the work concludes. A field guide, performance, tool or printed object might teach more about this subject than a site gallery. Choose sources for what they reveal. Record the observation that changed a decision.
 
-A useful experiment from poster design is to find a shared gesture or shape between references. Let one inform structure and another inform surface, then hold the structure still and try a different treatment. Another is to use depth to connect type and image while keeping the reading path intact. Invent your own approach. A borrowed style name tells you little about placement.
+Let a subject-specific relationship organize the page before proposing alternative treatments. Once that relationship has earned its place, vary type, lighting or texture to refine it. Keep these refinements within the same concept.
 
 ## Choose by eye and by use
 

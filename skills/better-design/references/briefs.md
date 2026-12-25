@@ -1,26 +1,24 @@
 # Choosing an original direction
 
-Keep the request intact. Separate the decisions the person made from the ones left to you. For repairs, established interfaces or a supplied composition, explore only the unresolved choice.
+Keep the brief intact. For repairs, established interfaces or supplied compositions, explore only what remains unresolved. Respect concept-only requests and any limits on building or research.
 
-## Find the idea before choosing components
+## Start from the material
 
-Look at real examples doing the same job, including a changed state. Then look outside the category for a relationship worth borrowing. A source might change what stays still, the distance from the subject, how a visitor uncovers information or where a decision happens. Inspect the actual work. Record the observation and its consequence privately. If references are unavailable, use the material at hand and disclose the gap.
+Identify the intended outcome and the choices the user made. Separate them from assumptions about how a page like this usually works. If the brief specifies a gesture and destination, keep both. Ask what could be learned, revealed or controlled on the way there.
 
-Ask what the visitor could do or notice here that would make little sense on a competitor's page. Try letting that answer organize the experience. If the usual introduction vanished, could the visitor discover the point by using the subject itself? If the answer is no, look for a different source of surprise. Keep the brief’s intended level of ambition.
+Inspect a real example doing the same job, including a changed state. Look outside the category for a relationship that could change this work. Record the observation and its consequence privately. Where references are unavailable, use the supplied material and disclose the gap.
 
-## Get past the first idea
+## Make two different proposals
 
-Describe the obvious solution in one sentence. Set it aside. Find a detail in the actual material that suggests a different first encounter. Try an unexpected connection to a different medium, or let a constraint become the source of the idea. Name what you would take from that reference and what would be wrong to inherit. Close the reference and compose with the user's material.
+Start each from a different subject-specific fact or behavior. Before sharing a page shell, sketch what draws attention, what makes the next action intelligible and what changes because of it. Question which destinations, repeated actions and framing elements earn space. Keep working product conventions.
 
-Choose one detail to resolve unusually well. It could be the way a letter meets an image or how a control responds under a finger. Follow the same idea into a later moment without repeating the same visual device. If novelty obscures the task, fix the clarity problem in the stronger concept before falling back.
+Build the cheapest proof of each idea with equally useful content and a working critical action. Assets and infrastructure can be shared. A single configurable prototype can show two directions if it actually changes how the visitor encounters the subject. Alternate camera paths, crops, colors and text positions alone describe one direction.
 
-## Make the choice real
+## Decide from the evidence
 
-Before production, render at least **two** quick studies with the same useful content, real words and believable assets. Let them disagree about the focal point **and** how someone reaches the payoff. In one, question the most automatic assumption in your first sketch. Give the riskier idea a fair test at its hardest moment. Keep familiar controls when they help.
+- **Trace the two paths.** Cover the branding and artwork. Identify the first optional decision that differs and the consequence someone can see. If the paths reduce to the same introduction, action and reveal, replace one with a different premise. Where the action itself is fixed, compare grouping and the order of discovery. Identical required controls or end states are fine.
+- **Test the hard part.** Use the actual gesture or input in each study at a wide and a constrained size. Compare the moments before, during and after the change. Check that the layout viewport matches the intended width. For web studies use the capture and comparison commands in `patterns.md` before selecting. Resolve viewport warnings and inspect shared later states. Scroll samples alone cannot show a gesture or timed reveal.
+- **Repair fairly.** If the distinctive alternative loses because its subject hides text, its action is missing or a transition is unfinished, correct that relationship and recheck the failing state. If the repair still fails, distinguish an intrinsic tradeoff from an unresolved execution problem.
+- **Choose and protect.** Keep one sentence with the deciding evidence and the relationship to preserve. Check the finished work against the selected study. If new navigation, actions or sections restore an unexamined default, test what they contribute before keeping them.
 
-- **Small.** Inspect them side by side. Hide the name and artwork. If the remaining groups, actions and journey occupy the same places, recompose one. A different lens, font, theme or effect cannot do this alone.
-- **Actual size.** Compare the decisive interaction on a wide and a constrained view. Look at type, image edges, material and the transition to the next state. When two details compete, remove one and look again. Keep the expression that makes the subject more legible or memorable.
-- **Challenge the winner.** Identify what the less familiar idea does better. If it loses on clarity, reach or cost, try a repair in its own visual language. Give both ideas equivalent content and working actions. A complete form on one side and an untested picture on the other tell you little about the composition. Compare again after the repair. If both rely on the same arrangement, change how someone enters or uses the experience before selecting.
-- **Decide.** Keep the captures and one sentence about the tradeoff that decided it. Borrow a stronger detail from the other study only if it serves the winner. Inspect the finished build alongside the study to catch the return of a default layout.
-
-For web studies run `node scripts/look.mjs <draft-folder-or-local-url> --study --out <new-private-folder>` per direction. Compare with `node scripts/structure.mjs A B --out options.html`. Open the images and toggle the outlines. For native work use actual previews at a common scale. Studies are disposable and do not replace final verification.
+Use the same studies for Creative Director and the relevant specialists. A familiar solution can win on its merits. The process should leave the visitor with a simpler, more coherent experience.

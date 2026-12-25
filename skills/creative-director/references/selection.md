@@ -1,28 +1,27 @@
 # Choosing a direction
 
-## Find a reason to care
+## Find the decisions that are still open
 
-Read the actual material before choosing a style. Look for an action, constraint, contradiction or sensory detail someone familiar with the subject would recognize. When research is appropriate, inspect an example doing the same job and a reference from a different medium. Look past the opening. Save the specific decision each reference changed. If those sources are unavailable, work from the supplied material and say what you could not check.
+Read the actual material. Separate the required audience, facts, actions and outcomes from habits associated with this category. A required gesture or ending can stay the same across concepts. Identify the most consequential choice the user left open.
 
-Write the idea privately as a cause and a consequence. If the visual treatment could disappear without changing the encounter, find a more consequential relationship. A quiet product can stand out through an unusually clear comparison, a precise gesture or a beautifully handled recovery.
+When research is available and appropriate, inspect a relevant working example past its opening and a source outside the category. Take a relationship that changes a decision in this project. Respect limits on research and use supplied material when needed. Keep the observation private and state any important evidence gap.
 
-## Make alternatives comparable
+## Develop independent alternatives
 
-For open production work, make at least two inexpensive studies. Use the same facts, representative assets and hardest constraint. Follow any more specific study count, medium or review checkpoint in the lead skill. One set of studies can serve all disciplines. For concept-only work, describe or sketch the differences within the requested format.
+For open production work, make at least two inexpensive studies. Follow any more specific requirements in the lead skill. For concept-only work, describe the difference in the requested format. For an established direction, focus on the unresolved detail.
 
-Change both what draws attention and how the person reaches the payoff. One useful challenge is to remove the assumption the strongest sketches share. What if the visitor could act before an explanation? What if a change in scale revealed the essential fact? Invent a different question when neither fits. Changing a theme, shader, camera angle or component library by itself counts as a treatment of the same idea.
+Before drawing a shared frame, give each idea its own reason to exist. Start from a different fact, behavior or tension in the material. Decide what deserves attention, how someone comes to understand it and what changes as a consequence. Share the brief, real content and technical building blocks. Let each idea determine its own grouping, timing and controls.
 
-For each candidate expose the risk early. A film needs the difficult cut in motion. An interface needs the actual operation in a constrained view. An effect needs its source and the response of its surroundings. Hold studies to comparable finish where the decision matters. Spare the rest.
+**Check independence before polishing.** Describe each study without its colors, typography, effects, camera angle or coordinates. Set aside everything the user required. What choice would the audience experience differently? Keep one short observation for each contender linking a specific moment to that difference. A single observation that fits both is a warning. If you cannot, keep the stronger treatment and replace the other premise. Moving a title while replaying the same sequence counts as a variation of one idea.
 
-## Give the surprising idea a fair hearing
+When the task fixes the interaction, vary how the audience learns, compares or anticipates the outcome. A fixed ending is compatible with two genuinely different approaches. Do not invent extra steps or break platform conventions to manufacture variety.
 
-1. Record the first impression before reading the rationale. Cover the names, artwork or effect layer. Compare what the eye follows, what the hand does and what the ending resolves. Where do the proposals still collapse to the same experience?
-2. Separate a broken requirement from unfinished craft. An unreadable label may be fixable. An experience that depends on seeing something the audience cannot see needs a different premise.
-3. Before rejecting the most distinctive viable study, name the concrete disadvantage and try a small repair that preserves its identity. Give the other contender the same opportunity. Compare again with the real content restored. Stop if the problem is intrinsic or the repair exceeds scope.
-4. Choose by observed fit, clarity, character, execution and practical use. Name the most memorable moment and the price paid for it. If the safe option wins, cite what worked better beyond familiarity or polish. If the bolder one wins, show how it still meets the brief. If neither works, rethink the shared assumption before adding detail.
+## Compare at the deciding moment
 
-For example, a restoration archive could invite visitors to align two fragments to reveal a repaired object. If precision dragging fails on a phone, try tap-to-align and a keyboard equivalent before dropping the idea. If the audience needs to compare hundreds of records quickly, direct comparison may be the stronger default. The audience's task decides.
+1. Give the contenders the same essential content, working actions and comparable effort. See each at the intended size and its hardest constraint. Compare the opening, the first meaningful change and the result. For film or sound, watch or listen through the transition.
+2. Name what the strongest unfamiliar idea does better and the precise problem that could defeat it. If the problem is a collision, missing action or unfinished asset, repair the cause while preserving the idea. Check the same moment again. A failed resize alone cannot establish that an idea is unreadable.
+3. Choose by observed fit, ease of use, character and craft. Familiarity is useful when it demonstrably helps. Novelty alone earns no preference. If the choice is open, make it and continue. Keep only the evidence needed to explain the tradeoff and any unresolved limit.
 
-## Carry the decision forward
+## Carry the choice into production
 
-Keep the winning study, the strongest rejected alternative and the reason for the choice. Protect one defining relationship during implementation. Compare the final version with that evidence at the beginning, hardest transition and ending. If the defining moment disappeared, identify the first stage where it was lost. Avoid averaging every contender into the final piece.
+Preserve the winning relationship. Compare the finished work with the selected study at the same moments. For every major addition, identify the user need or production constraint it answers. If the work drifted back to a familiar arrangement, restore the lost strength or show how the new decision better serves the brief. Keep any required consistency intact.

@@ -141,7 +141,7 @@ Start with the person, the job and the actual surface. A page selling software a
 
 **Creative studies and final verification**
 
-On open creative briefs the builder renders two different ideas with the same material before production. Each needs its own focal point and a different way into the task. The [direction guide](skills/better-design/references/briefs.md) leaves the composition open. A focused repair or supplied design stays within the existing direction.
+For an open brief, ask what each study lets someone discover and when. Keep required actions and outcomes fixed. If the alternatives change only the crop, type or styling, keep the stronger treatment and try a different premise. The [direction guide](skills/better-design/references/briefs.md) gives the agent a way to compare equally usable proposals. A focused repair or supplied design stays within the existing direction.
 
 For a static site, compare rough drafts and check the finished export with these commands. Use separate private output folders for studies and the final review.
 
@@ -152,6 +152,8 @@ node skills/better-design/scripts/structure.mjs ./review/a ./review/b --out ./re
 node skills/better-design/scripts/finish.mjs ./dist --out ./review/final
 node skills/better-design/scripts/finish.mjs ./dist --out ./review/final --verify
 ```
+
+Read the [comparison guide](skills/better-design/references/patterns.md) alongside the captures. A width warning means the layout used a different CSS viewport than requested. That capture is excluded from the measurements. Similar placement or matching later outlines are prompts to compare the actual interaction. A shared endpoint may be exactly what the brief requires.
 
 Use the same options on both final commands. Add `--motion` for animation or WebGL, `--app` for software and `--components rules.json` for project checks. Review the screenshots and test the actual task before handoff. Each attempt has its own folder under the output path. The final command checks whether the local built files, options and evidence still match the last run. A failure exits 1. Missing, incomplete or stale evidence exits 2. For a running server use the browser workflow below. No stop hook is installed.
 

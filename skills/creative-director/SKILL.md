@@ -4,7 +4,7 @@ description: "Use for art direction, choosing between creative concepts, or coor
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Creative Director
@@ -13,9 +13,9 @@ Start with the intended experience. What should someone notice, do or feel, and 
 
 **Match the request.** Advice ends in a recommendation. A concept request ends in concepts. A build continues through implementation and verification. Respect requests to skip generation, testing or publication. Use the skills yourself. Routing work grants no permission to start other agents, paid jobs or external actions.
 
-**Choose the direction.** For open work read `references/selection.md`. Compare genuinely different encounters with the same material. Give the most promising unfamiliar idea a fair test before choosing. For a supplied direction, preserve its defining decisions and explore only the unresolved ones. If the user asks for a build and leaves the choice open, decide and continue.
+**Choose the direction.** For open work read `references/selection.md` before designing a shared layout. Separate what the brief fixes from the choices you control. Develop the alternatives from different facts about the subject. For a supplied direction preserve its defining decisions and explore only the unresolved ones.
 
-**Keep the decisive choices.** A recurring structure can survive a complete change of palette and artwork. Describe what a visitor actually does in each direction. If the answers match, change how the subject is encountered. Preserve a shared structure when the task, product or supplied direction depends on it.
+**Before committing to production**, describe what the audience notices, does or discovers next in each study. Ignore changes of style and viewpoint. If the remaining differences are all required by the brief or both studies follow the same optional path, count them as one. Recompose the weaker study around another relationship. Compare the working choices and decide. One comparison serves all specialists.
 
 **Choose the craft.** For mixed work read `references/coordination.md`. Select one lead by the requested deliverable. Load only the specialist guidance needed for the next decision, if installed.
 

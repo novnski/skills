@@ -189,37 +189,56 @@ function placement(frame) {
   return action ? [text,action] : null;
 }
 
-function samePlacement(a,b) {
+function samePlacement(a, b) {
   if (!a || !b) return null;
-  return a.every(([x,y,w,h],i) => {
-    const [u,v,r,s]=b[i];
-    return Math.abs(x-u)<.035 && Math.abs(y-v)<.04 &&
-      Math.min(w,r)>.6*Math.max(w,r) && Math.min(h,s)>.6*Math.max(h,s);
-  });
+  // A shorter label can move a button's center without moving the group.
+  // Compare both elements against the same anchor, never mix opposite edges.
+  return [0, -0.5, 0.5].some(anchor => a.every(([x, y, w, h], i) => {
+    const [u, v, r, s] = b[i];
+    return Math.abs(x + anchor * w - u - anchor * r) < .035 &&
+      Math.abs(y - v) < .04 && Math.min(w, r) > .6 * Math.max(w, r) &&
+      Math.min(h, s) > .6 * Math.max(h, s);
+  }));
+}
+
+// Check CSS layout width, independent of screenshot resolution or device scale.
+export function viewportWarning(label, requested, frame) {
+  if (!frame || !Number.isFinite(requested) || Math.abs(requested - frame.width) <= 1) return null;
+  return label + " requested " + requested + " CSS px but used " + frame.width +
+    ". Check the viewport meta tag and responsive layout before comparing this capture.";
 }
 
 function comparisons(projects) {
   const rows = [];
   for (const width of ["desktop", "phone"]) {
     for (const stage of ["opening", "later", "ending"]) {
-      const frames = projects.map(([dir, report]) => ({
-        label: basename(dir),
-        cells: footprint(report.widths?.[width]?.structure?.[stage]),
-        marks: placement(report.widths?.[width]?.structure?.[stage]),
-      })).filter(f => f.cells);
+      const frames = projects.flatMap(([dir, report]) => {
+        const sample = report.widths?.[width];
+        const frame = sample?.structure?.[stage];
+        if (viewportWarning(width, sample?.width, frame)) return [];
+        const cells = footprint(frame);
+        if (!cells) return [];
+        const marks = placement(frame);
+        const content = frame.boxes.filter(([kind]) => kind === "ink" || kind === "action");
+        return [{label: basename(dir), cells, marks, contentCount: content.length}];
+      });
       for (let i = 0; i < frames.length; i++) {
         const a = frames[i];
         for (const b of frames.slice(i + 1)) {
           const kinds = new Set([...a.cells.keys(), ...b.cells.keys()]);
           let sum = 0;
+          let sharedContent = a.contentCount >= 2 && b.contentCount >= 2;
           for (const k of kinds) {
             const x = a.cells.get(k) ?? new Set();
             const y = b.cells.get(k) ?? new Set();
             let same = 0;
             for (const cell of x) if (y.has(cell)) same++;
+            if ((k === "ink" || k === "action") && (same !== x.size || same !== y.size))
+              sharedContent = false;
             sum += same / Math.max(1, x.size + y.size - same);
           }
-          rows.push({width, stage, a:a.label, b:b.label, samePlacement:samePlacement(a.marks,b.marks), overlap:Math.round(100 * sum / kinds.size)});
+          rows.push({width, stage, a:a.label, b:b.label, samePlacement:samePlacement(a.marks,b.marks),
+            sharedContent, overlap:Math.round(100 * sum / kinds.size)});
         }
       }
     }
@@ -253,14 +272,34 @@ async function compare(args) {
         JSON.parse(await readFile(join(d, "report.json"), "utf8")),
       ]),
   );
+  const warnings = new Set();
+  for (const [dir, report] of projects) {
+    for (const [width, sample] of Object.entries(report.widths ?? {})) {
+      for (const frame of Object.values(sample.structure ?? {})) {
+        const warning = viewportWarning(basename(dir) + " " + width, sample.width, frame);
+        if (warning) warnings.add(warning + " Excluded from measurements.");
+      }
+    }
+  }
   const pairs = comparisons(projects);
+  for (const pair of pairs) {
+    if (pair.sharedContent && pair.stage === "later") {
+      warnings.add(pair.a + " and " + pair.b + " have matching text and control footprints later on " +
+        pair.width + ". Check whether the approaches differ before the shared outcome. Inspect canvas content and try the actual inputs.");
+    }
+  }
+  for (const warning of warnings) console.error("REVIEW  " + warning);
   const studies = projects.some(([,r]) => r.study);
   const similar = [...new Set(pairs.filter(p=>p.samePlacement && p.stage==="opening").map(p=>p.width))];
   const examples = pairs.slice(0,12).map(p =>
     `<li>${esc(p.a)} and ${esc(p.b)} · ${p.width} ${p.stage} · ${p.overlap}%${p.samePlacement ? " · similar text and action placement" : ""}</li>`
   );
   const signals = ["desktop", "phone"].map(size=>{
-    const samples=projects.map(([,r])=>r.widths?.[size]?.structure?.opening).filter(Boolean).map(cues);
+    const samples = projects.flatMap(([, r]) => {
+      const sample = r.widths?.[size], frame = sample?.structure?.opening;
+      return frame && !frame.truncated && !viewportWarning(size, sample.width, frame) ? [cues(frame)] : [];
+    });
+    if (!samples.length) return `<li>${size} · No comparable opening captured.</li>`;
     return `<li>${size} · ${samples.filter(c=>c.opposite).length} of ${samples.length} openings put small elements opposite top actions. ${samples.filter(c=>c.edges.length>1).length} have multiple wide edges.</li>`;
   });
   let html = `<!doctype html><html lang="en"><meta charset="utf-8">
@@ -286,6 +325,7 @@ label{display:inline-block;margin-right:1.4em;cursor:pointer}input{width:18px;he
 ${projects.length>1 ? "<ul>"+signals.join("")+"</ul>" : ""}
 ${examples.length ? "<p>Closest outlines use approximate overlap on a 24 × 16 grid, averaged across kinds of mark. Empty or partial frames are skipped. Similarity cannot judge quality or originality.</p><ul>"+examples.join("")+"</ul>" : ""}
 </details></header>
+${warnings.size ? '<ul aria-label="Review before choosing">' + [...warnings].map(w => "<li>" + esc(w) + "</li>").join("") + "</ul>" : ""}
 <p>${similar.length ? "<strong>Similar placement on "+similar.join(" and ")+".</strong> The main text and a nearby action align across openings. " : ""}Compare what draws the eye and how the next action changes.</p>
 <input type="checkbox" id="real" ${studies?"checked":""}><label for="real">Screenshots</label>
 <input type="checkbox" id="phone"><label for="phone">Phone</label>

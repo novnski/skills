@@ -4,14 +4,14 @@ description: "Use to design, implement or review websites, apps, dashboards, nav
 license: MIT
 metadata:
   author: novnski
-  version: "1.22.0"
+  version: "1.23.0"
 ---
 
 # Better Design
 
-Honor the brief and the host product. For **original design with open direction**, read `references/briefs.md` before building. Render at least two genuinely different rough ideas. Compare them at thumbnail and working size, including the most important action. Choose by eye and by use. Before ruling out the most distinctive viable idea, try to solve its main weakness. Variations in styling or camera angle alone count as one idea. For a supplied design or focused change, preserve what works.
+Honor the brief and the host product. For **original design with open direction**, use `references/briefs.md` before choosing a shared layout. Render at least two alternatives based on different ideas. Reuse qualifying studies from `creative-director`. For a supplied design or focused change, preserve what works.
 
-**Check the composition by eye.** Cover the branding and compare where attention starts, how someone acts and where the experience ends. If a different subject would fit unchanged, revisit the underlying arrangement. Look for a reason in the material for the type, palette, framing and decoration. A measured pattern is a prompt to inspect, never a vote against a style.
+**Before selecting**, compare the first meaningful change as well as the opening. Point to a difference in what someone can discover or do beyond the required steps. Two treatments of one sequence count as one idea. Replace a duplicate before committing to production. Keep a familiar pattern when it serves a real need.
 
 Read `references/shared.md` and only the route you need. For mixed projects choose per surface and test the crossing. In review mode report findings within scope.
 
@@ -22,4 +22,4 @@ Read `references/shared.md` and only the route you need. For mixed projects choo
 
 Keep the host task and layout in charge. For a mixed experience, reuse the selected study. Open only the needed specialist if available. Use `make-animation` for choreography, `make-vfx` for effects direction, `interactive-3d` for a working model or `shader-surfaces` for a material. Keep the interface usable if an enhancement fails.
 
-Before handoff follow `references/self-review.md`. Inspect the final render, exercise the main action and return, fix the weakest concrete issue and recheck. Use `references/component-checks.md` for measurements and `references/patterns.md` for repeated layouts. If no peers are available, open `references/repetition.png` after composing. Run tools directly to keep their source out of context.
+Before handoff follow `references/self-review.md`. Inspect the final render, exercise the main action and return, fix the weakest concrete issue and recheck. Use `references/component-checks.md` for measurements and `references/patterns.md` for repeated layouts. Without peers, consult `references/repetition.png` only after drafting your own alternatives. Run tools directly to keep their source out of context.

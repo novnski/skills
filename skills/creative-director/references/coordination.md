@@ -30,7 +30,7 @@ A person asking for an individual technique can start with its skill directly. F
 
 Avoid reloading shared guidance twice. `make-animation` and `make-vfx` both carry the essential production notes. For a technical problem open the relevant implementation guide once. Keep measurements with the host review and judge visual choices in their actual setting.
 
-For example, a visitor tuning a synthesizer may need to hear a change while the matching physical knob turns. Choose one normalized value shared by the accessible control, sound engine and model. Pick the actual knob in the displayed viewport. Convert a drag to the same value a key press changes. Have both routes update one parameter and invalidate the view. Check the audible response and knob position after interrupting the camera move. If a flat instrument already makes this easier to play, keep that version. A shader, a simulation and a finishing pass need their own reasons to enter the piece.
+Separate shared engineering from shared design. Reuse assets, data, input semantics and rendering code across studies. Let each study decide how the audience first encounters the subject and reaches the outcome. Defer any shared staging or interface that the brief leaves open. When control passes between media, carry the same value through every representation. Verify a change by each input method and interrupt the transition midway.
 
 ## Agree on what crosses between disciplines
 

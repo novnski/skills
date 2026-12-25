@@ -31,7 +31,7 @@ import { summarize, reviewHTML } from "./audit.mjs";
 import { observe } from "./observe.mjs";
 import { review, validateProfile } from "./measure.mjs";
 import { measure } from "./palette.mjs";
-import { structure, svg, cues } from "./structure.mjs";
+import { structure, svg, cues, viewportWarning } from "./structure.mjs";
 import { reviewMotion, sendAsset, textKey } from "./motion.mjs";
 import { appSurface, reviewApp, probeBridge, navigationEvidence } from "./app.mjs";
 
@@ -337,6 +337,12 @@ async function reviewPage() {
         shapes.later = await sketch("-later");
       }
       out.widths[name] = {width,structure:shapes};
+      const warnings = new Set(Object.values(shapes).map(view => viewportWarning(name, width, view)));
+      for (const warning of warnings) {
+        if (!warning) continue;
+        (out.studyWarnings ??= []).push(warning);
+        console.error("REVIEW  " + warning);
+      }
       continue;
     }
     await inspect(name);
