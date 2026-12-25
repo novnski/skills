@@ -4,7 +4,7 @@ description: "Design, build, improve or review command-line tools (CLIs) and int
 license: MIT
 metadata:
   author: novnski
-  version: "0.6.2"
+  version: "0.6.4"
 ---
 
 # Make TUI
@@ -30,7 +30,7 @@ When choosing a stack or looking for equivalents, see `references/stacks.md`. Fo
 
 For substantial original work, read `references/visual-review.md`, `references/craft.md` and the relevant parts of `references/components.md`. Even with a short prompt, explore the subject before settling on a shell. Render two different working ideas on the same task. Inspect their actual appearance and use both. Then revise the stronger one using the best criticism you can support. Save comparable evidence of the alternatives and the delivered result. Keep this within the current session. No outside critique or prior designs are required.
 
-For a focused change, preserve the surrounding language and use just the relevant component guidance. For graphics, motion or performance measurement read `references/rendering.md`. A quiet tool and an expressive experience can both show care.
+For a focused change, preserve the surrounding language and use just the relevant component guidance. For animated state changes, graphics or performance measurement read `references/rendering.md`. When working under `creative-director`, keep the terminal in charge of input, cell geometry and shell output. A quiet tool and an expressive experience can both show care.
 
 Read `references/interaction.md` for focus, input, lifecycle, streaming data, safety and shell behavior. Complete the defining journey through its consequence and return. Identify simulations. Never imply a save, copy or remote action succeeded without evidence.
 

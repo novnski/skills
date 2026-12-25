@@ -9,3 +9,11 @@ Motion should explain a transition, rhythm or spatial change, or be the point of
 For performance distinguish process start to first **useful content**, input to visible update, draw/diff CPU time, bytes flushed, idle cost, sustained memory, peak RSS and shipped size. A first escape byte or native build time measures something else. Record platform, versions, dimensions, data, terminal or PTY, sample count, warmup, spread and exact commands. Alternate comparable runs. State whether rendering to pixels is included. Verify equal outcomes first. Compare distributions and avoid generalizing a microbenchmark.
 
 A PTY may position individual words with cursor escapes. Wait for decoded cells or a validated final marker plus frame completion. Drain output through exit to avoid timing a blocked writer. Compare shell flags again after reading a normal line if the OS marks input pending.
+
+For a terminal scene with many moving marks, keep simulation positions in continuous units and convert to cells only for drawing. If available, adapt the bounded pool and deterministic replay in `sprite-scenes`. Pick the visible mark per cell by depth and stable draw order, compare against the previous cell buffer, then clear vacated cells in the same write. Recompute projection on resize without resetting simulation state. Keep the text renderer and input loop in charge.
+
+## Keep a moving target recognizable
+
+For an animated change, follow the same logical item through the redraw. Anchor by record identity and grapheme-safe cell position. A filter, resize or incoming update can move the row. Keep focus on the intended item, or identify the new target if it disappears. Check entry, an intermediate redraw, the confirmed change and return. Interrupt the transition with the next valid keystroke and shrink the terminal mid-change.
+
+Render a plain or reduced-motion path that communicates the same result immediately. Keep decorative frames out of redirected output and machine-readable streams. A routine command needs no animation. Use the terminal's replay and capture tools for the check.

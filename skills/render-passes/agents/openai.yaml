@@ -1,0 +1,4 @@
+interface:
+  display_name: "Render Passes"
+  short_description: "Compose screen effects and control final color output"
+  default_prompt: "Use $render-passes to integrate the effect into the existing renderer and compare the source, isolated contribution and final output."

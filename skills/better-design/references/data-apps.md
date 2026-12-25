@@ -32,7 +32,7 @@ If selecting a metric changes a plot, make the selector operable and its state v
 
 ## Charts and dashboards
 
-Choose the representation that answers the question. Compare magnitudes on a common baseline, show change across ordered time, and use distributions or small multiples when averages conceal variation. Use a table or sentence when it answers better. Avoid decorative three-dimensional distortion and unrelated dual axes. Start magnitude bars at zero. Label any intentional nonzero range where it changes interpretation. Show gaps and uncertainty honestly.
+Choose the representation that answers the question. Compare magnitudes on a common baseline, show change across ordered time, and use distributions or small multiples when averages conceal variation. Use a table or sentence when it answers better. Avoid decorative three-dimensional distortion and unrelated dual axes. Start magnitude bars at zero. Label any intentional nonzero range where it changes interpretation. Show gaps and uncertainty honestly. Test a one-value series and an isolated zero between gaps. Each real observation needs a visible mark even when no line can connect to it. Use `isolatedPoints` in `component-checks.md`.
 
 Label directly when possible. Use consistent series identities and scales for comparisons. Choose categorical, sequential or diverging palettes according to meaning. Reserve status semantics and distinguish categories with text, position, pattern or shape. Check contrast on dark backgrounds and inside selection. Provide a concise takeaway, units and access to the underlying values or an equivalent accessible representation. Hover tooltips need keyboard and touch equivalents. Avoid a tab stop for every point in a long series.
 

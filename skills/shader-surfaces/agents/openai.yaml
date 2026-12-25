@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shader Surfaces"
+  short_description: "Build responsive materials and image-bound shaders"
+  default_prompt: "Use $shader-surfaces to build a material response tied to this subject and keep its image, input and fallback aligned."

@@ -1,0 +1,26 @@
+# Direct contact and persistence
+
+For free spray, individual particles plus collision may be enough. For liquid whose bulk must displace, conserve volume and drive secondary spray, consider a free-surface solver such as FLIP. For material whose deformation and constitutive response matter, investigate a supported material point method. For thin constrained surfaces, fibers or small collections of interacting elements, consider a position-based solver. Check the actual material models and available coupling in the installed tool. Test one representative boundary before committing. Compare [SideFX MPM](https://www.sidefx.com/docs/houdini/mpm/workflow), [FLIP](https://www.sidefx.com/docs/houdini/nodes/dop/flipsolver) and [Vellum versus FLIP](https://www.sidefx.com/docs/houdini/vellum/vellumvsflip).
+
+The supplied grid models a sheet of flow. It can carry a mark but has no free surface, breaking waves, depth, solid obstacles inside the field or volume conservation for a liquid body. Use the host's particle, surface or volume solver for those requirements. For a single isolated ripple, a timed radial displacement may be enough.
+
+## Work through a surface strike
+
+1. Establish the instant and point of contact in the same coordinates as the surface. Inspect the clean plate and collision proxy. Sample relative velocity along the local normal. A glancing strike should differ from a perpendicular one.
+2. Build the displacement or graphic contact shape. A shallow skim can throw a sheet along travel with a lower wake behind it. Separate the continuous sheet, torn edges, heavy drops, fine mist and returning ripples where visible. In 2D, redraw the silhouette as it opens, breaks and rejoins the surface. Preserve useful negative space.
+3. Integrate released drops using the scene clock. Gravity bends their paths. Air drag affects small mist strongly. Sweep the segment from the previous position to the new one or substep near thin colliders. At re-entry, remove, merge or emit a smaller response. Bound the number of generations.
+4. Let the receiver change. A ripple begins at its own impact time. Use surface distance from that impact and elapsed time to place its front. Attenuate with distance and time. Decide how boundaries reflect or interrupt it. Distort reflections and illumination consistently with the surface normals.
+5. Check before contact, maximum spread and the settling interval against the clean shot. A particle pass may be hiding a missing depression, a reflection crossing the wrong object or a disconnected shadow. Keep only layers that earn their place.
+
+## Pick the field and verify the result
+
+- **Smoke, clouds and mist.** Design sources, obstacles, prevailing flow and buoyancy at a useful scale. Inspect density slices, velocity and boundaries before increasing resolution. A fine turbulent field cannot restore a missing broad roll. Check dissipation against travel time. Separate density, emission and scattering so bright regions do not automatically become opaque. Test the volume against light and dark backgrounds.
+- **Liquids.** Check units, closed collision geometry, surface thickness, inflow and outflow, particle separation and pressure behavior. Compare volume over time where conservation is expected. Inspect the reconstructed mesh at the silhouette and thin sheets. Excessive smoothing can erase breakup. Derive foam or spray from meaningful curvature, speed or impact regions and let it persist after the trigger falls.
+
+A useful lesson from [Pixar's 2026 fire production paper](https://research.pixar.com/docs/2026.SiggraphTalks.GGL.pdf) is to connect the event to changes in its surroundings. For a fictional spreading transformation, store first arrival time on the receiver. Derive a moving active edge from local elapsed time. Drive temporary illumination, delayed material change, secondary release and a persistent mark from that same history with different response curves. Check the bare receiver pass. It should explain where the event has been even after the active effect disappears. Keep high-detail simulation near decisive interactions and use less expensive art-directed representations where the camera cannot distinguish them.
+
+For interactive work, store checkpoints or evaluate analytically when reversal is required. Reset feedback buffers on discontinuous seeks, resizes or camera cuts as appropriate. A negative time step does not undo random births or dissipative integration. Compare the same moment after forward play, backward seek and restart. In offline work, cache the approved coarse behavior, record invalidating inputs and compare the refined result at matched times. Check a reopened frame from the middle with the source cache unavailable to expose missing dependencies before handoff.
+
+## Separate numerical errors from artistic choices
+
+Record the stroke once in field coordinates. Display velocity direction, density and the final shaded response separately. Compare the same instant after halving the time step, then after changing grid resolution. Keep physical speed and brush footprint fixed by rescaling their grid units. If the direction changes when only the display resolution changes, check coordinate conversion. If a dye front vanishes while velocity persists, inspect interpolation and dye loss before increasing force.

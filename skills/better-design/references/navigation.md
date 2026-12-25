@@ -1,42 +1,13 @@
-# Decide how people get around
+# How people move
 
-Read this before placing the name, drawing a shell, picking a navigation component or planning a responsive variation. Apply it to the routes in scope. Preserve a supplied layout, an established system and learned platform behavior. A small edit does not invite replacing the product's navigation.
+Trace a real trip from arrival to the useful outcome and back. Include a deep link or return visit. What does someone switch between repeatedly? What do they need only at a particular decision? Distinguish a destination from a command, a filter, a mode and an indication of state.
 
-## Start with the trip
+Let those trips guide discoverability, placement, persistence and grouping. No region, edge or control has priority by default. Avoid inventing routes to fill a component. Keep familiar platform behavior and the host product’s learned routes. A site may end when its content ends.
 
-Sketch the work or content without adding global navigation. Start at a believable entry point, including a return visit or a deep link. Trace where the person needs to go, what they need to see before going, whether they are likely to switch repeatedly, and how they get back with their place intact. Try a second, less obvious but important trip.
+On an open layout compare credible alternatives in the actual space. Include the commands in each. Judge orientation, reach, task speed, simultaneous context and the room left for the work. Test what changes under constraint. For a redesign compare access before and after. A short private note is enough for a consequential choice.
 
-Separate actual destinations from commands, filters, modes, progress, identity and status. Ask which ones are global, which depend on the current object and which already have a natural route in the content. A name establishes identity. It creates no obligation to build a bar. An action can belong beside its effect. A short self-contained experience can be complete with **no dedicated navigation**. A product with real destinations must keep them findable.
+## Verify
 
-Make this choice while sketching, before seeing a component gallery or installing a shell. Now decide which routes deserve permanent space. For each persistent element, name the trip that gets harder without it. Consider a materially different relationship between movement and content. Could the work itself carry the route? Would switching become slower? Would a stranger still know what is possible? Resolve these questions from the actual subject, frequency, input and your own taste. Set placement, persistence, prominence, grouping and visual character together. A conventional bar is appropriate when it wins this comparison. There is no preferred edge, count, component, rotation or quota.
-
-For new work record one short **Navigation** decision in the existing brief. Give the important trip, what stays available and why, what changes when space tightens and how return works. If nothing needs to persist, say how the person gets through. For a redesign compare access before and after. Write enough to make the decision testable. Do not display this explanation in the UI.
-
-
-## Compare the actual space
-
-For new websites, make this decision inside the competing compositions in `web-pages.md`. Begin with the visitor's real destinations and the material itself. A label at one corner, links at the other and a rule below can recreate a masthead even in a transparent overlay. Consider the identity, the route and the surrounding space together. Rehearse the trip with essential actions present in every study. Preserve a conventional region when it helps.
-
-For new applications with open structure, compare working arrangements at realistic and constrained sizes. Build the version without a dedicated brand strip first. Rehome every necessary command and make use of the reclaimed space. Compare it with an equally functional alternative. Keep a separate region when it improves orientation, frequent movement, clarity of scope or an established host convention. Resolve ties in favor of the work. Save evidence and the reason privately.
-
-## A visitor and a returning operator need different things
-
-**Website.** Decide what a newcomer would try to reach out of reading order. A route earns space through genuine demand, a long distance, orientation or a meaningful choice. Do not invent sections or turn every heading into a link to populate a component. Design identity, entry into content and the ending together. Place an action where someone has enough information to take it. Repeat it only when distance or a different context earns another route. A long or multi-page site needs an intelligible way to change course, including from an interior page. Content can be navigation when its affordance is legible and operable.
-
-**Application.** Begin inside the work. Make the current account or workspace, selected object, tool, scope and next meaningful operation clear to the extent needed. A product title, links to explanatory sections and a promotional button do not provide application navigation. A toolbar operates on something. A destination changes where someone works. A mode changes how an action behaves. Give each the right scope, state and lifetime. Let genuine peer switching, depth, simultaneous comparison, editing or a single focused task determine the structure. Do not substitute a stock sidebar or bottom strip for a stock website masthead.
-
-**Native host.** Use system navigation behavior, Back, menus and window controls where applicable. Decide which destinations and commands the product needs before instantiating a container. Respect familiar placement and stable order within a product. Preserve the system's useful ways to reach the same action, including keyboard, menu and contextual access. Glass is a material choice after the route is settled.
-
-**Mixed work.** A site's product demonstration can contain genuine app controls. Give the outer journey and inner task separate owners. Do not reuse a marketing shell inside a signed-in tool by inertia. A shared brand can live in type, content and interaction without identical chrome. Conversely, keep an established cross-product shell when people depend on it.
-
-## Prove it works
-
-- Cover the name. Identify where you are, the most useful next action and the way back. Enter from the middle. Switch destinations and return. Keep filters, drafts, scroll, playback or selection where expected. Use actual history or native navigation semantics. Undoing an edit and going Back are different operations.
-- At compact width, reprioritize from the trips. Do not hide every route behind an icon by reflex. If something collapses, give it a recognizable, named trigger. Expose current location and expanded state. Check both sides of the breakpoint, orientation change while open, dismissal and focus restoration. No invisible duplicate controls in the tab order.
-- For the web, use real links with meaningful targets for travel, buttons for commands and native disclosure behavior where it fits. Label distinct navigation landmarks. Supply a way past repeated chrome. Use `aria-current` for a current link where appropriate. Tabs, application menus and disclosure lists have different keyboard contracts. Ordinary links do not need ARIA menu roles. A modal drawer contains and restores focus. A nonmodal disclosure must allow people to continue through the document.
-- Try keyboard only, a pointer without hover and touch. Inspect focus at meaningful stops, including after a route change, Escape, scrolling under persistent surfaces and after opening the keyboard. Check long labels, zoom, safe areas, multiple windows and system Back. Avoid unreachable controls, hidden anchor headings, scroll traps and focus behind overlays. Check status and location without color. Use a visible accessible alternative to any spatial, gestural or animated route.
-- For a set of designs, compare wide **and narrow** entry and interior states with names obscured. Trace what persists, where actions live, what collapses and how the person returns. If unrelated subjects share the same arrangement, demand a separate task reason for each. Redesign the weakest unjustified choice. A different hue, radius, wordmark or icon set leaves the route unchanged. Preserve deliberate consistency across related screens. Do not distort a good route simply to score as different.
-
-In browser reports, `widths[].navigation` inventories exposed navigation regions, links, tabs and toolbars. Its `firstViewport` field samples the geometry of up to 100 visible landmarks and controls, including fixed or sticky ancestry. Compare it with the actual captures. Ordinary containers, shadow trees and custom gestures can escape this inventory. Zero navigation regions can be correct. Inspect any unnamed links, ambiguous landmark names or repeated destinations. Counts cannot tell which route a person will find.
-
-Use the [WAI navigation guidance](https://www.w3.org/WAI/tutorials/menus/), [disclosure navigation example](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/) and [consistent navigation criterion](https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation.html) for behavior. For native conventions see [apple.md](apple.md), [desktop.md](desktop.md) and [mobile.md](mobile.md). These are constraints on usable movement. The composition is yours.
+- Start inside the experience. Reach a less obvious destination, change scope and return. Preserve location, selection, drafts, filters, scroll and keyboard focus as appropriate.
+- Keep links addressable and actions operable. Distinguish navigation landmarks and current state for assistive technology. Try keyboard, touch, long labels, zoom and the on-screen keyboard. Check focused controls and the final item around persistent surfaces.
+- Inspect `widths.*.navigation` in the browser report. It samples exposed regions and first-view controls. Test actual transitions separately. On native targets use platform navigation, accessibility and restoration tests.

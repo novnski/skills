@@ -4,7 +4,7 @@ description: "Create, direct, edit or review animation for interactive interface
 license: MIT
 metadata:
   author: novnski
-  version: "0.8.0"
+  version: "0.10.0"
 ---
 
 # Make Animation
@@ -22,10 +22,10 @@ For an **open expressive piece**, read `references/spectacle.md` before choosing
 - **Interactive web, native or game motion** reads `references/interactive.md`. State changes, input, scroll, gestures and interruption need an explicit relationship between visible motion and the underlying state.
 - **Drawn, vector, pixel, cutout, puppet, stop motion or 2.5D** reads `references/drawn.md`. Preserve pose language, exposures, silhouettes and editability. Distinguish captured practical motion from computer-made imitation.
 - **3D animation or engine clips** reads `references/spatial.md`. Plan camera and contact as well as object motion. Verify the editable scene and destination playback when exporting.
-- **Motion graphics, kinetic type, diagrams, data or video** reads `references/editorial.md`. Organize information in time, keep text and values accurate, and align picture, captions and audio on one time base.
-- **Mixed work** uses the relevant routes together. Establish one frame rate and origin, coordinate convention, camera relationship, color interpretation and delivery contract. Coordinate with an effects or interface workflow if those parts are also requested.
+- **Motion graphics, kinetic type, diagrams, data or video** reads `references/editorial.md`. For recorded product demos use its crop, cue and transition checks. Preserve text and values through the edit.
+- **Mixed work** uses the relevant routes together. Establish one frame rate and origin, coordinate convention, camera relationship, color interpretation and delivery contract. Own timing and movement. If installed, use `better-design` for the host interface or `make-vfx` for the effect. Reuse existing direction studies when they show the required action in motion.
 
-For a new 2D film use `references/production-2d.md`. For a true 3D film use `references/production-3d.md`. For bare interactive artwork use `references/production-web.md`. Read only the route that fits the actual deliverable.
+For a new 2D film use `references/production-2d.md`. For a true 3D film use `references/production-3d.md`. For interactive artwork or web renderer choices use `references/production-web.md`. For web motion references, film seeking, poster handoffs and frame sequences use `references/web-media.md`. Use `sprite-scenes` for sprite batching or `interactive-3d` for camera and picking code when available. Read only the route that fits the actual deliverable.
 
 For an **open 2D showcase**, make at least three short bare **moving** studies of the same decisive beat before choosing the full treatment. Derive genuinely different form construction, perspective, motion language, timing, texture and composition from the subject and emotion. Before review, compare their actual clips and matched moments. If they keep the same figure scale, shot geography and body construction while swapping effects, count them as one direction and rebuild alternatives. Preserve and anonymize the distinct clips, then **stop before full treatment** for a separate blind style-selection review when independent review is available within authorization. An independent reviewer must be a separate actual reviewer or process with its own saved ballot; invented reviewer voices, self-votes and a note called "blind review" do not qualify. If that review is unavailable, hand off the studies as pending. Allow every direction to fail. Use `references/production-2d.md` and `references/style-selection.md`. Respect an explicit style or a narrow repair instead of reopening art direction.
 

@@ -2,6 +2,18 @@
 
 Use this when the deliverable itself is interactive artwork or the existing project is a browser experience. The browser is a rendering and input surface. For a standalone animation, start with the moving stage filling the intended viewport. Gesture, pointer and keyboard can act directly on the subject. Keep instructions in a README or separate accessible route, and keep visible buttons, labels, sliders, headers and player controls out of the captured art unless the subject explicitly requires them. When the user asks to animate an existing website or app interface, that interface is the subject and should be preserved.
 
+## Choose a renderer for the action
+
+Keep the host stack. For a crowd or burst, group images by sampling needs. Keep static frame data separate from changing transforms. Recycle expired slots without changing translucent draw order. Derive filter bounds from silhouette and travel during exposure. Use `sprite-scenes` for a bounded pool, replay seed and trail bounds. Inspect the same strike with filters disabled.
+
+For camera travel and occlusion, frame the extreme poses and project the focal point through the actual camera. Use `interactive-3d` for perspective fitting, viewport-relative picking and idle scheduling. Let one frame hook own the camera. Suspend orbit damping during a directed move, transfer the current pose and target on interruption, and verify that the first user movement continues from the visible pose.
+
+Map interactive time to input and offline time to frame index. Keep both paths calling the same pose function where possible. Test an irregular jump and a return to the same point. Reset simulation history when needed and release owned textures, listeners and timers on teardown.
+
+Use `web-media.md` for a filmed source, reversible playback or frame sequence. Keep the story and intended timing stable when changing delivery technique.
+
+## Block and verify
+
 Block the subject at entry, during the defining input, at consequence and on return before adding styling. Mark the actual canvas, SVG or scenic root with a stable selector. A full-height `main` or background does not prove that the animation fills the frame. Measure the stage itself at desktop and phone sizes. For a user-requested full-viewport animation, a stage intersection under roughly 80% of viewport area is a triage signal that calls for visual review and usually a new composition. Purposeful negative space inside a full-sized stage is valid. The metric cannot certify artistic use of the area.
 
 ```js

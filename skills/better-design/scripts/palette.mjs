@@ -107,19 +107,9 @@ export function pictureTexture(file, rect) {
   return { edges: pairs ? Math.round((1000 * jumps) / pairs) / 10 : 0, ground };
 }
 
-// Include all pixels here. A cast in a full-bleed photo can dominate a neutral UI.
-// This broad signal needs visual review, especially near hue boundaries.
-export function greenReview(m) {
-  const share = Math.round(10 * m.families.filter(f => f.name === "green" || f.name === "teal")
-    .reduce((sum, f) => sum + f.all, 0)) / 10;
-  return { share, review: share >= 30 };
-}
-
 function report(m) {
   const colors = m.families.map(f => f.name + " " + f.all + "%").join(", ");
-  const signal = greenReview(m);
-  return [m.image + " (" + m.size + ")", "  Visible colors including artwork: " + (colors || "neutral"),
-    "  " + (signal.review ? "REVIEW" : "INFO") + "  Green and teal " + signal.share + "%. Inspect the whole scene and its source."].join("\n");
+  return m.image + " (" + m.size + ")\n  Visible colors including artwork: " + (colors || "neutral");
 }
 
 if (process.argv[1]?.endsWith("palette.mjs")) {
@@ -127,6 +117,6 @@ if (process.argv[1]?.endsWith("palette.mjs")) {
   if (!files.length) { console.error("usage: node palette.mjs [--json] <screenshot.png> [...]"); process.exit(2); }
   for (const file of files) {
     const m = measure(file);
-    console.log(json ? JSON.stringify({ ...m, green: greenReview(m) }) : report(m));
+    console.log(json ? JSON.stringify(m) : report(m));
   }
 }

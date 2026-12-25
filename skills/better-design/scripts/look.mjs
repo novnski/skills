@@ -1,14 +1,15 @@
-// Opens the built page in a real browser, captures it at three widths, and checks what can only be seen once it
+// Opens the built page in a real browser, captures it at three widths and probes a short screen, and checks what can only be seen once it
 // is rendered. Prints PASS, FAIL or NOTE for each check. Inspect the captures and exercise the actual routes separately.
 //
-//   node look.mjs <project folder | URL> [--out <folder>] [--motion] [--app] [--probe-bridge] [--json]
+//   node look.mjs <project folder | URL> [--out <folder>] [--study | --motion] [--app] [--probe-bridge] [--components rules.json] [--json]
 //
 //   <project folder>   a static site with index.html: it is served locally for the run
 //   <URL>              a page that is already being served, e.g. http://localhost:5173/
 //   --out              where the captures and report go (default: .interface-design/review in the current folder)
+//   --study            capture rough desktop and phone studies for structure.mjs only
 //   --motion           also sample forward and reverse scroll, reduced motion and failed enhancements (see references/motion.md)
 //   --motion-block=GLOB  also block matching URLs during the failure sample, e.g. '--motion-block=*/frames/*'. Repeatable.
-//   --allow-green       reviewed exception for required color or accurate subject matter
+//   --components FILE   verify measured components against project-defined rules at each width
 // Historical layout flags are accepted for compatibility. They do not determine composition.
 //   --app              review an app workspace. Also enabled by Surface: app in .interface-design/system.md.
 //   --probe-bridge     separate reload with a simulated WebMCP registration target. Use only to test that integration.
@@ -25,23 +26,45 @@ import { readFile, writeFile, mkdir, mkdtemp, rm, readdir, realpath, stat } from
 import { existsSync } from "node:fs";
 import { tmpdir, homedir } from "node:os";
 import { join, extname, relative, resolve, sep } from "node:path";
-import { measure, greenReview } from "./palette.mjs";
+import { inspectDesign } from "./principles.mjs";
+import { summarize, reviewHTML } from "./audit.mjs";
+import { observe } from "./observe.mjs";
+import { review, validateProfile } from "./measure.mjs";
+import { measure } from "./palette.mjs";
 import { structure, svg, cues } from "./structure.mjs";
 import { reviewMotion, sendAsset, textKey } from "./motion.mjs";
 import { appSurface, reviewApp, probeBridge, navigationEvidence } from "./app.mjs";
-import { HABITS, visibleLayer } from "./habits.mjs";
 
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(name);
 const option = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : null; };
+if (flag("--help")) {
+  console.log("node look.mjs <folder or URL> --out <directory> [--app] [--motion] [--components rules.json] [--json]\nUse --study alone for a quick draft in a new folder. Compare drafts with structure.mjs. Use finish.mjs for static handoff.");
+  process.exit(0);
+}
+const study = flag("--study");
+if (study && ["--motion","--components","--probe-bridge","--app"].some(flag)) {
+  console.error("Use --study alone with a target and its own --out directory."); process.exit(2);
+}
 const block = argv.filter(a => a.startsWith("--motion-block=")).map(a => a.slice("--motion-block=".length));
 if (block.length && (!flag("--motion") || block.some(pattern => !pattern))) {
   console.error("Use --motion with one or more quoted --motion-block=GLOB arguments.");
   process.exit(2);
 }
-const target = argv.find((a, i) => !a.startsWith("--") && argv[i - 1] !== "--out" && argv[i - 1] !== "--ui-sdk-ruled-out" && argv[i - 1] !== "--no-agent-bridge");
-if (!target) { console.error("usage: node look.mjs <project folder | URL> [--out <folder>] [--motion] [--app] [--probe-bridge] [--json]"); process.exit(2); }
+const target = argv.find((a, i) => !a.startsWith("--") && argv[i - 1] !== "--out" && argv[i - 1] !== "--components" && argv[i - 1] !== "--ui-sdk-ruled-out" && argv[i - 1] !== "--no-agent-bridge");
+if (!target) { console.error("usage: node look.mjs <project folder | URL> [--out <folder>] [--study | --motion] [--app] [--probe-bridge] [--components rules.json] [--json]"); process.exit(2); }
 const outDir = resolve(option("--out") || ".interface-design/review");
+let rules;
+if (flag("--components")) {
+  try {
+    rules = JSON.parse(await readFile(option("--components"), "utf8"));
+    validateProfile(rules);
+    if (rules.unit !== "css-px") throw Error("Browser profiles require css-px");
+  } catch (e) { console.error("UNVERIFIED component rules:", e.message); process.exit(2); }
+}
+if (study && (!option("--out") || existsSync(outDir))) {
+  console.error("Choose a new --out directory for each study."); process.exit(2);
+}
 const APP = await appSurface(target, flag("--app"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -117,7 +140,7 @@ if (!/^https?:\/\//.test(target)) {
 
 // ---- drive the browser over the DevTools protocol
 const profile = await mkdtemp(join(tmpdir(), "look-"));
-const chrome = spawn(browserPath, [/headless[-_]shell/.test(browserPath) ? "--headless" : "--headless=new", "--remote-debugging-pipe", `--user-data-dir=${profile}`, "--hide-scrollbars", "--no-first-run", "--no-default-browser-check", ...(flag("--motion") ? ["--enable-gpu"] : ["--disable-gpu"]), "about:blank"], { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] });
+const chrome = spawn(browserPath, [/headless[-_]shell/.test(browserPath) ? "--headless" : "--headless=new", "--remote-debugging-pipe", `--user-data-dir=${profile}`, "--hide-scrollbars", "--no-first-run", "--no-default-browser-check", ...((study || flag("--motion")) ? ["--enable-gpu"] : ["--disable-gpu"]), "about:blank"], { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] });
 const cleanup = async () => { try { chrome.kill(); } catch {} if (server) server.close(); await sleep(300); await rm(profile, { recursive: true, force: true }).catch(() => {}); };
 // Chrome's debugging pipe sends UTF-8 JSON followed by NUL. Large full-page PNGs
 // can exceed a WebSocket client's message limit. Keep the exact PNG and use pipes.
@@ -218,41 +241,17 @@ const READABILITY = `(() => {
   return { checked, skipped, ...(stateDependent.length ? { stateDependent } : {}), ...(deferred.length ? { deferred } : {}), low: [...new Set(low)], buttons, fields, broken: [...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.currentSrc || i.getAttribute("src")) };
 })()`;
 
-// The shape of the first screen: where the headline sits, what the main visual is and where, and three habits of
-// generated pages around them.
-const FIRST_SCREEN = `(() => {
-  const vw = innerWidth, vh = innerHeight, area = (r) => Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
-  const shown = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 4 && r.height > 4 && r.top < vh && r.bottom > 0 && s.display !== "none" && (${visibleLayer})(e); };
-  const h = [...document.querySelectorAll("h1")].filter(shown).filter(e => e.textContent.trim().length > 3)[0];
-  if (!h) return { headline: null };
-  const hr = h.getBoundingClientRect(), hs = getComputedStyle(h), text = h.innerText.trim().replace(/\\s+/g, " ");
-  const inter = (a, b) => Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
-  const pictures = [];
-  for (const e of document.querySelectorAll("body *")) { if (e.contains(h) || h.contains(e)) continue; const r = e.getBoundingClientRect(), a = area(r); if (a < 0.07 * vw * vh || !shown(e)) continue;
-    const tag = e.tagName.toLowerCase(), s = getComputedStyle(e);
-    if (["img", "video", "canvas", "model-viewer", "spline-viewer", "picture", "svg"].includes(tag) || /url\\(/.test(s.backgroundImage)) pictures.push({ r, a, e }); }
-  const v = pictures.sort((x, y) => y.a - x.a)[0] || null, hx = (hr.left + hr.right) / 2;
-  let split = false, textOver = false;
-  if (v) { const vx = (v.r.left + v.r.right) / 2, overlapY = Math.min(v.r.bottom, hr.bottom) - Math.max(v.r.top, hr.top);
-    textOver = inter(v.r, hr) > 0.5 * hr.width * hr.height;
-    split = !textOver && overlapY > 0.3 * hr.height && Math.abs(vx - hx) > 0.25 * vw; }
-  let label = null;
-  for (const e of document.querySelectorAll("body *")) { if (e.contains(h) || !shown(e) || e.children.length > 2 || e.closest("nav,[role=navigation]")) continue; const r = e.getBoundingClientRect(), t = (e.innerText || "").trim();
-    if (!t || t.length > 48 || r.bottom > hr.top + 6 || r.bottom < hr.top - 90 || r.right < hr.left || r.left > hr.right) continue; const s = getComputedStyle(e); if (parseFloat(s.fontSize) > 20) continue;
-    const upper = s.textTransform === "uppercase" || (t === t.toUpperCase() && /[A-Z]{3}/.test(t)), track = s.letterSpacing === "normal" ? 0 : parseFloat(s.letterSpacing) / parseFloat(s.fontSize);
-    if (upper || track >= 0.04) { label = t.replace(/\\s+/g, " ").slice(0, 40); break; } }
-  let card = null;
-  if (v) for (const e of document.querySelectorAll("body *")) { if (e === v.e || e.contains(v.e) || e.contains(h) || !shown(e)) continue; const r = e.getBoundingClientRect(), a = r.width * r.height, s = getComputedStyle(e), t = (e.innerText || "").trim();
-    if (a < 0.004 * vw * vh || a > 0.09 * vw * vh || !t || t.length > 160 || inter(r, v.r) < 0.15 * a) continue;
-    if (s.backgroundColor === "rgba(0, 0, 0, 0)" || (s.boxShadow === "none" && s.borderTopWidth === "0px")) continue;
-    if (e.closest("nav,header") && !v.e.closest("header")) continue;
-    if (["a", "button"].includes(e.tagName.toLowerCase()) && t.length < 32 && !/\\n/.test(t)) continue; // a plain button over a picture is not a card
-    card = t.replace(/\\s+/g, " ").slice(0, 40); break; }
-  // A work screen (it has a data table) carrying a picture that is not part of the data
-  const rowsOfData = Math.max(0, ...[...document.querySelectorAll("table")].map(t => t.querySelectorAll("tbody tr").length));
-  const deco = rowsOfData >= 5 ? [...document.querySelectorAll("img")].filter(shown).filter(e => !e.closest("table,a,figure") && area(e.getBoundingClientRect()) > 0.012 * vw * vh)[0] : null;
-  return { decorativePicture: deco ? (deco.getAttribute("alt") || deco.getAttribute("src") || "image").slice(0, 50) : null, headline: text.slice(0, 80), px: Math.round(parseFloat(hs.fontSize)), tracking: hs.letterSpacing === "normal" ? 0 : Math.round(1000 * parseFloat(hs.letterSpacing) / parseFloat(hs.fontSize)) / 1000, uppercase: hs.textTransform === "uppercase", split: split ? (hx < (v.r.left + v.r.right) / 2 ? "text on the left, picture on the right" : "picture on the left, text on the right") : null, textOver, picture: !!v, label, card };
-})()`;
+// A pinned chapter can cover the viewport while its parent is fully transparent.
+// Use this only for first-screen counts. Later chapters still need their own review.
+const visibleLayer = `(el) => {
+  if (getComputedStyle(el).visibility !== "visible") return false;
+  let alpha = 1;
+  for (let e = el; e; e = e.parentElement) {
+    alpha *= Number(getComputedStyle(e).opacity);
+    if (alpha < 0.05) return false;
+  }
+  return true;
+}`;
 
 // The last practical step. Four blind judges named it as what most got in a visitor's way: "call" with no number on the
 // page, a slot left empty for the owner to fill (data-workshop-phone="", a practice-email meta tag with no content), a
@@ -307,13 +306,20 @@ const out = { site, captures: outDir, widths: {} }, lines = []; let failed = 0, 
 const say = (kind, name, text) => { if (kind === "FAIL") failed++; lines.push(`${kind}  ${name.padEnd(22)} ${text}`); };
 const list = (a, n = 4) => a.slice(0, n).join("; ") + (a.length > n ? `; and ${a.length - n} more` : "");
 
-try {
+async function reviewPage() {
   await preparePage();
+  const samples = {};
+  const inspect = async (name, reduced = false) => {
+    const sample = await evaluate(`(${inspectDesign.toString()})(${reduced})`);
+    if (!sample) throw Error("Incomplete design audit at " + name);
+    samples[name] = sample;
+  };
   const VIEWS = [["desktop", 1440, 900, 1, false], ["tablet", 768, 1024, 1, false], ["phone", 390, 844, 2, true]];
   for (const [name, width, height, scale, mobile] of VIEWS) {
+    if (study && name === "tablet") continue;
     await cdp("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: scale, mobile });
     await cdp("Emulation.setTouchEmulationEnabled", { enabled: mobile });
-    await load();
+    await load(study ? 800 : 1800);
     await shot(`${name}.png`);
     const sketch = async suffix => {
       const view = await evaluate("(" + structure.toString() + ")()");
@@ -321,6 +327,32 @@ try {
       await writeFile(join(outDir, name + suffix + "-structure.svg"), svg(view));
       return { ...view, cues: cues(view) };
     };
+    if (study) {
+      const shapes = {opening:await sketch("")};
+      const distance = await evaluate("Math.max(0,document.documentElement.scrollHeight-innerHeight)");
+      if (distance > 4) {
+        await evaluate("scrollTo({top:Math.round((document.documentElement.scrollHeight-innerHeight)*.45),behavior:'instant'})");
+        await sleep(550);
+        await shot(name+"-later.png");
+        shapes.later = await sketch("-later");
+      }
+      out.widths[name] = {width,structure:shapes};
+      continue;
+    }
+    await inspect(name);
+    const selectors = JSON.stringify(rules?.selectors || {});
+    const snapshot = await evaluate(`(${observe.toString()})(JSON.parse(${JSON.stringify(selectors)}))`);
+    if (!snapshot) throw Error("Could not measure the rendered components");
+    const results = rules ? review(snapshot, rules) : [];
+    if (snapshot.modals > 1) say("NOTE", name + " dialogs", snapshot.modals + " modal layers. Check focus, Escape and whether both must block interaction.");
+    if (rules) {
+      await writeFile(join(outDir, name + "-components.json"), JSON.stringify(snapshot, null, 2));
+      for (const result of results) {
+        if (result.status === "UNVERIFIED") broken = true;
+        if (result.status !== "PASS") say(result.status, name + " component", JSON.stringify(result));
+      }
+      if (results.every(r => r.status === "PASS")) say("PASS", name + " components", results.length + " project checks");
+    }
     const shapes = !APP && name !== "tablet" ? { opening: await sketch("") } : null;
     const total = await evaluate(`(async () => { const h = () => document.documentElement.scrollHeight; for (let y = 0; y < h(); y += Math.round(innerHeight * 0.6)) { scrollTo({ top: y, left: 0, behavior: "instant" }); await new Promise(r => setTimeout(r, 120)); } scrollTo({ top: 0, left: 0, behavior: "instant" }); await new Promise(r => setTimeout(r, 400)); return h(); })()`);
     if (name !== "tablet") await shot(`${name}-full.png`, { x: 0, y: 0, width, height: total, scale: Math.min(1, 6000 / (total * scale)) });
@@ -332,11 +364,36 @@ try {
       await sleep(420);
       await shot(name + "-later.png");
       shapes.later = await sketch("-later");
+      await evaluate("scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})");
+      await sleep(420);
+      await shot(name + "-ending.png");
+      shapes.ending = await sketch("-ending");
       await evaluate("scrollTo({top:0,behavior:'instant'})");
       await sleep(300);
     }
-    out.widths[name] = { width, ...(shapes ? {structure:shapes} : {}), navigation: await navigationEvidence(cdp, evaluate), ...(await evaluate(LAYOUT(width))), ...(await evaluate(READABILITY)), errors, firstScreen: name === "desktop" ? await evaluate(FIRST_SCREEN) : undefined };
+    out.widths[name] = { width, components: { snapshot, results }, ...(shapes ? {structure:shapes} : {}), navigation: await navigationEvidence(cdp, evaluate), ...(await evaluate(LAYOUT(width))), ...(await evaluate(READABILITY)), errors };
   }
+  if (study) {
+    out.study = true;
+    await writeFile(join(outDir,"report.json"),JSON.stringify(out,null,1));
+    console.log(flag("--json") ? JSON.stringify(out) : "Study captures only. Compare via structure.mjs: "+outDir);
+    return;
+  }
+  await cdp("Emulation.setEmulatedMedia", {features:[{name:"prefers-reduced-motion",value:"reduce"}]});
+  await sleep(250);
+  await inspect("phone-reduced", true);
+  await cdp("Emulation.setEmulatedMedia", {features:[]});
+  out.audit = summarize(samples);
+  const flagged = out.audit.filter(r=>r.count);
+  for (const r of flagged.filter(r=>r.status==="FAIL")) say("FAIL", r.id, r.advice + " " + r.examples[0].at);
+  say("NOTE", "design audit", flagged.length + " patterns need inspection. See review.html for examples and unsampled checks.");
+  // A short screen exposes problems that a 390px phone can hide.
+  await cdp("Emulation.setDeviceMetricsOverride", {width:320,height:568,deviceScaleFactor:1,mobile:true});
+  await load(750);
+  out.compact = {width:320, viewportHeight:568, ...(await evaluate(LAYOUT(320)))};
+  await shot("compact.png");
+  if (!Number.isFinite(out.compact.overflowBy)) throw Error("Missing 320px layout observation");
+  if (out.compact.overflow) say("FAIL","compact width","320px screen overflows by "+out.compact.overflowBy+"px. Inspect compact.png.");
   const D = out.widths.desktop, T = out.widths.tablet, P = out.widths.phone;
 
   const routes = Object.values(out.widths).map(v => v.navigation);
@@ -380,14 +437,10 @@ try {
   else say("NOTE", "keyboard focus", "Tab reached nothing; check that the page has focusable controls");
 
   if (!APP) {
-    // Preserve descriptive measurements for comparison tools. There is no preferred shape.
-    const H = await evaluate(HABITS); out.habits = H;
-    for (const [size, view] of [["desktop", D], ["phone", P]]) {
-      const { opposite, edges } = view.structure.opening.cues;
-      if (opposite) say("NOTE", size + " opening", "Small elements sit opposite actions at the top. Compare the whole arrangement with your other work. If the whole arrangement recreates the automatic layout on an open brief, set it aside as the control. Compare two other rendered contenders. Keep required structures.");
-      if (edges.length > 1) say("NOTE", size + " boundaries", edges.length + " wide horizontal edges in view. Check whether the divisions belong to this material or repeat an inherited arrangement.");
-    }
-    say("NOTE", "composition", "Inspect the opening and later captures with their structure sketches. Compare against other directions using structure.mjs. A clean report cannot establish originality.");
+    // Keyboard traversal can leave the viewport at the last focused control.
+    await evaluate('scrollTo({ top: 0, left: 0, behavior: "instant" })');
+    await sleep(250);
+    say("NOTE", "composition", "Compare the opening, later and ending captures with structure.mjs. See references/patterns.md for interpreting similarities.");
     try {
       out.wordGaps = await evaluate(WORD_GAPS);
       if (out.wordGaps?.some(g=>g.gap<0.18)) say("NOTE","word spacing","Inspect tight headings at actual size for words that run together.");
@@ -398,8 +451,6 @@ try {
       if (S.holes.length) say("FAIL", "empty contact detail", list(S.holes, 4) + ". " + contact);
       if (S.notes.length) say("NOTE", "contact copy", list(S.notes, 2) + ". Keep visitor-facing limitations clear and move private implementation notes to the handoff.");
     } catch (e) { say("NOTE", "last step", "the contact check could not run: " + e.message); }
-    // If the in-page checks did not run, say so loudly: a page must never pass because the script broke.
-    if (!H || !H.dots) { broken = true; lines.push("ERROR habit checks           the in-page checks did not run on this page. This is a fault in look.mjs or habits.mjs, not in the page: the result below is incomplete."); }
   }
   // Controls that do nothing: a button outside a form, or a link whose address is "#", empty, missing or a fragment
   // with no target, that has no inline handler and no click, pointer or key listener on it or on any ancestor up to
@@ -451,7 +502,7 @@ try {
   }
 
   if (flag("--motion")) out.motion = await reviewMotion({ views: VIEWS, cdp, evaluate, load, shot, events: () => events, sleep, say, block, widths: out.widths });
-  // Check actual art as well as CSS. Use the largest visible share across scenes.
+  // Report the visible palette per frame, including artwork.
   const frames = new Set(["desktop.png", "phone.png"]);
   if (!APP) for (const size of ["desktop", "phone"]) {
     if (out.widths[size].structure.later) frames.add(size + "-later.png");
@@ -461,23 +512,12 @@ try {
   }
   out.sceneColors = [...frames].map(file => {
     const palette = measure(join(outDir, file));
-    return { file, ...greenReview(palette), families: palette.families };
+    return { file, dominant: palette.washHue, share: palette.wash, families: palette.families };
   });
-  const green = out.sceneColors.filter(s => s.review).sort((a,b) => b.share-a.share)[0];
-  if (green) {
-    const exception = flag("--allow-green");
-    // One chapter can contain a real forest or other naturally green subject.
-    // Flag that for inspection without forcing an entire scene to be recolored.
-    const openingCast = out.sceneColors.some(s => /^(desktop|phone)\.png$/.test(s.file) && s.review);
-    say(APP || exception || !openingCast ? "NOTE" : "FAIL", "scene color review",
-      green.file + " has " + green.share + "% green or teal, including artwork. " +
-      (exception ? "Keep the reason for the reviewed exception in the design record." :
-      "Inspect the image. Correct a default cast. For required colors, accurate subjects or a false positive, document the reason and rerun with --allow-green."));
-  } else {
-    say("NOTE", "scene color review", "Inspect the visible palette across scenes and projects, including artwork. See sceneColors in the report.");
-  }
+  say("NOTE", "scene color review", "Compare palette and contrast across scenes, including artwork. See sceneColors in the report.");
   if (flag("--probe-bridge")) out.bridgeProbe = await probeBridge({ cdp, load, evaluate, say });
   out.findings = lines;
+  await writeFile(join(outDir, "review.html"), reviewHTML(out), {mode:0o600});
   await writeFile(join(outDir, "report.json"), JSON.stringify(out, null, 1));
   if (flag("--json")) console.log(JSON.stringify(out));
   else {
@@ -485,8 +525,9 @@ try {
     if (APP) console.log("Web application review (" + APP + ")");
     else console.log("Website review. Judge the composition in the captures.");
     console.log(lines.join("\n"));
-    console.log(`\nCaptures and report.json are in ${outDir}`);
-    console.log(`${failed ? failed + " FAIL. Fix these and run it again." : "No FAIL."} Inspect the captures and verify the actual workflow. This script cannot judge whether the page was designed.`);
+    console.log(`\nCaptures, review.html and report.json are in ${outDir}`);
+    console.log(`${broken ? "Incomplete review. Check unverified evidence." : failed ? failed + " FAIL. Fix these and run it again." : "No FAIL."} Inspect the captures and verify the actual workflow. This script cannot judge whether the page was designed.`);
   }
-} catch (error) { console.error(error.message); broken = true; } finally { await cleanup(); }
+}
+try { await reviewPage(); } catch (error) { console.error(error.message); broken = true; } finally { await cleanup(); }
 process.exit(broken ? 2 : failed ? 1 : 0);

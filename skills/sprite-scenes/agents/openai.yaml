@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sprite Scenes"
+  short_description: "Stage and batch moving sprites with bounded effects"
+  default_prompt: "Use $sprite-scenes to stage a readable 2D scene with reproducible motion and inspect its busiest frame."

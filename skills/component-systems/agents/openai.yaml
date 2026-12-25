@@ -1,0 +1,4 @@
+interface:
+  display_name: "Component Systems"
+  short_description: "Build reusable controls, tokens and state transitions"
+  default_prompt: "Use $component-systems to turn the existing control into a reusable primitive and verify how it behaves in its actual parent."

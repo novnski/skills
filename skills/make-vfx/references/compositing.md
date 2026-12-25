@@ -10,11 +10,7 @@ Choose tracking from geometry. A planar surface, object, moving face and paralla
 
 Separate motion of the surface from motion of the effect on it. For a sign reflected in glass, track the window or camera first, then animate the sign inside that space if the brief calls for movement. Compare stable frame corners and existing reflections against the plate while the added element moves. A low residual on a feature track can still hide a lens mismatch near the edge. Check the actual insert at first, middle, final and occluded frames.
 
-Inspect matte and paint elements apart from the finished image. Check edges against bright and dark backgrounds, fine detail, transparency, motion blur, disocclusion and temporal chatter. AI masks and removals need the same checks plus subject identity over the range. Preserve editable masks, paint-only elements or source passes when handoff benefits.
-
-When an edge looks dark, bright or colored, inspect both the RGB beneath its alpha and the alpha itself. Confirm whether each input is straight or premultiplied before applying blur, color correction or a transform. Fix spill, edge color, premultiplication or matte shape at the responsible layer. A larger feather can hide detail without solving the mismatch. Check the repair during motion and across both dark and bright plate regions.
-
-Composite in a known color chain. Keep input, working and display views consistent during comparison. Match light direction, contact, exposure, black levels, sharpness, noise, grain, motion blur and atmospheric depth to the plate. For an invisible effect, restraint and consistent integration can be the visual success. A beautiful isolated element can still fail the shot.
+Inspect the matte and RGB separately, then over light, dark and final backgrounds. Verify the straight or premultiplied convention at each boundary. Establish one working space and display view. Compare motion blur, grain and edge color with the plate at actual speed. For halo, alpha, color-chain or temporal defects use `render-passes` and its diagnosis guide when available.
 
 When the plate's camera encoding is known, transform it deliberately into the chosen working space. A chart may be a reference for one shot, but it does not by itself establish a new camera input transform. Inspect a neutral patch, saturated color, highlight above display white and semitransparent edge through the intended input, working, view and output chain. Return grain and lens character after the graphic element is integrated so the whole shot belongs together.
 

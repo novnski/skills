@@ -1,0 +1,54 @@
+---
+name: render-passes
+description: "Use for real-time compositing, post-processing, bloom, blur, pass ordering, render targets, incorrect alpha or repeated tone mapping in a scene or canvas."
+license: MIT
+metadata:
+  author: novnski
+  version: "0.1.0"
+---
+
+# Render Passes
+
+State what should change between the source and the final image. Identify what must stay untouched, especially type, controls, silhouettes and alpha. Capture a fixed moment so individual layers can be compared under identical exposure, input, camera and timing.
+
+**Find the first bad image.** If an edge, exposure or highlight is already wrong in the source, fix that stage first. Use `references/diagnosis.md` for matte edges, color transforms, ghosting, history resets and recovery.
+
+## Plan the image path
+
+Draw the scene once into a known working space. Resolve multisampling before sampling. Keep depth and normal inputs alive only as long as needed. Choose an alpha convention at each boundary. For translucent blur, filter premultiplied color and coverage together. Apply nonlinear color transforms to straight color where alpha is nonzero, then restore the expected convention.
+
+Copy `scripts/composite.mjs` for a synchronous host renderer. Call `createChain` with adapters for two distinct scratch targets. Each enabled pass reads one color texture and completely writes a different target. The external scene stays intact. The last callback presents once, including when every effect is disabled. Passes own any auxiliary textures they allocate.
+
+```js
+import { createChain } from "./composite.mjs";
+const chain = createChain({
+  allocate: makeLinearTarget, release: target => target.dispose(),
+  texture: target => target.texture, present: outputToDisplay
+});
+function render(width, height, seconds, enabled) {
+  const previous = renderer.getRenderTarget();
+  try {
+    chain.resize(width, height);
+    renderSceneInto(source);
+    chain.draw(source.texture, [
+      { run: extractHighlights, enabled },
+      { run: blurAcross, enabled },
+      { run: blurDown, enabled },
+      { run: addToSource, enabled }
+    ], { seconds });
+  } finally {
+    renderer.setRenderTarget(previous);
+  }
+}
+// Call chain.dispose() on teardown. Release the scene target separately.
+```
+
+The host supplies `run({input, target, source, frame, width, height})` and `present({input, source, frame, width, height})`. Use the supplied `source` for the original in the add pass. Keep dependent passes enabled as a group. For glow on an opaque scene use `highlightGLSL` and `gaussian` from the same module before recombining in linear light. Scale blur offsets by inverse source dimensions. Choose threshold from the actual highlight distribution. Adapt size and gain to the source.
+
+## Integrate and compare
+
+Fuse neighboring pointwise color operations when order is preserved. Keep a new sample boundary for neighborhood filters, coordinate warps that depend on previous results, and temporal history. Put tone mapping and display encoding in one final owner. Keep UI outside that path when it should remain sharp.
+
+In a framework, register one render callback after transforms. If it takes over presentation, suppress the default second draw. Apply resize in drawing-buffer units. On teardown unregister first, restore host state and release only owned targets.
+
+Compare all-off, the isolated contribution and the completed frame. Inspect a highlight, a near-black edge, transparent detail and a fast move. Repeat after resize, disable and remount. Keep a pass only when its contribution justifies the cost and survives the weakest supported device.

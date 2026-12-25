@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creative Director"
+  short_description: "Choose a creative direction and coordinate the craft"
+  default_prompt: "Use $creative-director to explore distinct ideas for this brief, choose the strongest and carry it through the requested deliverable."

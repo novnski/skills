@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interactive 3D"
+  short_description: "Frame a 3D subject and connect picking and camera motion"
+  default_prompt: "Use $interactive-3d to frame the subject on wide and narrow screens and keep the selected part under control throughout the interaction."

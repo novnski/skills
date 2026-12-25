@@ -25,4 +25,6 @@ Capture the same populated moment, a consequential later state and a short split
 - **Act.** Perform the same operation repeatedly. Can a newcomer identify the target, predict the key and see the consequence? Can an experienced user repeat it without extra moves? Check a moving state as it crosses the target. Compare what can be seen together, what was hidden and how hard recovery is.
 - **Compress.** Shrink width and height independently during use. Check just above and below a layout transition. Inspect the immediate redraw and a settled frame. Preserve a route to each important action and the visual identity of the object. Grow again. Test color-independent cues and default backgrounds when relevant.
 
+Before dropping the distinctive study, isolate the concrete failure. If a dense drawing obscures the selected record, try reserving its identifying cells or simplifying only the surrounding marks. Compare the same action, result and return again in both studies, including a narrow split. Keep an unconventional idea when the task remains legible and efficient. If the conventional choice wins, record the observable advantage.
+
 Then follow [the finishing pass](finish.md). Deciding between the studies is only the midpoint of the review.

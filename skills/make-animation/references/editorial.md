@@ -8,6 +8,17 @@ When composing with filmed footage or live content, match the actual plate and o
 
 Export a viewable film or image sequence in the requested dimensions, cadence and format, along with editable source when asked. Decode the file and check duration, first and last frame, loop seam, alpha and color on contrasting backgrounds as relevant. Compare encoded output with the editing preview. Use existing project tools where present, and check current documentation before choosing a specialist renderer or authoring app.
 
+## Direct a recorded product demonstration
+
+Inspect the actual recording before choosing cuts. Locate the first visible input and the first confirmed result. Note their timestamps, source dimensions and positions. A cursor can be hidden and the result may lag the click. Keep real state changes intact. For variable-rate footage, map presentation timestamps to the output timeline before using frame numbers.
+
+- **Budget the edit.** Reserve the reading hold and ending first. Use an integer frame count with start-inclusive, end-exclusive intervals. At 30 fps, 12 seconds covers frames 0 through 359. A two-second closing hold starts at frame 300. Adapt the timing to the material. Keep cue positions, crop, zoom and holds editable. In a Remotion project these can be composition props.
+- **Test framing cheaply.** Compare a context view, a detail and a crop that retains both action and result. Use real frames at the target aspect. Map the point of interest through crop, scale and letterboxing. Reject a crop that hides the reason for the action, clips the result or puts captions over it.
+- **Bridge the cut.** Follow an existing shape, label or value into the next state. Keep the same identity and direction through the join. If the two states have no meaningful visual connection, try a direct cut and compare comprehension.
+- **Align sound.** Locate the audible onset in the waveform, including any leading silence. Choose whether it belongs to the input or the consequence. Scrub across contact, then watch at speed with and without sound. On retiming, move related audio and captions with their event. Check sync after encoding.
+
+For the final check, sample the opening, just before contact, contact, mid-transition, first readable result and last frame. Inspect neighboring frames where a join is fragile. For a short film the optional `scripts/inspect_motion.py` accepts repeated `--frame` indices. A few samples help find errors. They cannot establish smooth playback, correct audio timing or readability over time.
+
 ## Give each beat one readable job
 
 Before final polish, make a beat sheet with the claim, the supporting picture or value, a reading hold and the intended transition for each segment. Check a rough at playback speed without explanatory narration. If headline, clock, moving subject and live counter all demand attention together, choose a primary fact for that beat and quiet or delay the rest. Keep the factual relationship intact. A persistent ledger can help a changing value stay understandable without becoming the visual lead at every moment.

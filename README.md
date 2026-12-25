@@ -1,43 +1,119 @@
 # Skills
 
-Open-source skills by [novnski](https://github.com/novnski) for Codex, Claude Code, Cursor and other coding agents. Each package in [`skills/`](skills/) follows the [Agent Skills format](https://agentskills.io/) and contains a `SKILL.md` instruction file, plus any references or scripts the agent needs.
+Eleven creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
 
-**[Browse the skills catalog](https://skills.novnski.chatgpt.site/)** to search by task, find a package’s install command and open its guide.
+[Choose a skill](#available-skills) · [Example prompts](#how-to-use-the-skills) · [Best practices](#best-practices) · [Browse the catalog](https://skills.novnski.chatgpt.site/)
+
+## Install the full collection
+
+From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 11 skills for Codex and Antigravity in the current project.
+
+```sh
+npx skills@latest add novnski/skills --skill '*' --agent codex antigravity --project -y
+```
+
+Keep the quotes around `'*'` so the shell passes it to the CLI. The `-y` flag accepts the installation without a confirmation prompt. The installer can update existing copies, so preserve any local customizations first.
+
+- **One agent.** Replace `--agent codex antigravity` with `--agent codex`, `--agent antigravity` or `--agent claude-code`.
+- **Other agents.** Use `npx skills@latest add novnski/skills --skill '*'` to select clients interactively. Use `--all` only if you want every skill for every supported agent.
+- **Every project.** Replace `--project` with `--global`. Choose one scope if you want to avoid keeping two versions of the same skill.
+- **One package.** Use `npx skills@latest add novnski/skills --skill better-design`. Installing Creative Director alone gives you its selection workflow. Install the full collection for the specialist guides and code.
+
+### Verify and update
+
+```sh
+# List the skills installed in this project
+npx skills@latest list
+
+# See what this repository offers without installing it
+npx skills@latest add novnski/skills --list
+
+# Check for changes, then update the project packages from this repository
+npx skills@latest check --project --source novnski/skills
+npx skills@latest update --project --source novnski/skills
+```
+
+For a global installation use `list -g` and replace `--project` with `--global` in the update commands. To include newly added skills, repeat the full installation command. If your agent was already open, start a fresh session in the project and check its skill picker. Codex and Antigravity can share the project's `.agents/skills` directory. Seeing a package in the install list confirms it is on disk. To check which skills the agent used for a task, ask for the names and the work each contributed.
+
+## How to use the skills
+
+Name the skill in plain language or use your client's skill picker. The examples below use Codex's `$skill-name` syntax. You only need to call the lead skill.
+
+**Get a recommendation before building**
+
+> Use $creative-director to explore two ways for visitors to compare restored photographs with the originals. Explain what visitors do first, what changes and which direction you recommend. Stop before implementation.
+
+**Build a complete experience**
+
+> Use $creative-director to build a browser exhibit for our bird recordings. Visitors should be able to recognize a call, find its habitat and replay it on a phone. Use our recordings and site components. Choose the visual direction, implement it, then verify the listening journey and a silent fallback.
+
+**Improve one part of an existing product**
+
+> Use $component-systems to fix the tabs that shift when the active label gets bold. Preserve the current theme and keyboard behavior. Check long labels, focus and switching back.
+
+**Review a finished build**
+
+> Use $better-design to review the existing checkout on desktop and phone. Try an invalid entry, correct it and return to the basket. Report the most consequential issues with evidence. Do not edit the code.
+
+### Best practices
+
+1. **Describe the task and the constraint that matters.** Give the audience, real content, intended outcome and target device. Say what is fixed and where the agent has creative freedom.
+2. **Choose how far to go.** Ask for concepts, a build or a review. Include limits on generation, deployment, external services and which files may change.
+3. **Use specialists selectively.** A working control might only need Component Systems. A launch might benefit from Interactive 3D if inspecting or using the object is central. Installing every skill leaves those decisions open.
+4. **Compare the experience.** Keep the same content in each study. Look at what visitors do first, the hardest intermediate state and how they finish. A new font or camera angle can hide an identical interaction.
+5. **Ask for evidence.** Inspect real captures at the intended size and a constrained size. Exercise the main action, interruption, recovery and relevant accessibility settings. Treat visual signals as questions to inspect. Keep project-specific checks with the project.
 
 ## Available skills
 
 | Package | What it does | Explore |
 | --- | --- | --- |
+| [`creative-director`](skills/creative-director) | Develops and selects creative concepts, then coordinates the specialists needed to deliver them. | [Choosing a direction](skills/creative-director/references/selection.md) · [Working across disciplines](skills/creative-director/references/coordination.md) |
 | [`better-design`](skills/better-design) | Designs and reviews websites, desktop and mobile apps, dashboards, navigation, Liquid Glass and interactive 3D. | [Skill guide](https://better-design-skill.novnski.chatgpt.site/) · [Example gallery](https://better-design-skill.novnski.chatgpt.site/examples/) |
 | [`make-tui`](skills/make-tui) | Builds standalone CLIs and interactive terminal apps, including tools for existing websites, APIs and projects. | [Skill guide](https://make-tui-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-tui-skill.novnski.chatgpt.site/) |
 | [`make-animation`](skills/make-animation) | Directs and builds 2D, 3D, interactive and filmed motion, including timing, performance, camera and delivery. | [Skill guide](https://make-animation-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-animation-skill.novnski.chatgpt.site/) |
 | [`make-vfx`](skills/make-vfx) | Creates and integrates visual effects, from interactive shaders and particles to simulations, invisible repairs and compositing. | [Skill guide](https://make-vfx-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-vfx-skill.novnski.chatgpt.site/) |
+| [`component-systems`](skills/component-systems) | Builds reusable controls with shared theme values and keyboard behavior. | [Token resolver](skills/component-systems/scripts/tokens.mjs) · [Tabs](skills/component-systems/scripts/tabs.mjs) |
+| [`interactive-3d`](skills/interactive-3d) | Frames 3D subjects and connects camera movement, picking and redraws. | [Viewport helpers](skills/interactive-3d/scripts/viewport.mjs) |
+| [`sprite-scenes`](skills/sprite-scenes) | Animates many 2D elements with stable layering and reproducible motion. | [Sprite pool and bounds](skills/sprite-scenes/scripts/sprites.mjs) |
+| [`shader-surfaces`](skills/shader-surfaces) | Attaches responsive materials to an image or surface. | [WebGL image plane](skills/shader-surfaces/scripts/surface.mjs) |
+| [`fluid-motion`](skills/fluid-motion) | Carries gesture motion through a field and controls how long it persists. | [Flow solver](skills/fluid-motion/scripts/flow.mjs) |
+| [`render-passes`](skills/render-passes) | Composes real-time effects while retaining the original scene. | [Compositor and filter helpers](skills/render-passes/scripts/composite.mjs) |
 
-## Install
+## Creative Director
 
-From your project, list the available packages with the [`skills` CLI](https://github.com/vercel-labs/skills).
+[Creative Director](skills/creative-director/SKILL.md) helps choose between ideas and coordinate an experience across disciplines. The [selection guide](skills/creative-director/references/selection.md) explains how to compare alternatives fairly. The [coordination guide](skills/creative-director/references/coordination.md) assigns one lead and identifies which skills can help with each decision. The same agent can do this work within one session.
 
-```bash
-npx skills@latest add novnski/skills --list
-```
+For example, on a playable product page, Better Design owns the visitor's journey. Interactive 3D can keep the selected part under the pointer, Make Animation can direct the transition, and Make VFX can evaluate how the material responds to light. They share the same selected state and clock. Verify that the product still works after an interrupted transition.
 
-To install a single skill, pass its package name with `--skill`. This example installs Better Design.
+## Implementation skills
 
-```bash
-npx skills@latest add novnski/skills --skill better-design
-```
+Each of these six packages works on its own. Start with the problem you have or let Creative Director select a skill once the concept is clear. Each one includes original ES modules, integration examples and checks for the finished work. The modules require no third-party packages. Use the relevant pieces in your project, where they can be maintained with the host code.
 
-The CLI asks which agents to install to. Add `-g` to install for every project, or `-a codex` to name the agent up front.
+To install one from a local checkout, run `npx skills@latest add . --skill fluid-motion` with the package name you need.
 
-```bash
-# Install every skill
-npx skills@latest add novnski/skills
+### Component Systems
 
-# Update installed skills later
-npx skills@latest update
-```
+Use [Component Systems](skills/component-systems/SKILL.md) to make a control work across parents and appearances. The [verification guide](skills/component-systems/references/verification.md) covers optical alignment, geometry, focus, loading, native adapters and replaying interactions. The token resolver works in a modern JavaScript runtime. The keyboard adapter requires a labelled browser tablist, button tabs and panels. Native projects can use the same state and token model with platform controls.
 
-The CLI needs Node.js 22.20 or later.
+### Interactive 3D
+
+Use [Interactive 3D](skills/interactive-3d/SKILL.md) to frame a moving object, map pointer hits and hand control between a camera move and the user. Supply the scene bounds, camera and renderer. The optional browser clock uses animation frames and page visibility.
+
+### Sprite Scenes
+
+Use [Sprite Scenes](skills/sprite-scenes/SKILL.md) for animated marks, atlas sprites and bursts. Supply a ticker and drawing functions. The pool, seed and bounds calculations work in plain JavaScript without a canvas or GPU.
+
+### Shader Surfaces
+
+Use [Shader Surfaces](skills/shader-surfaces/SKILL.md) to keep a texture and its material response registered to an image. The supplied image plane needs a WebGL 2 canvas and a decoded image permitted for texture upload. The host controls timing and fallback visibility.
+
+### Fluid Motion
+
+Use [Fluid Motion](skills/fluid-motion/SKILL.md) when an action should leave a wake. The JavaScript solver returns velocity and dye arrays. Supply a fixed tick and a way to display or sample the field. The guide also covers moving a larger field to GPU textures.
+
+### Render Passes
+
+Use [Render Passes](skills/render-passes/SKILL.md) when a finish needs several samples or intermediate images. Supply a renderer that can allocate two targets, draw fullscreen passes and present a texture. The module coordinates their lifetimes and includes blur weights and a highlight function.
 
 ## Better Design
 
@@ -53,19 +129,37 @@ These images show earlier experiments. Independent generations can differ, even 
 
 **How it works**
 
-Better Design installs as one skill. Its short entry point routes a job to shared principles, website composition or application craft, optional depth and motion, and a private [self-review](skills/better-design/references/self-review.md). A mixed project uses the appropriate method on each surface. The builder checks real behavior, rates only what it can verify, fixes the weakest actionable issue and records the result outside the interface.
+Better Design installs as one skill. Its short entry point routes a job to shared principles, website composition or application craft, optional depth and motion, and a private [self-review](skills/better-design/references/self-review.md). A mixed project uses the appropriate method on each surface. The builder checks actual behavior, fixes the weakest actionable issue and keeps review evidence outside the interface.
 
 Start with the person, the job and the actual surface. A page selling software and the workspace someone opens every morning need different design decisions. The skill follows the user's brief, the host platform and the product's established system.
 
-- **[Navigation](skills/better-design/references/navigation.md)** comes before layout. Trace what someone needs to reach, where they might arrive and how they get back. Decide which routes deserve persistent space. Some experiences need no dedicated navigation. Preserve familiar conventions where they help.
+- **[Navigation](skills/better-design/references/navigation.md)** follows the actual trip. Trace what someone needs to reach, where they might arrive and how they get back. Decide which routes deserve persistent space. Some experiences need no dedicated navigation. Preserve familiar conventions where they help.
 - **[Applications](skills/better-design/references/app-design.md)** start with real work, state and recovery. The skill covers [desktop windows](skills/better-design/references/desktop.md), [mobile and adaptive layouts](skills/better-design/references/mobile.md), [data-heavy dashboards](skills/better-design/references/data-apps.md) and [classic Apple UI and Liquid Glass](skills/better-design/references/apple.md) on iOS, iPadOS and macOS. The work and platform guide the composition, type and materials.
-- **[Websites and interactive pieces](skills/better-design/references/web-pages.md)** start from their subject. For open projects the builder compares rendered alternatives and chooses by eye. The user’s words no longer select a layout, hue or set of font initials.
+- **[Websites and interactive pieces](skills/better-design/references/web-pages.md)** start from their subject. For open projects the builder researches real references, compares rendered alternatives and chooses the composition by eye and by use. The brief and content determine whether the experience needs navigation, a repeated action or a footer.
 - **[Supplied material](skills/better-design/references/supplied-material.md)** guides work from an existing product, design frame or screenshot. Match the intended state, reuse the actual implementation where appropriate and check a neighboring use. Local assets and source are enough.
 - **[Components](skills/better-design/references/components.md)** follow the user and project. The agent can choose shadcn/ui, UI SDK, native controls or another suitable system. No library or agent bridge is required. When requested, [UI SDK integration](skills/better-design/references/ui-sdk.md) has its own verification steps.
 
+**Creative studies and final verification**
+
+On open creative briefs the builder renders two different ideas with the same material before production. Each needs its own focal point and a different way into the task. The [direction guide](skills/better-design/references/briefs.md) leaves the composition open. A focused repair or supplied design stays within the existing direction.
+
+For a static site, compare rough drafts and check the finished export with these commands. Use separate private output folders for studies and the final review.
+
+```sh
+node skills/better-design/scripts/look.mjs ./draft-a --study --out ./review/a
+node skills/better-design/scripts/look.mjs ./draft-b --study --out ./review/b
+node skills/better-design/scripts/structure.mjs ./review/a ./review/b --out ./review/options.html
+node skills/better-design/scripts/finish.mjs ./dist --out ./review/final
+node skills/better-design/scripts/finish.mjs ./dist --out ./review/final --verify
+```
+
+Use the same options on both final commands. Add `--motion` for animation or WebGL, `--app` for software and `--components rules.json` for project checks. Review the screenshots and test the actual task before handoff. Each attempt has its own folder under the output path. The final command checks whether the local built files, options and evidence still match the last run. A failure exits 1. Missing, incomplete or stale evidence exits 2. For a running server use the browser workflow below. No stop hook is installed.
+
+To reproduce the [end-to-end study and verification checks](benchmarks/better-design/finish.mjs), run `node benchmarks/better-design/finish.mjs <new-output-directory>`.
+
 **Reviewing applications**
 
-For substantial app work, the [visual review method](skills/better-design/references/app-craft.md) starts with actual working views of comparable shipping products. Judge the active task, visual finish and return journey at a matching scale. The agent builds the integrated navigation version first and keeps a dedicated region when it demonstrably improves the experience.
+For substantial app work, the [visual review method](skills/better-design/references/app-craft.md) starts with actual working views of comparable shipping products. Judge the active task, visual finish and return journey at a matching scale. Compare discoverability, movement and room for the work when choosing between navigation options.
 
 To compare two local screenshots privately, run `node skills/better-design/scripts/compare.mjs reference.png build.png --out /tmp/comparison.html`. When logical widths are known, add them in order with `--widths 390,390`. Open the new file locally. It links to the original images and includes their file paths.
 
@@ -80,9 +174,30 @@ Always pass `--app` when checking a web app URL. For folder targets, a line cont
 
 For native apps, build and exercise the actual target. The [application review guide](skills/better-design/references/app-review.md) explains which states and evidence to keep. Browser checks cannot verify native interaction or rendering.
 
+**Reviewing a rendered interface**
+
+The browser check includes 80 design signals spanning typography, copy, hierarchy, visual treatments, navigation, accessibility, data and motion. Open `review.html` for specific examples, suggested follow-up checks and grayscale or blur previews. Use `node skills/better-design/scripts/audit.mjs ./review` for a compact summary. Append an ID such as `repeatedCards` for locations. A repeated pattern calls for judgment. The report separates it from implementation failures and unsampled cases.
+
+For consumers of older reports, use `audit` and `widths.desktop.structure.opening` in place of `habits` and `widths.desktop.firstScreen`. In `sceneColors`, `dominant` names the largest hue family and `share` measures it. Read `families` for individual colors. The former green-only review flag is retired. The `displayFace` signal now compares repeated heading faces with body text across typefaces. Native snapshots can set `bodyFontFamily` alongside heading roles and font families.
+
+The [browser benchmark](benchmarks/better-design/audit.mjs) exercises the signals in deliberately flawed and clean fixtures. Run `node benchmarks/better-design/audit.mjs <new-output-directory>`. For a separate [interaction benchmark](benchmarks/better-design/journey.mjs), use a project with Playwright Core and Chromium. Run `node benchmarks/better-design/journey.mjs <new-output-directory>` with `PLAYWRIGHT_CORE` pointing to its module entry and `CHROME` to the executable if needed. These optional benchmark tools are separate from the installed skill.
+
+**Checking components across platforms**
+
+Use [component checks](skills/better-design/references/component-checks.md) when the project has measurable requirements. Keep the project's expectations separate from the adapter that observes the rendered UI. The same checks cover bounds, alignment, insets, nested circular corners and custom measurements. The browser also records borders, padding, colors, gradients, badge markers and modal layers. Visual preferences stay with the designer.
+
+```sh
+node skills/better-design/scripts/look.mjs ./site --components rules.json --out ./review
+node skills/better-design/scripts/measure.mjs ./review/phone-components.json rules.json
+```
+
+For transient states use the [recorded interaction checks](skills/component-systems/references/verification.md#checks-that-need-more-than-a-snapshot). They catch empty-state flashes and successive loading placeholders, track neighboring controls through hover or selection, and verify that isolated chart values have visible markers. Run `node benchmarks/better-design/behavior.mjs <new-output-directory>` with the same Playwright Core and Chromium settings as the interaction benchmark.
+
+A native test can supply its own snapshot in matching units. Use `audit.mjs snapshot.json` for the applicable subset of signals. Use `measure.mjs after.json rules.json --before before.json` for project-specific checks across two states. The [repeatable example](benchmarks/better-design/run.mjs) renders working and deliberately broken components. From this checkout run `node benchmarks/better-design/run.mjs <new-output-directory>` with Chromium installed. Add `--swift` on macOS with SwiftUI or `--java` with JDK 21. The offscreen examples exercise layout and measurement. Test focus, interaction and restoration in the actual app.
+
 **Motion and 3D**
 
-The agent honors explicit requests and uses its own judgment on open briefs. It can choose a still, layered artwork, a directed film, a sequence of rendered views or a live model. The [motion guide](skills/better-design/references/motion.md) covers art direction, input and fallback behavior. The [rendering guide](skills/better-design/references/rendering.md) covers making assets, choosing a runtime and measuring cost.
+The [cinematic web guide](skills/better-design/references/cinematic-web.md) covers optional GSAP timelines and ThreeUI Community effects, responsive behavior, cleanup and fallback testing. The agent honors explicit requests and uses its own judgment on open briefs. It can choose a still, layered artwork, a directed film, a sequence of rendered views or a live model. The [motion guide](skills/better-design/references/motion.md) covers art direction, input and fallback behavior. The [rendering guide](skills/better-design/references/rendering.md) covers web integration. See [web media](skills/make-animation/references/web-media.md) for film encoding and frame seeking, or [model delivery](skills/interactive-3d/references/delivery.md) for asset preparation, camera fitting and export.
 
 For a moving page, run `node skills/better-design/scripts/look.mjs <project-folder> --motion` from this checkout. Inspect the desktop and phone sequences, including the extra 320 × 568 stops, and the reduced-motion and failure captures. Use the actual controls too. The report records what the browser sampled and which requests it blocked. Add a quoted `'--motion-block=*/frames/*'` to simulate a missing image sequence. The skill requires no subscription or particular 3D engine.
 
@@ -99,11 +214,11 @@ The [entry point](skills/better-design/SKILL.md) routes to focused [guides](skil
 
 Use the local preview only on trusted project folders. Keep private design notes and captures outside anything you publish. The checker limits its own temporary file server to the selected tree and excludes hidden paths and its review folder. Other servers have their own behavior.
 
-The [color guide](skills/better-design/references/color.md) discourages repeated default palettes, including a green cast in generated imagery. The browser tool flags large green or teal areas for visual inspection. Preserve the user’s colors, accurate subjects and necessary states. Use `--allow-green` for a reviewed exception.
+The [color guide](skills/better-design/references/color.md) covers palette selection, emphasis and legibility. The browser records colors across the rendered scene. A particular hue does not trigger a failure.
 
 **Limits worth knowing**
 
-After running `look.mjs` on website studies, use `node skills/better-design/scripts/structure.mjs review-a review-b --out comparison.html` to compare screenshots and approximate structure at desktop and phone sizes. Keep the HTML beside its review folders. When there is no other work to compare against, the skill includes [six examples of repeated structure](skills/better-design/references/repetition.png) for the final review. The sketches suppress names, imagery and color so repeated composition is easier to see.
+After running `look.mjs` on website studies, use `node skills/better-design/scripts/structure.mjs review-a review-b --out comparison.html` to compare screenshots and approximate structure at desktop and phone sizes. Keep the HTML beside its review folders. Compare the opening, intermediate view and ending. The tool prints pairwise overlap as JSON and lists the closest outlines for visual review. The percentages describe approximate coverage of the same regions by the same kinds of content. When there is no other work to compare against, the skill includes [six examples of repeated structure](skills/better-design/references/repetition.png) for the final review. The sketches suppress names, imagery and color so repeated composition is easier to see.
 
 The checks sample a rendered state and flag likely problems. They cannot decide whether navigation belongs, a screen feels distinctive, an interaction works end to end or an app is accessible. Inspect actual states and test real journeys. Independent builds can still converge on the same idea. Compare across a set when prior examples are available.
 
@@ -139,6 +254,8 @@ Give the agent a subject, an existing scene or a reference performance. It can p
 
 Try “Animate an impossible object suspended from a chain. The chain fails.” For a specific handoff, add the editable format, duration, dimensions, rate and sound requirements.
 
+For screen recordings and product films, the [editorial guide](skills/make-animation/references/editorial.md) covers frame budgets, crop trials, visual continuity, captions and audio cues. For interactive pieces, the [web production guide](skills/make-animation/references/production-web.md) covers renderer choice and event timing.
+
 ## Make VFX
 
 [Explore the effects](https://make-vfx-skill.novnski.chatgpt.site/) · [Read the skill](skills/make-vfx/SKILL.md) · [See the benchmarks](benchmarks/make-vfx)
@@ -150,6 +267,8 @@ npx skills@latest add novnski/skills --skill make-vfx
 Describe what sets the effect in motion, or supply a shot to repair. The skill covers graphic and spatial effects, particles, shaders, materials, lighting, simulation, tracking and compositing. A quiet reflection and a stellar rupture need different tests. Inspect the affected surfaces, temporal continuity and the result after the event.
 
 Try “Make a full-screen instrument where my fingertip plays a pool of liquid metal like a bass string.” [Play Quicksilver](https://make-animation-skill.novnski.chatgpt.site/media/quicksilver/index.html) or [explore Molt](https://make-vfx-skill.novnski.chatgpt.site/media/molt/index.html).
+
+The [web effects guide](skills/make-vfx/references/web-toolbox.md) shows how to connect a gesture to a material, a persistent wake or a compositing pass. It includes checks for each boundary and a way to compare the result with the effect disabled.
 
 ### Using the motion skills together
 
@@ -165,6 +284,7 @@ The galleries are curated and include directed revisions. [Comparison notes](ben
 skills/
 └── <skill-name>/
     ├── SKILL.md       required: frontmatter with name and description, then the instructions
+    ├── agents/        optional: client discovery metadata
     ├── references/    optional: documents the agent reads when it needs them
     └── scripts/       optional: tools the agent runs
 ```

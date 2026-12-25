@@ -2,30 +2,11 @@
 
 Decide which visual properties carry the shot. A wet coat, a luminous paper screen and brushed metal can share a silhouette and still respond very differently as the camera moves. Study the real material or an appropriate artistic reference under changing light. Identify what belongs to geometry, pigment, microstructure, reflected surroundings, transmission and the final image treatment. In 2D decide which of those relationships to draw, simplify or deliberately break.
 
-## Prove the material in motion
+## Prove the surface
 
-Make a short study at the closest intended framing. Include a curved area, a grazing edge, a contact and part of the actual background. Move a broad light with the camera locked. Then lock the light and move the camera. Compare diffuse color, specular response, silhouette and any transmission separately. A highlight painted into a color map will stay stuck as the light passes. A flat-looking polished object may have nothing useful to reflect.
+Study a moving light on a fixed subject, then a moving camera under fixed lighting. Check the closest view, silhouette, grazing edge and contact. Separate shape, pigment, coating and reflected surroundings. A normal map changes shading while true relief can change the outline. Keep color data and numerical maps distinct. Verify texture attachment, filtering, seams and reflection space.
 
-Use a neutral form or untextured pass to check shape. Give visible edges the radius or drawn plane change the shot needs. Use geometry or displacement where the outline, cast shadow or parallax changes. Normal and bump detail can change shading without changing the outline. If a supposed fold never shifts its silhouette, inspect the camera angle before increasing normal strength.
-
-For a conventional metallic/roughness model, keep base color free of baked illumination unless a deliberate unlit treatment requires it. Bare conductors tint specular reflection. Paint, oxide, water and dust over metal usually have dielectric behavior. Separate the coating from the substrate. Roughness changes lobe width and highlight definition. Do not equate rough with dark or metal with shiny. Match exposed regions to wear, handling and accumulation. Use correlated masks where one cause changes several properties, but give those changes their own strengths and spatial scales.
-
-For brushed surfaces orient anisotropy along the actual machining or fiber direction and check seams under a moving highlight. For glazed or lacquered material distinguish the top reflection from the underlying color and relief. For skin, wax, fabric and leaves, inspect thickness, backlight and transmission. For glass, check closed boundaries, normal direction, surrounding medium, absorption distance and what is available behind the object. Screen-space refraction cannot reveal missing offscreen geometry. Provide an appropriate fallback or render the relevant views.
-
-## Place and filter texture
-
-- Choose coordinates by attachment. UVs or a stable rest position can keep marks on deforming skin. Object space follows a rigid object. World space suits a stationary field that things move through. Screen space suits a deliberate lens or paper treatment. Freeze time and pan, then move the object alone. A pattern that slides unintentionally usually has the wrong coordinates or history.
-- Establish large changes in material and construction before pores, grain or scratches. Set texel density from the closest view. Inspect grazing angles, mirrored islands, seams and repeats. Break tiling at meaningful boundaries. On a drawn surface, wrap marks around form and decide whether line variation follows the object, the exposure or the entire sheet.
-- Decode color textures according to their actual encoding. Keep masks, roughness, metallic, depth and normal data out of display gamma transforms. Check channel packing and tangent basis. A reversed normal-map Y convention can turn a dent into a bump. Inspect a known raised feature under a raking light.
-- Use mipmaps for minification, anisotropic filtering for oblique footprints and appropriate padding for atlases. Reduce procedural frequencies that project below a pixel. For a signed boundary d that is negative inside, a fragment shader can use `w=max(fwidth(d),1e-6)` and `1-smoothstep(-0.5*w,0.5*w,d)` for an approximate pixel transition. Evaluate derivatives in suitable uniform control flow. Inspect movement at native resolution. Supersampling a still cannot establish temporal stability.
-
-## Build and debug a shader
-
-Write down the input space and units for position, normal, view, light and time. Transform them into one consistent space. With nonuniform scaling, use the appropriate inverse-transpose normal transform and normalize after interpolation. For displacement update normals or reconstruct the changed surface when lighting should follow it. A procedural field needs a clear time origin and reproducible seed. Drive continuous change through the field. Regenerating independent noise each frame can cause unintended boiling.
-
-Display intermediate values directly in a temporary debug view. Show UV or position, mask, normalized normals mapped to visible color, light visibility, roughness, depth and final composite in turn. A constant output can expose a missing binding. A flipped depth comparison may work at one camera angle. Check near-zero denominators, invalid powers, precision at large coordinates, texture wrap, depth writes and transparency order. Match the actual shading language and runtime. Test compilation, resize, context loss or resource recreation and a lower-cost path on the intended platform.
-
-For multipass work, record each pass's input, output, resolution, color space, alpha convention and history. Clear or reproject temporal buffers after cuts and discontinuities. Inspect silhouettes on disocclusion for ghosting. Disable passes one at a time to locate flicker. Profile the expensive pass at target pixel density. A higher device pixel ratio increases shaded area quadratically when both dimensions scale.
+For layered materials, displacement, animated texture or shader debugging, use `shader-surfaces` when installed. Isolate position, normal, mask and lighting before tuning the finish. Keep procedural motion tied to a stable time origin and seed.
 
 ## Stage the light
 
@@ -43,10 +24,4 @@ Match depth of field, shutter, distortion, exposure, black level and grain to a 
 
 Consult [Filament’s material model](https://google.github.io/filament/main/filament.html), [Blender Principled BSDF](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html), [texture sampling](https://pbr-book.org/4ed/Textures_and_Materials/Texture_Sampling_and_Antialiasing), [Three.js color management](https://threejs.org/manual/pages/color-management.html), [Godot 2D lighting](https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html) and [OpenEXR channel conventions](https://openexr.com/en/latest/TechnicalIntroduction.html). Check version-specific defaults in the destination.
 
-## A graphic surface that survives a turn
-
-[Pixar's 2026 pastel study](https://research.pixar.com/docs/2026.SiggraphTalks.SDW.pdf) explores stylized marks and controlled shading on dimensional assets. For an original treatment, separate an object's broad light grouping from the marks that describe it. Try a simplified normal field or authored masks for stable planes, then place marks that follow local form and selectively break the outline. Light the same asset from another angle. If the image disintegrates into crawling speckles, stabilize attachment, aggregate fine marks at distance or reduce sensitivity near a shading threshold. If it looks like textured plastic, revisit the silhouette and shape language.
-
-For material interchange, inspect the actual receiving shader. [OpenPBR](https://github.com/AcademySoftwareFoundation/OpenPBR) and [MaterialX](https://github.com/AcademySoftwareFoundation/MaterialX) can help describe intent, but a destination may omit layers or use different roughness and tangent conventions. Compare a matched camera and light sweep before and after export. Bake only the unsupported detail that can survive baking. Keep view-dependent response live where needed.
-
-For a moving ink or paint effect, separate the mark's birth, travel, absorption and residue. Give the support a local grain direction and an absorption field attached to the sheet. Store where pigment has already arrived. Let a wet highlight follow the active edge while the stain remains. In drawn work, design a few changing edge shapes, breaks and pools by hand before distributing smaller marks. Compare at actual speed. Independent noise on every exposure looks like unrelated static unless that agitation is intentional.
+For a real-time composite use `render-passes` for buffer, alpha and history diagnostics. Keep input and output transforms explicit. Compare the contribution of each pass at the same time and exposure. Check the first frame after a cut or resize.

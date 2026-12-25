@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fluid Motion"
+  short_description: "Simulate wakes, dye transport and gesture-driven flow"
+  default_prompt: "Use $fluid-motion to turn this input into a controlled wake and check its direction, persistence and recovery."

@@ -155,6 +155,78 @@ export function svg(view) {
   );
 }
 
+// Occupancy is a clue for comparing studies. Ignore empty space and compare
+// each kind separately so a shared full-bleed image cannot swamp the controls.
+function footprint(view) {
+  if (!view || view.truncated || !(view.width > 0 && view.height > 0)) return;
+  const cells = new Map();
+  for (const [kind, x, y, w, h] of view.boxes) {
+    if (![x, y, w, h].every(Number.isFinite) || w <= 0 || h <= 0) continue;
+    const grid = cells.get(kind) ?? new Set();
+    cells.set(kind, grid);
+    const left = Math.max(0, Math.floor(24 * x / view.width));
+    const top = Math.max(0, Math.floor(16 * y / view.height));
+    const right = Math.min(24, Math.ceil(24 * (x + w) / view.width));
+    const bottom = Math.min(16, Math.ceil(16 * (y + h) / view.height));
+    for (let row = top; row < bottom; row++)
+      for (let col = left; col < right; col++) grid.add(row * 24 + col);
+  }
+  return cells.size ? cells : undefined;
+}
+
+// Measure the main text and a nearby action. A large, unrelated canvas or
+// transparent hit region elsewhere must not drown out this relationship.
+function placement(frame) {
+  if (!frame || frame.truncated) return null;
+  const {width, height, boxes} = frame;
+  const mark = ([,x,y,w,h]) => [(x+w/2)/width, (y+h/2)/height, w/width, h/height];
+  const largest = (kind, score) => boxes.filter(b=>b[0]===kind).map(mark)
+    .sort((a,b)=>score(b)-score(a))[0];
+  const text = largest("ink", ([,,w,h])=>w*h);
+  if (!text) return null;
+  const action = largest("action", ([x,y,w,h]) =>
+    w*h / (0.01 + (x-text[0])**2 + (y-text[1])**2));
+  return action ? [text,action] : null;
+}
+
+function samePlacement(a,b) {
+  if (!a || !b) return null;
+  return a.every(([x,y,w,h],i) => {
+    const [u,v,r,s]=b[i];
+    return Math.abs(x-u)<.035 && Math.abs(y-v)<.04 &&
+      Math.min(w,r)>.6*Math.max(w,r) && Math.min(h,s)>.6*Math.max(h,s);
+  });
+}
+
+function comparisons(projects) {
+  const rows = [];
+  for (const width of ["desktop", "phone"]) {
+    for (const stage of ["opening", "later", "ending"]) {
+      const frames = projects.map(([dir, report]) => ({
+        label: basename(dir),
+        cells: footprint(report.widths?.[width]?.structure?.[stage]),
+        marks: placement(report.widths?.[width]?.structure?.[stage]),
+      })).filter(f => f.cells);
+      for (let i = 0; i < frames.length; i++) {
+        const a = frames[i];
+        for (const b of frames.slice(i + 1)) {
+          const kinds = new Set([...a.cells.keys(), ...b.cells.keys()]);
+          let sum = 0;
+          for (const k of kinds) {
+            const x = a.cells.get(k) ?? new Set();
+            const y = b.cells.get(k) ?? new Set();
+            let same = 0;
+            for (const cell of x) if (y.has(cell)) same++;
+            sum += same / Math.max(1, x.size + y.size - same);
+          }
+          rows.push({width, stage, a:a.label, b:b.label, samePlacement:samePlacement(a.marks,b.marks), overlap:Math.round(100 * sum / kinds.size)});
+        }
+      }
+    }
+  }
+  return rows.sort((a,b) => b.overlap - a.overlap);
+}
+
 async function compare(args) {
   const i = args.indexOf("--out");
   if (i < 1 || i !== args.length - 2)
@@ -181,36 +253,43 @@ async function compare(args) {
         JSON.parse(await readFile(join(d, "report.json"), "utf8")),
       ]),
   );
-  let html =
-    '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Composition review</title><style>body{font:16px/1.45 system-ui;margin:3vw;color:#192127;background:#f3f3f0}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:1.4em}article{min-width:0;overflow-wrap:anywhere}img,svg{width:100%;height:auto;vertical-align:top;outline:1px solid #bbb}p{max-width:78ch}label{margin-right:2em}#real:checked~main svg,#real:not(:checked)~main img,#phone:checked~main .desktop,#phone:not(:checked)~main .phone{display:none}input{width:20px;height:20px}</style><h1>Composition review</h1><p>Black marks text, gray marks media, blue marks actions and rust marks horizontal edges. Compare where attention goes and how the next view changes. These are approximate element bounds. Check the actual images for overlap, transparency, pseudo-elements and drawing inside media.</p><input type="checkbox" id="real"><label for="real">Show screenshots</label><input type="checkbox" id="phone"><label for="phone">Phone</label><main>';
-  if (projects.length > 1) {
-    const summaries = ["desktop", "phone"].map((size) => {
-      const openings = projects
-        .map(([, r]) => r.widths?.[size]?.structure?.opening)
-        .filter(Boolean);
-      const signals = openings.map(cues);
-      const paired = signals.filter((c) => c.opposite).length;
-      const divided = signals.filter((c) => c.edges.length > 1).length;
-      return (
-        size[0].toUpperCase() +
-        size.slice(1) +
-        " openings with small elements opposite actions at the top " +
-        paired +
-        "/" +
-        signals.length +
-        ", with multiple wide horizontal edges " +
-        divided +
-        "/" +
-        signals.length
-      );
-    });
-    html = html.replace(
-      '<input type="checkbox" id="real">',
-      "<p>" +
-        summaries.join(". ") +
-        '. Review repeated arrangements visually. Counts are clues, never targets.</p><input type="checkbox" id="real">',
-    );
-  }
+  const pairs = comparisons(projects);
+  const studies = projects.some(([,r]) => r.study);
+  const similar = [...new Set(pairs.filter(p=>p.samePlacement && p.stage==="opening").map(p=>p.width))];
+  const examples = pairs.slice(0,12).map(p =>
+    `<li>${esc(p.a)} and ${esc(p.b)} · ${p.width} ${p.stage} · ${p.overlap}%${p.samePlacement ? " · similar text and action placement" : ""}</li>`
+  );
+  const signals = ["desktop", "phone"].map(size=>{
+    const samples=projects.map(([,r])=>r.widths?.[size]?.structure?.opening).filter(Boolean).map(cues);
+    return `<li>${size} · ${samples.filter(c=>c.opposite).length} of ${samples.length} openings put small elements opposite top actions. ${samples.filter(c=>c.edges.length>1).length} have multiple wide edges.</li>`;
+  });
+  let html = `<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Composition review</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.45 system-ui;margin:clamp(16px,2.4vw,40px);color:#192127;background:#f7f6f2}
+header{display:flex;justify-content:space-between;gap:.5rem 2rem;align-items:baseline;flex-wrap:wrap}
+h1,h2,h3{margin:0}h1{letter-spacing:-.04em;font-size:clamp(1.55rem,3vw,2.25rem)}
+h2{font-size:1.1rem}h3{color:#485961;font-size:.9rem;font-weight:500;margin:.18rem 0 .6rem}
+details{max-width:74ch;overflow-wrap:anywhere}summary{cursor:pointer;color:#245e74}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:1.5em;border-top:1px solid #bbb;margin-top:1em;padding-top:1.2em}
+article{min-width:0;overflow-wrap:anywhere}a{display:block;margin-bottom:1.35rem}
+img,svg{width:100%;height:auto;vertical-align:top;outline:1px solid #bbb}
+.phone a{max-width:390px;margin-inline:auto}p{max-width:92ch;margin:.65rem 0}
+label{display:inline-block;margin-right:1.4em;cursor:pointer}input{width:18px;height:18px;vertical-align:middle;accent-color:#245e74}
+#real:checked~main svg,#real:not(:checked)~main img,#phone:checked~main .desktop,#phone:not(:checked)~main .phone{display:none}
+#small:checked~main a{max-width:270px;margin-inline:0}#small:checked~main .phone a{max-width:145px}
+@media(max-width:510px){label{font-size:14px;margin-right:.5em;line-height:2.5}input{margin:0 3px 0 0;vertical-align:middle}}
+@media(max-width:355px){label{font-size:13px;margin-right:.25em}}
+</style><header><h1>Composition review</h1>
+<details><summary>Outline guide and measurements</summary>
+<p>Black marks text, gray media, blue actions and rust horizontal edges. Inspect the images for masks, transparency and detail inside media.</p>
+${projects.length>1 ? "<ul>"+signals.join("")+"</ul>" : ""}
+${examples.length ? "<p>Closest outlines use approximate overlap on a 24 × 16 grid, averaged across kinds of mark. Empty or partial frames are skipped. Similarity cannot judge quality or originality.</p><ul>"+examples.join("")+"</ul>" : ""}
+</details></header>
+<p>${similar.length ? "<strong>Similar placement on "+similar.join(" and ")+".</strong> The main text and a nearby action align across openings. " : ""}Compare what draws the eye and how the next action changes.</p>
+<input type="checkbox" id="real" ${studies?"checked":""}><label for="real">Screenshots</label>
+<input type="checkbox" id="phone"><label for="phone">Phone</label>
+<input type="checkbox" id="small"><label for="small">Thumbnails</label><main>`;
   for (const [dir, report] of projects) {
     html += "<article><h2>" + esc(basename(dir)) + "</h2>";
     for (const width of ["desktop", "phone"]) {
@@ -220,11 +299,11 @@ async function compare(args) {
       html += '<div class="' + width + '">';
       for (const [name, view] of Object.entries(data)) {
         const src = link(
-          join(dir, width + (name === "opening" ? "" : "-later") + ".png"),
+          join(dir, width + (name === "opening" ? "" : name === "ending" ? "-ending" : "-later") + ".png"),
         );
         html +=
           "<h3>" +
-          (name === "opening" ? "Opening" : "Later") +
+          (name === "opening" ? "Opening" : name === "ending" ? "Ending" : "Later") +
           (view.truncated ? " (partial)" : "") +
           '</h3><a aria-label="Open ' +
           width +
@@ -244,6 +323,7 @@ async function compare(args) {
   }
   await mkdir(dirname(dest), { recursive: true });
   await writeFile(dest, html + "</main></html>", { flag: "wx", mode: 0o600 });
+  if (projects.length > 1) console.log(JSON.stringify(pairs));
 }
 if (
   process.argv[1] &&
