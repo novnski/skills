@@ -1,9 +1,11 @@
 // Linear, synchronous passes. The caller retains source and owns presentation.
-export function createChain({ allocate, release, texture, present }) {
+export function createChain({ allocate, release, texture, present, inspect }) {
   if (![allocate, release, texture, present].every(fn => typeof fn === "function")) {
     throw TypeError("Provide the four renderer adapters");
   }
+  if (inspect !== undefined && typeof inspect !== "function") throw TypeError("Expected an inspect callback");
   let pair = [], width = 0, height = 0, disposed = false;
+  let previous = [];
   function free(targets) {
     for (const target of new Set(targets)) if (target != null) release(target);
   }
@@ -26,31 +28,45 @@ export function createChain({ allocate, release, texture, present }) {
     }
     const old = pair;
     pair = next;
+    previous = [];
     width = w;
     height = h;
     free(old);
   }
-  function draw(source, passes, frame = {}) {
+  function draw(source, passes, frame = {}, { bypass = [] } = {}) {
     if (disposed || !pair.length) throw Error("Resize a live chain before drawing");
     if (source == null || pair.some(target => texture(target) === source)) {
       throw Error("Supply an independent scene texture");
     }
-    let input = source, index = 0;
+    if (!Array.isArray(bypass) || bypass.some(id=>typeof id !== "string" || !id)) {
+      throw TypeError("Supply pass IDs or group names to bypass");
+    }
+    const skip = new Set(bypass), active = [], last = previous;
+    previous = []; // A failed frame must never validate the next frame's history.
+    let input = source, index = 0, resetHistory = Boolean(frame?.cut || frame?.resetHistory);
     for (const pass of passes) {
-      if (pass.enabled === false) continue;
+      if (pass.enabled === false || skip.has(pass.id) || skip.has(pass.group)) continue;
       const target = pair[index];
       if (texture(target) === input) throw Error("Texture feedback");
-      pass.run({ input, target, source, frame, width, height });
-      input = texture(target);
+      const key = pass.id ?? pass.run;
+      if (key !== last[active.length]) resetHistory = true;
+      active.push(key);
+      pass.run({ input, target, source, frame, width, height, resetHistory });
+      const output = texture(target);
+      if (output == null || output === input || output === source) throw Error("Invalid pass output");
+      inspect?.({ id:pass.id, index:active.length-1, input, output, target, frame, width, height, resetHistory });
+      input = output;
       index ^= 1;
     }
     present({ input, source, frame, width, height });
+    previous = active;
   }
   function dispose() {
     if (disposed) return;
     disposed = true;
     free(pair);
     pair = [];
+    previous = [];
   }
   return { resize, draw, dispose };
 }

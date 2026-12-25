@@ -4,7 +4,7 @@ description: "Use for many independently moving 2D elements, atlas animation, pa
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Sprite Scenes
@@ -39,6 +39,8 @@ function tick(dt) {
 ```
 
 Supply the host drawing and recycling functions. Use a single ticker. Update transforms and opacity in dynamic buffers. Upload static frame data only on allocation or an actual frame change. For hand-drawn cycles, select frames from elapsed time and authored holds. Keep impact poses through slow frames.
+
+For a trimmed atlas, scaled render or recycled sprite, use `scripts/atlas.mjs` to check edge pixels, pivot registration and the actual live draw sequence. See `references/emission.md` for the capture format. Keep an independent expected birth record.
 
 ## Finish and verify
 

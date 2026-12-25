@@ -4,7 +4,7 @@ description: "Design, build, improve or review command-line tools (CLIs) and int
 license: MIT
 metadata:
   author: novnski
-  version: "0.6.4"
+  version: "0.7.0"
 ---
 
 # Make TUI
@@ -37,6 +37,10 @@ Read `references/interaction.md` for focus, input, lifecycle, streaming data, sa
 For a familiar product recreation, read the product translation section in `references/adapters.md`. Preserve its characteristic navigation, information relationships and return paths in terminal form. Test recognition and real operations separately.
 
 For user or remote text, read `references/text.md`. Preserve exact multilingual input, use grapheme-aware editing and terminal cell layout, and handle special keys separately. Exercise the relevant cases from `scripts/text_cases.py`, including resize during input and exact destination readback. Report terminal and font limits.
+
+## Preserve meaning across modes
+
+For interactive work with plain, monochrome or ASCII output, follow `references/verification.md` and use `scripts/matrix.py` to compare real replay observations from one fixture. Keep user facts, ordering and selected identity consistent when the layout changes.
 
 ## Prove the result
 

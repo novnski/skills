@@ -1,36 +1,23 @@
 # Working across disciplines
 
-## Assign one lead
+## Resolve overlapping requests
 
-Choose by what the person will receive. A launch site leads with interface design even when the product is three-dimensional. A film of that product leads with animation. An interactive material experiment leads with effects. A terminal instrument leads with the character grid, keyboard and shell contract.
+Use the lead table in `SKILL.md`. The deliverable determines who owns the result. In a repair, follow the reported failure even when the host is much larger. A request to fix picking in one canvas can go directly to Interactive 3D without reopening the site design.
 
-Use the installed skill names below through normal skill discovery. A reference filename is relative to the named skill. Read its entry point first and open only the relevant routes. Never recursively invoke Creative Director or repeat an exploration already completed for the same brief.
+- **Interface or component.** Better Design owns a route through a product. Component Systems owns a reusable control across parents. Make TUI owns the terminal's input, cells and shell contract even if marks are animated.
+- **Symbol, control or graphic.** Icon Systems owns the shape, family and exported glyph. Component Systems owns the behavior and semantics of its host. Data Graphics owns the evidence encoded by a chart, including its table, detail and export. Better Design owns how the surrounding screen helps someone act on it.
+- **Sound or picture.** Make Sound owns acoustic feedback, stems and mix. Make Animation owns the timeline of a directed sequence. Make VFX owns the event that connects the effect and the receiver. Use one event with a documented origin for image and audio. Compare the sound heard with the state seen after interruption.
+- **Live object or directed shot.** Interactive 3D owns the point someone can hit and the camera they control. Make Animation owns a timed performance or edited shot. For a moving interface, preserve input and focus while changing the pose.
+- **Marks or field.** Sprite Scenes owns the life and draw order of separate objects. Fluid Motion owns a shared field that carries them. For combined work agree on the position units, elapsed time and sampling convention.
+- **Material, finish or whole effect.** Shader Surfaces owns what happens at a surface. Render Passes owns effects on the resulting image and its final conversion. Make VFX owns a phenomenon that must connect a source, an event and a receiver, including repairs to a plate.
 
-| Decision | Specialist | Evidence to carry forward |
-| --- | --- | --- |
-| Visitor path, composition, accessibility and host behavior | `better-design` | Task, active state, constrained view, outcome and return |
-| Staging, camera, timing, edits and sound cues | `make-animation` | The defining action, its clock, the critical intermediate pose and the ending |
-| Material, light, simulation and compositing | `make-vfx` | Source, receiver, layer comparison, cost and fallback |
-| Input, cell layout and scriptable output | `make-tui` | Real terminal transcript, focused item, resize and restored shell state |
+## Load the smallest useful set
 
-Most work needs only one route. Add another when you can name a decision the lead cannot resolve alone. If two skills cover the same craft guide, read it once. For missing specialists use the host toolchain and the checks below. Disclose an unavailable capability when it affects the result. Do not install packages or change delivery medium merely to complete the roster.
+Identify the unresolved decision and the result that would show it is solved. Defer export and verification guides until those stages. Keep the current lead when it already has a suitable method. Find the corresponding installed skill using normal skill discovery. Read that entry and the specific route it names. A reference path belongs to its own package. Load shared material once. Avoid opening another skill simply because it is mentioned.
 
-## Select an implementation
+Use a focused helper only when it fits the host. Keep any code needed by the shipped project in the project itself. Preserve the chosen medium. If a specialist is unavailable, work from the host's existing tools and verify the relevant behavior. Don't infer use from an installation or a file read. If asked what contributed, name the decision, artifact or check that each selected skill changed.
 
-A person asking for an individual technique can start with its skill directly. For mixed work use the lead's existing study. Decide what the technique must prove before opening its skill. Copy only relevant helpers into the project's own source tree, following the host's conventions. A shipped project must remain usable without the agent's skill directory.
-
-| Problem encountered | Skill to open | What it supplies | What to check at the join |
-| --- | --- | --- | --- |
-| The same control needs to work across views or themes | `component-systems` | Semantic tokens, scoped variables, keyboard activation | Focus, chosen value and visible content agree in both parents |
-| A part has to stay visible and selectable during a move | `interactive-3d` | Bounds fit, viewport coordinates and demand rendering | The same part is hit after a crop or camera change |
-| Many marks move independently | `sprite-scenes` | Stable pooling, seeded motion, exposure bounds | Overlap order survives recycling and edges retain their trails |
-| A surface responds to a gesture or light | `shader-surfaces` | Image registration and a replaceable WebGL material | A known point still matches the original image at zero strength |
-| The response should outlive the gesture | `fluid-motion` | Projected velocity, dye transport and decay | The wake follows the source and dissipates on the chosen clock |
-| The final scene needs an optical treatment | `render-passes` | Alternating targets, highlight extraction and blur weights | The effect adds a visible contribution without a second display transform |
-
-Avoid reloading shared guidance twice. `make-animation` and `make-vfx` both carry the essential production notes. For a technical problem open the relevant implementation guide once. Keep measurements with the host review and judge visual choices in their actual setting.
-
-Separate shared engineering from shared design. Reuse assets, data, input semantics and rendering code across studies. Let each study decide how the audience first encounters the subject and reaches the outcome. Defer any shared staging or interface that the brief leaves open. When control passes between media, carry the same value through every representation. Verify a change by each input method and interrupt the transition midway.
+Share assets, data, input semantics and rendering code across studies. Defer any shared staging or interface left open by the brief. Do not repeat a completed concept comparison.
 
 ## Agree on what crosses between disciplines
 

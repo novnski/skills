@@ -21,16 +21,25 @@ export const COLORED_MIN = 0.04;
 
 export function decodePng(file) {
   const b = readFileSync(file);
-  let p = 8, width = 0, height = 0, type = 0; const idat = [];
+  if (!b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))) throw Error("Expected PNG");
+  let p = 8, width = 0, height = 0, type = 0, ended = false; const idat = [];
   while (p < b.length) {
     const len = b.readUInt32BE(p), kind = b.toString("latin1", p + 4, p + 8), data = b.subarray(p + 8, p + 8 + len);
+    if (p + 12 + len > b.length) throw Error("Truncated PNG chunk");
+    if (kind === "IEND") { ended = true; break; }
+    if (kind === "tRNS") throw Error("Use explicit alpha or a flattened capture");
     if (kind === "IHDR") { width = data.readUInt32BE(0); height = data.readUInt32BE(4); type = data[9];
       if (data[8] !== 8 || (type !== 2 && type !== 6) || data[12] !== 0) throw new Error("unsupported PNG (need 8-bit RGB or RGBA, not interlaced): " + file); }
     else if (kind === "IDAT") idat.push(data);
     p += 12 + len;
   }
-  const bpp = type === 6 ? 4 : 3, stride = width * bpp, raw = inflateSync(Buffer.concat(idat)), out = Buffer.alloc(stride * height);
+  if (!width || !height || !ended || !idat.length) throw Error("Incomplete PNG");
+  const bpp = type === 6 ? 4 : 3, stride = width * bpp;
+  const raw = inflateSync(Buffer.concat(idat), {maxOutputLength:(stride+1)*height});
+  if (raw.length !== (stride + 1) * height) throw Error("Incomplete PNG rows");
+  const out = Buffer.alloc(stride * height);
   for (let y = 0; y < height; y++) {
+    if (raw[y * (stride + 1)] > 4) throw Error("Invalid PNG filter");
     const f = raw[y * (stride + 1)], src = y * (stride + 1) + 1, dst = y * stride;
     for (let x = 0; x < stride; x++) {
       const a = x >= bpp ? out[dst + x - bpp] : 0, up = y ? out[dst + x - stride] : 0, c = x >= bpp && y ? out[dst + x - stride - bpp] : 0;

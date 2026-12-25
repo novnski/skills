@@ -1,5 +1,7 @@
 # Dashboards, tables and operational work
 
+For a data figure, cross-view encoding or independent value audit, use `data-graphics` when available. Keep selection, query and recovery with the host. Pair the same source row with each mark, table entry, detail and exported value before and after reordering and filtering. Confirm denominator, time window and missing values.
+
 Start with one decision. Name the person, scope, time horizon, evidence and next action. Ask what they compare, which exception deserves interruption and what they need after choosing it. Design a busy state with competing signals before the empty one.
 
 ## Choose what belongs together

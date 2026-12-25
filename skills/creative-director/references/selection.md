@@ -20,7 +20,7 @@ When the task fixes the interaction, vary how the audience learns, compares or a
 
 1. Give the contenders the same essential content, working actions and comparable effort. See each at the intended size and its hardest constraint. Compare the opening, the first meaningful change and the result. For film or sound, watch or listen through the transition.
 2. Name what the strongest unfamiliar idea does better and the precise problem that could defeat it. If the problem is a collision, missing action or unfinished asset, repair the cause while preserving the idea. Check the same moment again. A failed resize alone cannot establish that an idea is unreadable.
-3. Choose by observed fit, ease of use, character and craft. Familiarity is useful when it demonstrably helps. Novelty alone earns no preference. If the choice is open, make it and continue. Keep only the evidence needed to explain the tradeoff and any unresolved limit.
+3. Choose by observed fit, ease of use, character and craft. Familiarity is useful when it demonstrably helps. Novelty alone earns no preference. If the choice is open, make it and continue. Identify the condition under which another direction would win. Keep the evidence for that tradeoff, the strength to preserve and any unresolved limit.
 
 ## Carry the choice into production
 

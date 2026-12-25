@@ -4,7 +4,7 @@ description: "Use for custom fragment shaders, layered materials, interactive ba
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Shader Surfaces
@@ -31,6 +31,8 @@ draw(null, 0);
 // Call draw from the host on input, intrinsic layout changes or active motion.
 // Call plane.dispose() on unmount. Recreate after WebGL context restoration.
 ```
+
+For suspected material drift, repeat one pose with different `view` values. Pass matched pixel samples to `scripts/regions.mjs`. Use the diagnostic procedure in `references/material.md` before retuning light, color or displacement.
 
 ## Shape the response
 

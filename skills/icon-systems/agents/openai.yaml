@@ -1,0 +1,4 @@
+interface:
+  display_name: "Icon Systems"
+  short_description: "Draw and verify icons as a coherent family"
+  default_prompt: "Use $icon-systems to extend the existing icon family and check the new glyphs in real controls beside their neighbors."

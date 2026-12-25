@@ -24,3 +24,22 @@ For interactive work, store checkpoints or evaluate analytically when reversal i
 ## Separate numerical errors from artistic choices
 
 Record the stroke once in field coordinates. Display velocity direction, density and the final shaded response separately. Compare the same instant after halving the time step, then after changing grid resolution. Keep physical speed and brush footprint fixed by rescaling their grid units. If the direction changes when only the display resolution changes, check coordinate conversion. If a dye front vanishes while velocity persists, inspect interpolation and dye loss before increasing force.
+
+## Replay at matched times
+
+Copy the field and replay modules together or import them from the installed package. Read `examples/stroke.json` into `stroke`. It is a single rightward stroke intended to stay near the left side of the domain. The limits illustrate one fixture. Choose limits from the intended phenomenon and matched observations. This is optional local simulation work, separate from a visual review.
+
+```js
+import { replayStrokes, reviewWake, compareFields } from "./replay.mjs";
+const coarse = replayStrokes(stroke, [64, 36]);
+const fine = replayStrokes(stroke, [128, 72]);
+const checks = [coarse, fine].map(capture => reviewWake(capture, stroke.limits));
+const differences = compareFields(coarse, fine, { distance: 2, speed: 1 });
+await saveEvidence({ coarse, fine, checks, differences });
+```
+
+Tick zero describes rest. A stroke at tick zero is applied before the first advance. Coordinates and radius are physical domain units and velocity is the added speed in those units per second. Display scaling must not alter the field clock. The helper rejects grids that would stretch the circular brush. Use one unit for both dimensions and a matching aspect ratio.
+
+Check each returned Boolean and inspect differences. The wake fixture checks zero input, forward centroid travel, maximum flow through the stored right or bottom faces, dye leaking into the last tenth of the horizontal extent and falloff after input stops. The opposite two faces are closed implicitly by this solver. Change the probe when evaluating a different direction or a periodic domain. For reversals compare signed travel per interval and watch the memory of the old stroke. Do not assume instant reversal.
+
+Use `inspectField(field, domain)` for observations from an actual host. Adapt GPU readback to the solver's row order, face locations and units. Use matching field times and inputs when comparing runs. A centroid match cannot reveal a split wake or loss of fine detail. A missing sample remains unverified.

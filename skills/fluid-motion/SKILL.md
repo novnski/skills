@@ -4,7 +4,7 @@ description: "Use when motion needs memory, such as ink dragged by a gesture, an
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Fluid Motion
@@ -37,6 +37,8 @@ Resample input at fixed simulation ticks. Use normalized displacement since the 
 Keep a readable texture and a distinct output for each evolving quantity. Store signed velocity in two floating channels and dye or pressure in a scalar channel where renderable. Check attachment completeness and filtering support. Use manual four-tap interpolation if linear float sampling is unavailable. Keep a CPU or still path.
 
 Apply impulses, backtrace velocity, compute divergence, iterate pressure with alternating targets, subtract its gradient, then transport and fade the dye with the corrected velocity. Match the face locations and closed walls of the CPU version. Convert velocity from grid units to UV per second before sampling a finer dye texture. A history texture survives a frame. A temporary pressure target can be reused after projection.
+
+For a fixed stroke and comparisons in physical units use `scripts/replay.mjs` with `examples/stroke.json`. See `references/contact.md` for the replay, wall, direction and decay checks. Separate simulation quality from display resolution.
 
 ## Judge the motion
 

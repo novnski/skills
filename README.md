@@ -1,12 +1,12 @@
 # Skills
 
-Eleven creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
+Fourteen creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
 
-[Choose a skill](#available-skills) · [Example prompts](#how-to-use-the-skills) · [Best practices](#best-practices) · [Browse the catalog](https://skills.novnski.chatgpt.site/)
+[Choose a skill](#available-skills) · [Example prompts](#how-to-use-the-skills) · [Best practices](#best-practices) · [Compare saved work](#compare-saved-work) · [Browse the catalog](https://skills.novnski.chatgpt.site/)
 
 ## Install the full collection
 
-From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 11 skills for Codex and Antigravity in the current project.
+From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 14 skills for Codex and Antigravity in the current project.
 
 ```sh
 npx skills@latest add novnski/skills --skill '*' --agent codex antigravity --project -y
@@ -69,6 +69,9 @@ Name the skill in plain language or use your client's skill picker. The examples
 | --- | --- | --- |
 | [`creative-director`](skills/creative-director) | Develops and selects creative concepts, then coordinates the specialists needed to deliver them. | [Choosing a direction](skills/creative-director/references/selection.md) · [Working across disciplines](skills/creative-director/references/coordination.md) |
 | [`better-design`](skills/better-design) | Designs and reviews websites, desktop and mobile apps, dashboards, navigation, Liquid Glass and interactive 3D. | [Skill guide](https://better-design-skill.novnski.chatgpt.site/) · [Example gallery](https://better-design-skill.novnski.chatgpt.site/examples/) |
+| [`make-sound`](skills/make-sound) | Designs interactive sound, Foley and mixes, then checks cues and silence. | [Browser audio](skills/make-sound/references/interaction.md) · [Film delivery](skills/make-sound/references/mix.md) |
+| [`icon-systems`](skills/icon-systems) | Extends icon families and checks exports in the real controls. | [Drawing guide](skills/icon-systems/references/construction.md) · [Host checks](skills/icon-systems/references/host.md) |
+| [`data-graphics`](skills/data-graphics) | Builds explanatory figures and verifies the values in each representation. | [Choosing marks](skills/data-graphics/references/encoding.md) · [Data checks](skills/data-graphics/references/evidence.md) |
 | [`make-tui`](skills/make-tui) | Builds standalone CLIs and interactive terminal apps, including tools for existing websites, APIs and projects. | [Skill guide](https://make-tui-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-tui-skill.novnski.chatgpt.site/) |
 | [`make-animation`](skills/make-animation) | Directs and builds 2D, 3D, interactive and filmed motion, including timing, performance, camera and delivery. | [Skill guide](https://make-animation-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-animation-skill.novnski.chatgpt.site/) |
 | [`make-vfx`](skills/make-vfx) | Creates and integrates visual effects, from interactive shaders and particles to simulations, invisible repairs and compositing. | [Skill guide](https://make-vfx-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-vfx-skill.novnski.chatgpt.site/) |
@@ -81,9 +84,39 @@ Name the skill in plain language or use your client's skill picker. The examples
 
 ## Creative Director
 
-[Creative Director](skills/creative-director/SKILL.md) helps choose between ideas and coordinate an experience across disciplines. The [selection guide](skills/creative-director/references/selection.md) explains how to compare alternatives fairly. The [coordination guide](skills/creative-director/references/coordination.md) assigns one lead and identifies which skills can help with each decision. The same agent can do this work within one session.
+[Creative Director](skills/creative-director/SKILL.md) handles concept selection itself. For production work, **any of the thirteen specialists can lead**. It chooses by the deliverable or the specific failure, reads that skill first and brings in another only for an unresolved decision. The [selection guide](skills/creative-director/references/selection.md) covers fair comparisons. The [coordination guide](skills/creative-director/references/coordination.md) covers overlapping tasks and what to verify across them.
 
-For example, on a playable product page, Better Design owns the visitor's journey. Interactive 3D can keep the selected part under the pointer, Make Animation can direct the transition, and Make VFX can evaluate how the material responds to light. They share the same selected state and clock. Verify that the product still works after an interrupted transition.
+| Request | Lead | Reason |
+| --- | --- | --- |
+| Build a product page with a selectable model | Better Design | The page owns the visitor journey. Interactive 3D can handle selection. |
+| Fix a model whose selected part moves away from the pointer | Interactive 3D | The repair concerns camera and input coordinates. |
+| Make an ink wake continue after the finger lifts | Fluid Motion | The field must carry the gesture over time. |
+| Sync footfalls with the approved cut | Make Sound | The contact events are known. The timing and sound still need work. |
+| Complete the missing toolbar symbols | Icon Systems | The new drawings need to match existing glyphs in use. |
+| Explain why a rate changes after filtering | Data Graphics | The population, denominator and visible marks have to agree. |
+| Find a halo introduced by a blur pass | Render Passes | Compare the image and alpha before and after the pass. |
+
+A single agent can use these skills in one session. Calling Creative Director does not install the other packages or start additional agents.
+
+For a difficult choice, use the [decision guide](skills/creative-director/references/decisions.md). Show the moment that makes each contender distinctive, the condition that could reverse the choice and what the winning direction contributes. If someone reports a problem, revisit the exact point in the experience. Check a neighboring state after the change. Store any comparison history outside a fresh build.
+
+## Make Sound
+
+Use [Make Sound](skills/make-sound/SKILL.md) for interactive audio, Foley, cue timing and film mixes. Its [Web Audio helpers](skills/make-sound/scripts/audio.mjs) and [event verifier](skills/make-sound/scripts/cues.mjs) work without a sound service. The [mix analyzer](skills/make-sound/scripts/mix.py) uses Python 3.9+ for ordinary integer PCM WAV files. Install FFmpeg and ffprobe only for the optional encoded-media and picture checks. A level meter cannot judge whether a mix feels right.
+
+> Use $make-sound to make the four switches in this exhibit sound distinct but related. Keep the mute control. Check rapid repeats, interrupted input and the sound after leaving the page.
+
+## Icon Systems
+
+Use [Icon Systems](skills/icon-systems/SKILL.md) to draw an original missing glyph or reconcile a whole family. [Inventory SVGs](skills/icon-systems/scripts/inventory.py) with Python 3.9+, compare a calibration specimen at shipping sizes, then [check the actual controls](skills/icon-systems/scripts/control.mjs) with the project's E2E tools.
+
+> Use $icon-systems to add a pin and unpin pair to the existing toolbar. Show them beside the current icons at 16 and 24 pixels and verify keyboard activation and names in both states.
+
+## Data Graphics
+
+Use [Data Graphics](skills/data-graphics/SKILL.md) to design a chart, report or figure. A [series helper](skills/data-graphics/scripts/series.mjs) preserves gaps, isolated points and stable keys. [Verify source rows](skills/data-graphics/scripts/verify.py) using Python 3.9+ and independent observations from marks, tables and exports. The [browser reader](skills/data-graphics/scripts/marks.mjs) handles calibrated SVG circles. Adapt the observation step for native or custom drawing. The calculation and visual review remain separate.
+
+> Use $data-graphics to compare the monthly attendance rates for these venues. Show missing months as gaps. Filter one venue out, restore it and check that the chart, table and exported totals still agree.
 
 ## Implementation skills
 
@@ -93,27 +126,27 @@ To install one from a local checkout, run `npx skills@latest add . --skill fluid
 
 ### Component Systems
 
-Use [Component Systems](skills/component-systems/SKILL.md) to make a control work across parents and appearances. The [verification guide](skills/component-systems/references/verification.md) covers optical alignment, geometry, focus, loading, native adapters and replaying interactions. The token resolver works in a modern JavaScript runtime. The keyboard adapter requires a labelled browser tablist, button tabs and panels. Native projects can use the same state and token model with platform controls.
+Use [Component Systems](skills/component-systems/SKILL.md) to make a control work across parents and appearances. The [verification guide](skills/component-systems/references/verification.md) covers optical alignment, geometry, focus, loading, native adapters and replaying interactions. The token resolver works in a modern JavaScript runtime. The keyboard adapter requires a labelled browser tablist, button tabs and panels. Native projects can use the same state and token model with platform controls. Use the [inventory checker](skills/component-systems/scripts/inventory.mjs) to compare state coverage and changes under a matched scope.
 
 ### Interactive 3D
 
-Use [Interactive 3D](skills/interactive-3d/SKILL.md) to frame a moving object, map pointer hits and hand control between a camera move and the user. Supply the scene bounds, camera and renderer. The optional browser clock uses animation frames and page visibility.
+Use [Interactive 3D](skills/interactive-3d/SKILL.md) to frame a moving object, map pointer hits and hand control between a camera move and the user. Supply the scene bounds, camera and renderer. The optional browser clock uses animation frames and page visibility. The [registration guide](skills/interactive-3d/references/registration.md) covers matching actual hit locations with projected landmarks, occlusion and idle redraws.
 
 ### Sprite Scenes
 
-Use [Sprite Scenes](skills/sprite-scenes/SKILL.md) for animated marks, atlas sprites and bursts. Supply a ticker and drawing functions. The pool, seed and bounds calculations work in plain JavaScript without a canvas or GPU.
+Use [Sprite Scenes](skills/sprite-scenes/SKILL.md) for animated marks, atlas sprites and bursts. Supply a ticker and drawing functions. The pool, seed and bounds calculations work in plain JavaScript without a canvas or GPU. The [atlas and lifetime checks](skills/sprite-scenes/scripts/atlas.mjs) cover trimmed pivots, edge extrusion and the draw order of recycled objects.
 
 ### Shader Surfaces
 
-Use [Shader Surfaces](skills/shader-surfaces/SKILL.md) to keep a texture and its material response registered to an image. The supplied image plane needs a WebGL 2 canvas and a decoded image permitted for texture upload. The host controls timing and fallback visibility.
+Use [Shader Surfaces](skills/shader-surfaces/SKILL.md) to keep a texture and its material response registered to an image. The supplied image plane needs a WebGL 2 canvas and a decoded image permitted for texture upload. The host controls timing and fallback visibility. Use [material diagnostics](skills/shader-surfaces/references/material.md) to inspect layers and compare named regions under fixed lighting.
 
 ### Fluid Motion
 
-Use [Fluid Motion](skills/fluid-motion/SKILL.md) when an action should leave a wake. The JavaScript solver returns velocity and dye arrays. Supply a fixed tick and a way to display or sample the field. The guide also covers moving a larger field to GPU textures.
+Use [Fluid Motion](skills/fluid-motion/SKILL.md) when an action should leave a wake. The JavaScript solver returns velocity and dye arrays. Supply a fixed tick and a way to display or sample the field. The guide also covers moving a larger field to GPU textures. A [stroke fixture](skills/fluid-motion/examples/stroke.json) and [replay helpers](skills/fluid-motion/scripts/replay.mjs) compare direction, decay and wall behavior in physical units.
 
 ### Render Passes
 
-Use [Render Passes](skills/render-passes/SKILL.md) when a finish needs several samples or intermediate images. Supply a renderer that can allocate two targets, draw fullscreen passes and present a texture. The module coordinates their lifetimes and includes blur weights and a highlight function.
+Use [Render Passes](skills/render-passes/SKILL.md) when a finish needs several samples or intermediate images. Supply a renderer that can allocate two targets, draw fullscreen passes and present a texture. The module coordinates their lifetimes and includes blur weights and a highlight function. The [pass checks](skills/render-passes/references/diagnosis.md) cover buffer ownership, history resets, the output transform and composited edges.
 
 ## Better Design
 
@@ -197,6 +230,8 @@ For transient states use the [recorded interaction checks](skills/component-syst
 
 A native test can supply its own snapshot in matching units. Use `audit.mjs snapshot.json` for the applicable subset of signals. Use `measure.mjs after.json rules.json --before before.json` for project-specific checks across two states. The [repeatable example](benchmarks/better-design/run.mjs) renders working and deliberately broken components. From this checkout run `node benchmarks/better-design/run.mjs <new-output-directory>` with Chromium installed. Add `--swift` on macOS with SwiftUI or `--java` with JDK 21. The offscreen examples exercise layout and measurement. Test focus, interaction and restoration in the actual app.
 
+For transient defects, [record the action](skills/better-design/references/interaction-proof.md) and inspect the first divergent frame. [Component inventory](skills/component-systems/scripts/inventory.mjs) compares like states in different parents. [Saved capture analysis](skills/better-design/scripts/changes.mjs) highlights weak contrast during transitions and persistent issues across matched repairs.
+
 **Motion and 3D**
 
 The [cinematic web guide](skills/better-design/references/cinematic-web.md) covers optional GSAP timelines and ThreeUI Community effects, responsive behavior, cleanup and fallback testing. The agent honors explicit requests and uses its own judgment on open briefs. It can choose a still, layered artwork, a directed film, a sequence of rendered views or a live model. The [motion guide](skills/better-design/references/motion.md) covers art direction, input and fallback behavior. The [rendering guide](skills/better-design/references/rendering.md) covers web integration. See [web media](skills/make-animation/references/web-media.md) for film encoding and frame seeking, or [model delivery](skills/interactive-3d/references/delivery.md) for asset preparation, camera fitting and export.
@@ -244,6 +279,8 @@ The [multilingual text guide](skills/make-tui/references/text.md) covers input, 
 
 The skill works across stacks. Its [TypeScript guide](skills/make-tui/references/tui-sdk.md) covers Vercel Labs tui and optional native builds. The optional [terminal replay helper](skills/make-tui/references/verification.md) uses Python 3.9+ and modern tmux on Unix. Projects can use their own test tools.
 
+Use the [terminal evidence guide](skills/make-tui/references/verification.md#compare-the-same-fixture-across-capabilities) to compare facts, order and focus across different widths and capabilities. The [matrix checker](skills/make-tui/scripts/matrix.py) reads existing observations.
+
 ## Make Animation
 
 [Explore the films and interactive work](https://make-animation-skill.novnski.chatgpt.site/) · [Read the skill](skills/make-animation/SKILL.md) · [See the benchmarks](benchmarks/make-animation)
@@ -272,13 +309,23 @@ Try “Make a full-screen instrument where my fingertip plays a pool of liquid m
 
 The [web effects guide](skills/make-vfx/references/web-toolbox.md) shows how to connect a gesture to a material, a persistent wake or a compositing pass. It includes checks for each boundary and a way to compare the result with the effect disabled.
 
+For a moving attachment, [check the recorded trajectory](skills/make-vfx/references/continuity.md) in the receiver's coordinates. [Matched layers](skills/make-vfx/references/finish.md#match-the-captures) let you check whether the apparent change came from an effect or from a different crop, time or camera.
+
 ### Using the motion skills together
 
 Each package works independently. Use both for a shot that combines choreography and effects. They share guidance on [physical motion](skills/make-animation/references/physical-craft.md), [particles and simulation](skills/make-vfx/references/particles-fields.md), [shading and light](skills/make-vfx/references/light-materials.md), [cinematography](skills/make-animation/references/cinematography.md) and [environments](skills/make-animation/references/environments.md).
 
+For an approved edit, use the [continuity checks](skills/make-animation/references/continuity.md) to inspect measured movement, compare adjacent frames and locate possible timing slips. Bring in Make Sound when the audio itself needs design or repair.
+
 The required software depends on the requested output. An agent can use available Python packages, Blender, a browser renderer, an engine or a native editor. Proprietary applications, plugins and compatible hardware must be available for workflows that depend on them. The optional movie helpers use Python 3.9+ and recent FFmpeg and ffprobe executables. The [delivery examples](benchmarks/motion-delivery) include a PyAV and Pillow alternative, reproducible export checks and the source of two interactive pieces.
 
 The galleries are curated and include directed revisions. [Comparison notes](benchmarks/motion-delivery/comparisons.md) distinguish first attempts from later art direction, record split votes and explain the limits of model reviews. A project’s prompt and build details are on its notes page, separate from the artwork.
+
+## Compare saved work
+
+For one design decision, [Creative Director’s decision guide](skills/creative-director/references/decisions.md) shows how to trace feedback to a moment, record a reference and explain the winning tradeoff. Compare the selected result with the strongest alternative and with its key idea removed.
+
+For comparisons across jobs, keep the records outside the builder's context. The [offline review guide](benchmarks/creative-review/README.md) describes how to document skill availability, actual contribution, user outcomes, visual assessment and cost separately. The [review tool](scripts/review.mjs) reads those records locally and flags repeated optional choices, including representation, first action, motif, typography and color. It starts no new model jobs.
 
 ## Repository layout
 
@@ -288,10 +335,11 @@ skills/
     ├── SKILL.md       required: frontmatter with name and description, then the instructions
     ├── agents/        optional: client discovery metadata
     ├── references/    optional: documents the agent reads when it needs them
+    ├── examples/      optional: reusable input fixtures
     └── scripts/       optional: tools the agent runs
 ```
 
-Each folder under `skills/` is one skill, and the folder name is the skill's name. `node scripts/validate.mjs` checks every skill against the format; it runs on every push.
+Each folder under `skills/` is one skill, and the folder name is the skill's name. When adding or renaming a specialist, update the [lead table](skills/creative-director/SKILL.md#choose-a-lead) with its task and verification step. Run `node scripts/validate.mjs` to check package format and routing coverage.
 
 ## License
 

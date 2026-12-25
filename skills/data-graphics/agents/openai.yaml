@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Graphics"
+  short_description: "Design charts and verify the data behind every view"
+  default_prompt: "Use $data-graphics to make the intended comparison clear and verify the graphic, table and export against the source."

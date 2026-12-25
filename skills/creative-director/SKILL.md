@@ -1,29 +1,42 @@
 ---
 name: creative-director
-description: "Use for art direction, choosing between creative concepts, or coordinating an ambitious experience across interface design, animation, visual effects and sound. Especially useful for a product launch, interactive artwork, title sequence, or a request to push a generic concept further. For a focused implementation, repair or ordinary UI task, use the relevant specialist directly."
+description: "Choose an art direction, compare concepts or select and coordinate the right creative skills for a deliverable. Use for mixed work across web and native design, components, icons, data graphics, terminal interfaces, sound, animation, 3D interaction, sprites, shaders, flow and compositing. A focused task can go directly to its specialist."
 license: MIT
 metadata:
   author: novnski
-  version: "0.3.0"
+  version: "0.5.0"
 ---
 
 # Creative Director
 
-Start with the intended experience. What should someone notice, do or feel, and what should stay with them? Find one fact about the subject that can change the work. Keep the brief, audience, medium, supplied direction and delivery constraints intact.
+Start with the audience, medium, intended outcome and defining constraint. Keep the user's decisions intact. Advice ends with a recommendation. Concept work ends with concepts. For a build, implement and verify. Respect limits on generation, testing and publication. Use the skills yourself. Selecting a skill grants no permission to start agents, paid jobs or external actions.
 
-**Match the request.** Advice ends in a recommendation. A concept request ends in concepts. A build continues through implementation and verification. Respect requests to skip generation, testing or publication. Use the skills yourself. Routing work grants no permission to start other agents, paid jobs or external actions.
+## Choose a lead
 
-**Choose the direction.** For open work read `references/selection.md` before designing a shared layout. Separate what the brief fixes from the choices you control. Develop the alternatives from different facts about the subject. For a supplied direction preserve its defining decisions and explore only the unresolved ones.
+For direction alone, own the decision here. Otherwise choose the row that describes what the user wants delivered or fixed. Any specialist can lead. Honor explicit skill requests. Read the selected entry first. Open its deeper material when you reach that decision. A focused repair goes straight to the relevant method.
 
-**Before committing to production**, describe what the audience notices, does or discovers next in each study. Ignore changes of style and viewpoint. If the remaining differences are all required by the brief or both studies follow the same optional path, count them as one. Recompose the weaker study around another relationship. Compare the working choices and decide. One comparison serves all specialists.
+| Lead skill | Choose it for | Verify in the result |
+| --- | --- | --- |
+| `better-design` | A website, app, dashboard or user journey | Complete the main action and return on a constrained screen |
+| `component-systems` | A reusable control, interaction state or theme contract | Switch states in two parents and check focus and selection |
+| `icon-systems` | A missing glyph, icon family or export mismatch | Compare neighbors at shipping sizes and operate the command |
+| `data-graphics` | Charts, reports or interactive data views | Trace values, units and identity through filters and export |
+| `make-sound` | Interactive audio, Foley, cue timing or a mix | Check onset, response, release, silence and the delivered sound |
+| `make-tui` | A terminal app, CLI or text interface | Resize, interrupt and check shell and redirected output |
+| `make-animation` | A performance, camera move, transition, edit or film | Inspect the critical pose, timing, sound cues and ending |
+| `interactive-3d` | A live 3D viewer, camera fit or picking problem | Select the same part after camera motion and resize |
+| `sprite-scenes` | Independent 2D elements, atlas motion, trails or bursts | Replay peak overlap and check ordering, pivots and clipping |
+| `make-vfx` | A visual phenomenon, shot integration or repair | Compare the source, isolated effect and receiver in motion |
+| `shader-surfaces` | A material, fragment shader or image-bound effect | Check registration and response under changing input or light |
+| `fluid-motion` | A persistent wake, dye or velocity field | Reverse the gesture and inspect transport, decay and recovery |
+| `render-passes` | Post-processing, render targets, alpha or color output | Bypass each pass and check the final transform and edges |
 
-**Choose the craft.** For mixed work read `references/coordination.md`. Select one lead by the requested deliverable. Load only the specialist guidance needed for the next decision, if installed.
+For mixed work read `references/coordination.md`. Add a specialist when you can name the decision it will change. Open only the relevant guidance. If a skill is missing, use the host's tools and the applicable checks above. State any material limit. Never route back to Creative Director.
 
-- `better-design` for a website, app, dashboard or component.
-- `make-animation` for performance, timing, choreography, camera and edits.
-- `make-vfx` for light, material, simulation, compositing or a visual phenomenon.
-- `make-tui` for a terminal experience or command-line tool.
+## Choose and protect the idea
 
-**Bring in a technique only for a specific job.** Use `component-systems` for reusable controls, `interactive-3d` for framing and picking, `sprite-scenes` for moving 2D elements, `shader-surfaces` for materials, `fluid-motion` for persistent flow or `render-passes` for compositing. These skills include local implementations. Start with the smallest useful set. Drop any technique that does not improve the chosen moment.
+For open creative work read `references/selection.md` before settling on a shared layout. Compare what the audience discovers or does beyond the required steps. If only the styling or viewpoint changes, replace the weaker premise. Reuse one comparison across disciplines.
 
-**Protect the idea through delivery.** Compare the finished work with the chosen study at its weakest moment and at the intended scale. Test the defining action or watch the exported sequence. Repair the cause of a lost strength. Report the decision, evidence and limitations in proportion to the request. Keep internal critiques private unless requested. A self-review is never an independent verdict.
+For reference research, a disputed choice or specific feedback use `references/decisions.md`. The optional `scripts/decision.mjs` checks a private decision record.
+
+Check the defining moment in the actual output. What would be lost if the strongest choice disappeared? Repair concrete defects while preserving that strength. Report the result, evidence and limits proportionately. Keep internal critique private unless requested. A self-review is never an independent verdict.

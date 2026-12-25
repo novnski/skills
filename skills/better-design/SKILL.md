@@ -4,7 +4,7 @@ description: "Use to design, implement or review websites, apps, dashboards, nav
 license: MIT
 metadata:
   author: novnski
-  version: "1.23.0"
+  version: "1.24.0"
 ---
 
 # Better Design
@@ -20,6 +20,8 @@ Read `references/shared.md` and only the route you need. For mixed projects choo
 - For apps read `references/app-design.md`. Use `references/app-craft.md` for product comparisons and `references/app-review.md` for working states. Consult `references/desktop.md`, `references/mobile.md`, `references/apple.md` or `references/data-apps.md` as needed.
 - For specific decisions see `references/navigation.md`, `references/interaction.md`, `references/color.md`, `references/typography.md`, `references/copy.md`, `references/reasoning.md` for visual detail, `references/tokens.md` for reuse or `references/ui-sdk.md` for UI SDK. For motion decisions use `references/motion.md`, for web delivery `references/rendering.md`, and for GSAP, ThreeUI or DOM-linked effects `references/cinematic-web.md`.
 
-Keep the host task and layout in charge. For a mixed experience, reuse the selected study. Open only the needed specialist if available. Use `make-animation` for choreography, `make-vfx` for effects direction, `interactive-3d` for a working model or `shader-surfaces` for a material. Keep the interface usable if an enhancement fails.
+For a reported issue, bind feedback to the state, gesture or frame that exposes it. Read `references/interaction-proof.md` for interruptions, motion cost, contrast through a change or repeated repairs. Use `scripts/behavior.mjs` and `scripts/interaction.mjs` with the host test. Use `scripts/changes.mjs` on saved captures.
+
+Keep the host task and layout in charge. For a mixed experience, reuse the selected study. Open only the needed specialist if available. Use `make-animation` for choreography, `make-vfx` for effects direction, `interactive-3d` for a working model or `shader-surfaces` for a material. For a missing glyph use `icon-systems`, for a chart use `data-graphics` and for audible feedback use `make-sound`. Keep the interface usable if an enhancement fails.
 
 Before handoff follow `references/self-review.md`. Inspect the final render, exercise the main action and return, fix the weakest concrete issue and recheck. Use `references/component-checks.md` for measurements and `references/patterns.md` for repeated layouts. Without peers, consult `references/repetition.png` only after drafting your own alternatives. Run tools directly to keep their source out of context.

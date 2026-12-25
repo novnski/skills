@@ -36,6 +36,25 @@ Use the application's own assertions on the device or emulator. Convert to a sin
 - **Java.** In Swing, inspect laid-out components on the event dispatch thread. Use `SwingUtilities.convertRectangle(view.getParent(), view.getBounds(), root)` and report user units. For JavaFX use `localToScene(getBoundsInLocal())` on its application thread. For Android use instrumented bounds and the actual display density.
 - **Other stacks.** Use the host's layout inspector, semantics or test-only renderer hooks. For custom drawing, keep paint inputs separate from sampled pixels. If all you have is a screenshot, use calibrated image measurements where justified and leave semantic or behavioral claims unverified.
 
+## Inventory state coverage
+
+Run `node scripts/inventory.mjs current.json [previous.json]` from the Component Systems directory. Export instances from the host's fixture or rendered views. Keep the same scope, including platform, fixture, density, theme and state coverage, across revisions. Use stable IDs for each component within a parent. Observe computed values independently from the expected contract. Avoid raw labels or user input.
+
+```json
+{
+  "scope":"mail-wide-default","unit":"css-px","revision":"candidate",
+  "instances":[
+    {"component":"tab","parent":"inbox","id":"inbox-tab","state":"active","variant":"plain","props":{"weight":600,"role":"tab"}},
+    {"component":"tab","parent":"search","id":"results-tab","state":"active","variant":"plain","props":{"weight":600,"role":"tab"}}
+  ],
+  "contracts":[{"component":"tab","variant":"plain","states":["active"],"parents":["inbox","search"],"shared":["weight","role"]}]
+}
+```
+
+Add rest, focus, pending, error and disabled where required. Declare only properties that must agree. A different theme may resolve the same semantic token to a different color. Compare like appearances or record the token identity. Read the previous snapshot only from the intended scope. If the baseline is missing or incompatible, changes remain unverified. Added and removed instances deserve review. A supplied shared-property violation exits 1, missing evidence exits 2. Without contracts the tool inventories observed usage only.
+
+For a control with transitions, drive pointer cancellation, rapid reversal, focus return and a late data update through the same component in both parents. At the first wrong frame save the intended value, visible state, input owner and nearest scroll offset. In a browser use the optional frame trace in Better Design's `references/interaction-proof.md` when installed. On native platforms use equivalent test events and a matched coordinate space.
+
 ## Optional integration with Better Design
 
 The following examples use the separate `better-design` package. Resolve `<skill>` to its directory. Use its `references/component-checks.md` for the profile shape, units, command flags and exit codes. Without that package use the host's own assertions and frame recorder for the same journeys.

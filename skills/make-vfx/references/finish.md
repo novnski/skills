@@ -15,3 +15,24 @@ Record the original request, assumptions that materially shaped the result, sour
 For a featured work, also test the artistic claim. Identify the precise moment you would replay and what the subject makes surprising about it. Inspect what happens just before and after, the weakest frame or interaction and the ending. Compare with strong professional work in the same medium, without copying it. Ask whether the art direction, surprise and payoff, temporal execution and finish hold up at the intended scale and at small size. A competent demonstration can be a useful draft. If the work is meant for public exhibition and the premise still feels interchangeable, develop a new direction before calling it finished. This self-review guides revision and is separate from any independent jury.
 
 For substantial layered work, `scripts/compare_layers.py` can place real base, element, response and final PNGs from selected frames into an offline review page with hashes and dimensions. Empty layers are marked unsupplied. Inspect the actual output movie with `scripts/inspect_motion.py` after encoding. The private page and its labels are diagnostic only. If the asset, camera, material or scene response fails, return to that production stage rather than polishing the final grade. Confirm the media contract through `references/production-tools.md` and the export receipt. A successful process exit without the expected frames or passes is a failed handoff.
+
+## Match the captures
+
+When each layer has been captured separately, add `"matched":true` to the top level of the comparison manifest. Each frame then needs all four files and a `conditions` map. Record the actual settings from each capture, with the same unit, crop space and exposure convention. Use a camera pose identifier that changes with the transform and projection. A camera name alone cannot distinguish two viewpoints.
+
+```json
+{
+  "matched":true,
+  "frames":[{
+    "frame":10,"base":"source.png","element":"layer.png","response":"spill.png","final":"result.png",
+    "conditions":{
+      "base":{"ms":400,"camera":"view-10","crop":[0,0,1280,720],"exposure":0},
+      "element":{"ms":400,"camera":"view-10","crop":[0,0,1280,720],"exposure":0},
+      "response":{"ms":400,"camera":"view-10","crop":[0,0,1280,720],"exposure":0},
+      "final":{"ms":400,"camera":"view-10","crop":[0,0,1280,720],"exposure":0}
+    }
+  }]
+}
+```
+
+A mismatch stops the comparison before writing the board. The receipt lists byte-identical layers. They may be intentional during an inactive interval. Check whether the medium actually reacts at contact. Equal capture metadata cannot prove equal scene state, correct alpha or an artistic contribution. Keep settings and diagnostics in the private evidence.

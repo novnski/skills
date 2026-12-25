@@ -1,0 +1,12 @@
+{
+  "domain": [160, 90],
+  "dt": 0.016666666666666666,
+  "ticks": 90,
+  "solver": {"iterations": 24, "drag": 1.5, "fade": 1.25},
+  "strokes": [
+    {"tick": 0, "xy": [18, 45], "velocity": [30, 0], "radius": 12, "dye": 0.7}
+  ],
+  "checkpoints": [0, 1, 8, 24, 48, 90],
+  "limits": {"axis":"x", "start":1, "end":24, "settled":90, "maxWall":0.00001,
+             "maxOpposite":0.001, "maxRest":0.00001, "maxFraction":0.45}
+}

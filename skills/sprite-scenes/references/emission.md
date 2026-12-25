@@ -17,3 +17,26 @@ Derive the emission count from elapsed time or distance travelled. Keep the frac
 At steady rate the expected live count is roughly births per second times mean lifetime, before early deaths. Budget peak bursts separately. Profile screen area, overlap, texture fetches, sorting and simulation. A few full-screen transparent layers can cost more than many tiny opaque instances. Check bounds through the widest excursion. Prefer an appropriate reduced representation such as an atlas, instances, a lower resolution volume or baked geometry when the target needs it. Preserve interpolation, edge padding and correct alpha. Inspect the destination at distance and oblique angles.
 
 For many local interactions, partition space by neighborhood radius and visit overlapping cells. Account for pairs once when applying symmetric forces. Compare against a small brute-force reference near a cell boundary. A grid can still become expensive when everything collapses into one cell. Profile the densest moment. If the effect is a drawing, preserve a few clearly directed leading shapes and use secondary specks to describe their history. Vary disappearance by shrinking, splitting, stretching, recombining or exposing the background as the material demands. A uniform opacity fade often hides the most expressive part.
+
+## Atlas and lifetime evidence
+
+Import `trimmedOffset`, `inspectAtlas` and `inspectReplay` from `scripts/atlas.mjs`. For a trimmed frame, the source pivot is expressed before the crop. Add `trimmedOffset(pivot, trim, scale)` to the screen anchor to place the quad. Check against measured placement from the actual host at native and scaled sizes. If a packer rotates frames or changes their pixel density, normalize them first. Verify the original atlas output as well.
+
+```js
+const geometry = inspectAtlas({
+  width: 32, height: 32, padding: 2, tolerance: 0.5,
+  frames: [{ id: "leaf", rect: [2, 2, 12, 16], source: [20, 20],
+    trim: [4, 2], pivot: [10, 10],
+    placements: [{ scale: 1, anchor: [20, 20], origin: [14, 12] },
+                 { scale: 2, anchor: [40, 40], origin: [28, 24] }] }]
+}, atlasPixels);
+const order = inspectReplay({
+  capacity: 2, births: [{id: "a", at: 0, life: 1}, {id: "b", at: 0.2, life: 2}],
+  frames: [{t: 0.4, drawn: [{id: "a", slot: 0}, {id: "b", slot: 1}]},
+           {t: 1, drawn: [{id: "b", slot: 1}]}]
+});
+```
+
+Use top-left RGBA8 for `atlasPixels`. Read bytes from the decoded atlas in the same alpha convention. The test assumes repeated edge extrusion, including corners, on lossless unrotated frames. The checker reports missing evidence without a buffer or placements. If transparent spacing or lossy compression is intentional, inspect the actual filtered silhouette before deciding. Check through minification, rotation, camera edges, maximum speed and both light and dark backgrounds.
+
+Use one layer per replay when that layer promises stable birth order. Log only accepted logical births, with a new ID when a slot is reused. Check overflow separately against attempted emissions. Use the same units for `t`, `at` and `life`. Include late frames after expiry and a saturated overlap, then compare the same instants after restart. A stable array of IDs cannot establish that the visible silhouettes read clearly.

@@ -34,3 +34,21 @@ For relief from a height field, evaluate the same deformation function at the po
 For material interchange, inspect the actual receiving shader. [OpenPBR](https://github.com/AcademySoftwareFoundation/OpenPBR) and [MaterialX](https://github.com/AcademySoftwareFoundation/MaterialX) can help describe intent, but a destination may omit layers or use different roughness and tangent conventions. Compare a matched camera and light sweep before and after export. Bake only the unsupported detail that can survive baking. Keep view-dependent response live where needed.
 
 For a moving ink or paint effect, separate the mark's birth, travel, absorption and residue. Give the support a local grain direction and an absorption field attached to the sheet. Store where pigment has already arrived. Let a wet highlight follow the active edge while the stain remains. In drawn work, design a few changing edge shapes, breaks and pools by hand before distributing smaller marks. Compare at actual speed. Independent noise on every exposure looks like unrelated static unless that agitation is intentional.
+
+## Inspect layers at a fixed pose
+
+The browser plane supports `view` values `base`, `uv`, `mask`, `height`, `normal`, `lighting` and `final`. The base is the registered crop. The normal view shows a reconstructed image-plane tilt. The lighting view isolates the sheen contribution. Adjust the optional two-component `light` slope with the camera still. When strength is zero, the final image should match the base. For a mesh, export the actual geometry normals in a declared coordinate space instead. Keep all debug views out of the public build.
+
+For an input image or render in the same display space, import `measureRegions` and `compareRegions` from the supplied region helper. Capture inside the draw callback before the buffer is discarded. Use the drawing-buffer dimensions for pixel readback. Convert row order explicitly. Supply named regions in normalized top-left coordinates `[x,y,width,height]`. Sample a highlight, midtone and shadow on the same physical surfaces. Keep exposure, time, crop and alpha convention fixed. Compare a changed light separately.
+
+```js
+const zones = { rim: [0.12, 0.2, 0.08, 0.15], ground: [0.6, 0.82, 0.2, 0.1] };
+const rgba = new Uint8Array(width * height * 4);
+gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+const measured = measureRegions(rgba, width, height, zones, {
+  origin: "bottom-left", alpha: "premultiplied", space: "srgb"
+});
+const changes = compareRegions(reference, measured);
+```
+
+The measurements use 8-bit samples, alpha-weighted mean luminance and percentile estimates for nontransparent pixels. Black or white clipping refers to display byte endpoints. An empty zone has no color evidence. Keep transformed data like normals separate from light measurements. Use linear input only for genuinely linear bytes. Compare high dynamic range in the host before applying display mapping. No number supplies a target color.

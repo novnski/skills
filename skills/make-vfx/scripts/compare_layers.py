@@ -5,6 +5,7 @@ import base64
 import hashlib
 import html
 import json
+import math
 import struct
 from pathlib import Path
 
@@ -37,6 +38,27 @@ def inside(folder, value):
     return path
 
 
+def match_conditions(frame):
+    conditions = frame.get("conditions")
+    if not isinstance(conditions, dict) or not all(k in frame and k in conditions for k in PASSES):
+        raise ValueError("Every pass and its capture conditions are required in matched mode")
+    reference = None
+    for key in PASSES:
+        record = conditions[key]
+        if not isinstance(record, dict):
+            raise ValueError("Invalid capture conditions for " + key)
+        camera, crop = record.get("camera"), record.get("crop")
+        if not isinstance(camera, str) or not camera.strip() or not isinstance(crop, list) or len(crop) != 4:
+            raise ValueError("Expected camera pose ID and crop [x, y, width, height]")
+        values = [record.get("ms"), record.get("exposure"), *crop]
+        if not all(type(v) in (int, float) and math.isfinite(v) for v in values) or min(crop[2:]) <= 0:
+            raise ValueError("Invalid time, exposure or crop")
+        if reference is not None and reference != (camera, values):
+            raise ValueError("Unmatched camera, crop, time or exposure in " + key)
+        reference = (camera, values)
+    return conditions["base"]
+
+
 def build(manifest_path, output_dir):
     manifest_path = manifest_path.resolve()
     folder = manifest_path.parent
@@ -44,12 +66,16 @@ def build(manifest_path, output_dir):
     if not isinstance(document, dict) or not isinstance(document.get("frames"), list) or not document["frames"]:
         raise ValueError("Manifest needs a nonempty frames list")
     title = str(document.get("title", "Render pass review"))
+    matched = document.get("matched", False)
+    if type(matched) is not bool:
+        raise ValueError("matched must be boolean")
     rows, receipt = [], []
     expected_size = None
     for index, frame in enumerate(document["frames"]):
         if not isinstance(frame, dict) or "final" not in frame:
             raise ValueError("Every frame needs a final PNG")
         position = frame.get("frame", frame.get("time", index))
+        conditions = match_conditions(frame) if matched else None
         cell, files = {}, {}
         for key in PASSES:
             if key not in frame:
@@ -70,7 +96,12 @@ def build(manifest_path, output_dir):
             }
             cell[key] = "data:image/png;base64," + base64.b64encode(data).decode("ascii")
         rows.append((position, cell))
-        receipt.append({"frame": position, "passes": files})
+        entry = {"frame": position, "passes": files}
+        if matched:
+            entry["matchedConditions"] = conditions
+            entry["identicalPasses"] = [[a, b] for a in PASSES for b in PASSES
+                                        if a < b and files[a]["sha256"] == files[b]["sha256"]]
+        receipt.append(entry)
     if output_dir.exists():
         raise ValueError("Output directory already exists: " + str(output_dir))
     output_dir.mkdir(parents=True)

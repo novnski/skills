@@ -4,7 +4,7 @@ description: "Use for real-time compositing, post-processing, bloom, blur, pass 
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Render Passes
@@ -44,6 +44,8 @@ function render(width, height, seconds, enabled) {
 ```
 
 The host supplies `run({input, target, source, frame, width, height})` and `present({input, source, frame, width, height})`. Use the supplied `source` for the original in the add pass. Keep dependent passes enabled as a group. For glow on an opaque scene use `highlightGLSL` and `gaussian` from the same module before recombining in linear light. Scale blur offsets by inverse source dimensions. Choose threshold from the actual highlight distribution. Adapt size and gain to the source.
+
+For an intermediate capture use the optional `inspect` callback. Pass `{bypass:["group-id"]}` as the fourth argument to `draw` for a controlled comparison. Check saved pass traces with `scripts/check.mjs` and the format in `references/diagnosis.md`. Read back the target before the next pass overwrites it.
 
 ## Integrate and compare
 

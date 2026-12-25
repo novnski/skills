@@ -1,5 +1,7 @@
 # Apple apps, classic surfaces and Liquid Glass
 
+For a platform constraint, record the platform, SDK and tested OS version alongside the applicable Apple guidance. Distinguish documented behavior, what you reproduced on this device, and design judgment. Verify the native screen before adding a camera or presentation frame. Use `references/interaction-proof.md` from the skill root for equivalent native evidence.
+
 Read for iPhone, iPad or Mac work. Start with the [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/design-principles), the project's targets and a running screen. Check the installed SDK declarations when a video, beta sample and release documentation disagree. The SDK used to link the app, the minimum deployment target and the OS actually running it are separate facts.
 
 ## Pick the treatment

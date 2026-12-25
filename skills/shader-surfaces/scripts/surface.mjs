@@ -18,14 +18,19 @@ precision highp float;
 uniform sampler2D plate;
 uniform vec2 extent, pointer, anchor;
 uniform float phase, strength;
+uniform vec2 lightSlope;
+uniform int viewMode;
 in vec2 uv;
 out vec4 color;
 
+float radiusAt(vec2 at) {
+  return length((at - pointer) * extent / min(extent.x, extent.y));
+}
+float maskAt(vec2 at) {
+  return 1.0 - smoothstep(0.0, 0.23, radiusAt(at));
+}
 float heightAt(vec2 at) {
-  vec2 p = (at - pointer) * extent / min(extent.x, extent.y);
-  float d = length(p);
-  float envelope = 1.0 - smoothstep(0.0, 0.23, d);
-  return envelope * cos(6.2831853 * (d * 5.0 - phase));
+  return maskAt(at) * cos(6.2831853 * (radiusAt(at) * 5.0 - phase));
 }
 void main() {
   vec2 pixel = 1.0 / extent;
@@ -36,8 +41,14 @@ void main() {
   vec2 crop = ratio / max(ratio.x, ratio.y);
   vec2 sampleAt = uv + 0.024 * tilt * min(extent.x, extent.y) * pixel;
   vec4 source = texture(plate, anchor + (sampleAt - anchor) * crop);
-  float sheen = clamp(dot(tilt, vec2(-0.16, -0.19)), 0.0, 0.4);
+  float sheen = clamp(dot(tilt, lightSlope), 0.0, 0.4);
   color = vec4(mix(source.rgb, vec3(source.a), sheen), source.a);
+  if (viewMode == 1) color = texture(plate, anchor + (uv - anchor) * crop);
+  if (viewMode == 2) color = vec4(vec3(maskAt(uv)), 1.0);
+  if (viewMode == 3) color = vec4(vec3(0.5 + 0.5 * heightAt(uv)), 1.0);
+  if (viewMode == 4) color = vec4(0.5 + 0.5 * normalize(vec3(-tilt, 1.0)), 1.0);
+  if (viewMode == 5) color = vec4(vec3(sheen), 1.0);
+  if (viewMode == 6) color = vec4(anchor + (sampleAt - anchor) * crop, 0.0, 1.0);
 }`;
 
 // Dedicated display-space overlay. Caller owns visibility, timing and restoration.
@@ -87,7 +98,14 @@ export function mountSurface(canvas, image) {
     gl.uniform1i(uniform("plate"), 0);
     const size = uniform("extent"), hit = uniform("pointer"), focal = uniform("anchor");
     const time = uniform("phase"), amount = uniform("strength");
-    function draw({ pointer = null, anchor = [0.5, 0.5], phase = 0, strength = 0, scale = 1 } = {}) {
+    const slope = uniform("lightSlope"), mode = uniform("viewMode");
+    const views = ["final", "base", "mask", "height", "normal", "lighting", "uv"];
+    function draw({ pointer = null, anchor = [0.5, 0.5], phase = 0, strength = 0, scale = 1,
+                    view = "final", light = [-0.16, -0.19] } = {}) {
+      const index = views.indexOf(view);
+      const pair = v => v?.length === 2 && Array.from(v).every(Number.isFinite);
+      if (index < 0 || !pair(light) || !pair(anchor) || (pointer != null && !pair(pointer)) ||
+          ![phase, strength, scale].every(Number.isFinite) || scale <= 0) throw Error("Invalid surface parameters");
       if (closed || gl.isContextLost() || !canvas.clientWidth || !canvas.clientHeight) return false;
       const width = Math.max(1, Math.round(canvas.clientWidth * scale));
       const height = Math.max(1, Math.round(canvas.clientHeight * scale));
@@ -99,6 +117,8 @@ export function mountSurface(canvas, image) {
       gl.uniform2fv(focal, anchor);
       gl.uniform1f(time, phase % 1);
       gl.uniform1f(amount, strength);
+      gl.uniform1i(mode, index);
+      gl.uniform2fv(slope, light);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       return !gl.isContextLost();
     }

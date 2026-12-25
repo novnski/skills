@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make Sound"
+  short_description: "Design sound, build cues and check timing and release"
+  default_prompt: "Use $make-sound to map the important actions to sound, implement the response and verify sync, release and silence."

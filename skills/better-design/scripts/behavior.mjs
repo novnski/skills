@@ -6,12 +6,14 @@ export function watchFrames(options) {
     const session = window[key];
     if (!session) throw Error("No frame watch on this page");
     cancelAnimationFrame(session.id);
+    session.cleanup?.();
+    if (session.finalSample && !session.error) session.finalSample();
     delete window[key];
     if (session.error) throw Error(session.error);
     return session.trace;
   }
   if (window[key]) throw Error("Stop the previous frame watch first");
-  const { controls = {}, loading } = options;
+  const { controls = {}, loading, interaction } = options;
   const nodes = Object.create(null);
   const trace = { unit: "css-px", nodes };
   const entries = Object.entries(controls);
@@ -23,6 +25,9 @@ export function watchFrames(options) {
     trace.loading = [];
   }
   for (const [id] of entries) nodes[id] = { frames: [] };
+  if (interaction && (!entries.length || !interaction.scope || typeof interaction.scope !== "string")) {
+    throw Error("Interaction recording needs controls and a stable scope");
+  }
   const visible = selector => [...document.querySelectorAll(selector)].filter(el => {
     const box = el.getBoundingClientRect();
     if (!box.width || !box.height || getComputedStyle(el).visibility !== "visible") return false;
@@ -30,19 +35,72 @@ export function watchFrames(options) {
     return true;
   });
   const session = {trace};
+  const start = performance.now();
+  const now = () => performance.now() - start;
+  function owner(el) {
+    if (!(el instanceof Element)) return null;
+    for (let node = el; node; node = node.parentElement) {
+      const match = entries.find(([,selector]) => node.matches(selector));
+      if (match) return match[0];
+    }
+    return null;
+  }
+  if (interaction) {
+    // No typed text, key codes, DOM IDs, input contents or selectors in the trace.
+    const events = [];
+    trace.interaction = {scope: interaction.scope, clock:"ms", frames: [], events,
+      motion: matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "normal"};
+    const controller = new AbortController();
+    session.cleanup = () => controller.abort();
+    const onEvent = e => {
+      if (events.length >= 4096) {
+        session.error = "Event limit reached. Record a shorter interaction.";
+        session.cleanup();
+        cancelAnimationFrame(session.id);
+        return;
+      }
+      const event = {t:now(), type:e.type, target:owner(e.target)};
+      if (e.pointerId != null) Object.assign(event, {pointer:e.pointerId, device:e.pointerType});
+      events.push(event);
+    };
+    for (const type of ["pointerdown","pointerup","pointercancel","gotpointercapture","lostpointercapture",
+      "keydown","keyup","focusin","focusout","click","input","change","visibilitychange","transitioncancel","animationcancel"]) {
+      document.addEventListener(type,onEvent,{capture:true,passive:true,signal:controller.signal});
+    }
+    session.finalSample = () => sample(true);
+  }
   const placeholders = new WeakMap();
   let counter = 0, frames = 0;
-  function sample() {
+  function sample(final = false) {
     try {
-      if (++frames > 1800) throw Error("Frame limit reached. Record a shorter interaction.");
+      if (++frames > 1800 && !final) throw Error("Frame limit reached. Record a shorter interaction.");
+      if (interaction) trace.interaction.frames.push({
+        t:now(), final, focus:owner(document.activeElement), x:scrollX, y:scrollY,
+        width:innerWidth, height:innerHeight, hidden:document.hidden
+      });
       for (const [id, selector] of entries) {
         const matches = visible(selector);
         if (matches.length !== 1) {
           nodes[id].unavailable = id + " matched " + matches.length + " visible controls at frame " + frames;
           continue;
         }
-        const {x,y,width,height} = matches[0].getBoundingClientRect();
-        nodes[id].frames.push({x,y,width,height});
+        const element = matches[0];
+        const {x,y,width,height} = element.getBoundingClientRect();
+        const box = {x,y,width,height};
+        if (interaction) {
+          const hit = document.elementFromPoint(x + width/2, y + height/2);
+          const style = getComputedStyle(element);
+          Object.assign(box, { scrollX:element.scrollLeft, scrollY:element.scrollTop,
+            exposed:!!hit && element.contains(hit), opacity:Number(style.opacity),
+            focused:element === document.activeElement });
+          const value = element.matches('input[type=range]') ? element.value : element.getAttribute("aria-valuenow");
+          if (value != null && value.trim() && Number.isFinite(Number(value))) box.value = Number(value);
+          for (const state of ["pressed","checked","expanded","selected","busy"]) {
+            const v = element.getAttribute("aria-" + state);
+            if (v === "true" || v === "false") box[state] = v === "true";
+          }
+        }
+        nodes[id].frames.push(box);
       }
       if (loading) {
         const skeletons = visible(loading.skeleton);
@@ -56,8 +114,11 @@ export function watchFrames(options) {
           skeleton: el ? placeholders.get(el) : null
         });
       }
-      session.id = requestAnimationFrame(sample);
-    } catch (e) { session.error = e.message; }
+      if (!final) session.id = requestAnimationFrame(() => sample());
+    } catch (e) {
+      session.error = e.message;
+      session.cleanup?.();
+    }
   }
   window[key] = session;
   sample();

@@ -12,6 +12,8 @@
 //   6. a script (.js, .mjs, .cjs) that does not parse
 //   7. files that should not ship: .DS_Store, node_modules, .env
 //   8. a skill the README does not mention with "--skill <name>"
+//   9. a missing, duplicate or stale lead in Creative Director's routing table
+//  10. an unlisted reference or invalid JSON fixture
 // What it only warns about: a SKILL.md over 500 lines (agents load the whole file; move detail to references/).
 // The exit code is 1 when anything fails. No dependencies beyond Node 18 or later.
 import { readFile, readdir, stat } from "node:fs/promises";
@@ -42,6 +44,27 @@ function frontmatter(text) {
   return out;
 }
 
+// The installed director stays self-contained. Compare its published routing
+// table with the collection at validation time, without shipping a second list.
+function validateDirectorRoutes(text, folders) {
+  const director = "creative-director";
+  const expected = new Set(folders.filter(name => name !== director));
+  const seen = new Set();
+  const table = text.split(/^## Choose a lead[ \t]*\r?$/m)[1]?.split(/^## /m)[0] ?? "";
+  for (const row of table.split(/\r?\n/)) {
+    const match = row.match(/^\|\s*`([a-z0-9-]+)`\s*\|([^|]*)\|([^|]*)\|\s*$/);
+    if (!match) continue;
+    const [, name, task, proof] = match;
+    if (!expected.has(name)) fail(director, `unknown or recursive lead "${name}"`);
+    if (seen.has(name)) fail(director, `duplicate lead "${name}"`);
+    if (!task.trim() || !proof.trim()) fail(director, `"${name}" needs a task and a verification step`);
+    seen.add(name);
+  }
+  for (const name of expected) {
+    if (!seen.has(name)) fail(director, `add a lead row for "${name}" under "Choose a lead"`);
+  }
+}
+
 async function walk(dir, out = []) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
@@ -70,16 +93,24 @@ for (const folder of folders) {
   const extra = Object.keys(fm).filter((k) => !ALLOWED.includes(k));
   if (extra.length) fail(folder, `frontmatter keys outside the format: ${extra.join(", ")}`);
 
+  if (folder === "creative-director") validateDirectorRoutes(text, folders);
+
   const lines = text.replace(/\r?\n$/, "").split("\n").length; // a final newline ends the last line, it does not start another
   if (lines > 500) warn(folder, `SKILL.md is ${lines} lines (aim for 500 at most)`);
 
-  const named = [...new Set([...text.matchAll(/`((?:references|scripts)\/[\w./-]+\.\w+)`/g)].map((m) => m[1]))];
+  const named = [...new Set([...text.matchAll(/`((?:references|scripts|examples)\/[\w./-]+\.\w+)`/g)].map((m) => m[1]))];
   for (const rel of named) if (!existsSync(join(dir, rel))) fail(folder, `SKILL.md names ${rel}, which does not exist`);
 
   const files = await walk(dir);
   for (const f of files) {
     const rel = relative(dir, f);
     if (/(^|\/)(\.DS_Store|\.env(\..*)?)$/.test(rel) || /(^|\/)node_modules\/$/.test(rel)) fail(folder, `${rel} should not ship with a skill`);
+    if (rel.startsWith("references/") && !rel.endsWith("/") && !text.includes(rel)) {
+      fail(folder, `explain when to read ${rel} in SKILL.md`);
+    }
+    if (extname(f) === ".json") {
+      try { JSON.parse(await readFile(f, "utf8")); } catch { fail(folder, `${rel} is not valid JSON`); }
+    }
     if ([".js", ".mjs", ".cjs"].includes(extname(f))) {
       try { execFileSync(process.execPath, ["--check", f], { stdio: "pipe" }); } catch (e) { fail(folder, `${rel} does not parse: ${String(e.stderr || e.message).split("\n").find((l) => /Error/.test(l)) || "syntax error"}`); }
     }

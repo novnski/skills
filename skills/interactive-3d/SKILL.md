@@ -4,7 +4,7 @@ description: "Use to frame an interactive 3D object, connect pointer picking and
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Interactive 3D
@@ -31,6 +31,8 @@ if (point) raycaster.setFromCamera(point, camera);
 ```
 
 Include the rest of the scene when setting clip planes. For an off-axis view or a reserved text area, project the corners with the real projection matrix and solve against the available rectangle. Measure the displayed content area in CSS pixels, accounting for borders and letterboxing. Keep buffer resolution separate.
+
+For live hit tests, interruption and idle redraws read `references/registration.md`. Compare named points in a capture with the camera projection and real pointer hits using `scripts/registration.mjs`. Test the occluded case and an empty region separately.
 
 ## Give control to the right owner
 

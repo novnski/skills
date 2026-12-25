@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Replay trusted local TUI journeys in a private tmux server. See verification.md."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -38,8 +39,15 @@ def main():
     steps = spec["steps"]
     if not steps or set(steps[-1]) != {"exit"}:
         p.error("end the journey with an expected exit status")
+    report = dict(command=cmd, journey=spec, passed=False, observed=[], captures=[])
+    fixture = None
+    if "fixture" in spec:
+        root = args.journey.resolve().parent
+        fixture = (root / spec["fixture"]).resolve()
+        if not fixture.is_relative_to(root) or not fixture.is_file():
+            p.error("fixture must name a local file beside or below the journey")
+        report["fixtureSha256"] = hashlib.sha256(fixture.read_bytes()).hexdigest()
     args.out.mkdir(mode=0o700, parents=True, exist_ok=False)
-    report = dict(command=cmd, journey=spec, passed=False, observed=[])
     env = {k: v for k, v in os.environ.items() if k not in ("TMUX", "TMUX_PANE")}
     with tempfile.TemporaryDirectory(prefix="tui-", dir="/tmp") as tmp:
         server = ["tmux", "-S", tmp + "/socket", "-f", "/dev/null"]
@@ -53,7 +61,15 @@ def main():
             plain = "\n".join(line.rstrip(" ") for line in SGR.sub("", ansi).split("\n"))
             stem.with_suffix(".html").write_text(render(ansi), encoding="utf8")
             stem.with_suffix(".ansi").write_text(ansi)
-            stem.with_suffix(".txt").write_text(plain)
+            stem.with_suffix(".txt").write_text(plain, encoding="utf8")
+            if fixture is not None:
+                capture_size = tm("display-message", "-p", "#{pane_width} #{pane_height}").split()
+                report["captures"].append({
+                    "state": label, "size": [int(n) for n in capture_size],
+                    "plain": stem.name + ".txt", "ansi": stem.name + ".ansi",
+                    "fixtureSha256": hashlib.sha256(fixture.read_bytes()).hexdigest(),
+                    "plainSha256": hashlib.sha256(plain.encode("utf8")).hexdigest()
+                })
             return plain
 
         try:

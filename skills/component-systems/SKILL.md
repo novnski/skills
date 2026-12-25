@@ -4,7 +4,7 @@ description: "Use when creating or adapting reusable UI primitives, theming a co
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Component Systems
@@ -30,6 +30,10 @@ For web tabs without existing keyboard behavior, copy `scripts/tabs.mjs` and cal
 For a moving selection mark, measure the previous and next selected bounds in the same local space. Move the mark from its current painted pose, even mid-flight. Let the content settle independently. Remeasure after font changes, wrapping and resize. Snap under reduced motion.
 
 **Judge what deserves a rule.** Remove a decorative cue temporarily and check whether the state or grouping is still clear. Measure the relationships that carry meaning. Keep deliberate optical offsets and independent surfaces when they improve the result. For geometry, modal recovery, transient state checks, native adapters and reusable E2E examples read `references/verification.md`.
+
+## Check usage across parents
+
+For repeated controls and state drift use `scripts/inventory.mjs` with the observations described in `references/verification.md`. Use `icon-systems` for a missing glyph or family and `better-design` for a rendered interaction trace when available. Preserve the host's state and activation conventions.
 
 ## Review in context
 
