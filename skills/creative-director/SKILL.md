@@ -1,10 +1,10 @@
 ---
 name: creative-director
-description: "Choose an art direction, compare concepts or select and coordinate the right creative skills for a deliverable. Use for mixed work across web and native design, components, icons, data graphics, terminal interfaces, sound, animation, 3D interaction, sprites, shaders, flow and compositing. A focused task can go directly to its specialist."
+description: "Choose an art direction, compare concepts or select and coordinate the right creative skills for a deliverable. Use for mixed work across web and native design, components, icons, data graphics, terminal interfaces, sound, animation, 3D art and interaction, games, sprites, shaders, flow and compositing. A focused task can go directly to its specialist."
 license: MIT
 metadata:
   author: novnski
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Creative Director
@@ -24,6 +24,8 @@ For direction alone, own the decision here. Otherwise choose the row that descri
 | `make-sound` | Interactive audio, Foley, cue timing or a mix | Check onset, response, release, silence and the delivered sound |
 | `make-tui` | A terminal app, CLI or text interface | Resize, interrupt and check shell and redirected output |
 | `make-animation` | A performance, camera move, transition, edit or film | Inspect the critical pose, timing, sound cues and ending |
+| `make-3d` | An editable model, rig, environment, still render or asset exchange | Inspect a second angle and reopen the source or target import |
+| `make-games` | A playable game, level, controller, traversal or runtime performance | Play a choice, failure, recovery and replay on the target build |
 | `interactive-3d` | A live 3D viewer, camera fit or picking problem | Select the same part after camera motion and resize |
 | `sprite-scenes` | Independent 2D elements, atlas motion, trails or bursts | Replay peak overlap and check ordering, pivots and clipping |
 | `make-vfx` | A visual phenomenon, shot integration or repair | Compare the source, isolated effect and receiver in motion |

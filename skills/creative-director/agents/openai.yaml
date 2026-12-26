@@ -1,4 +1,4 @@
 interface:
   display_name: "Creative Director"
-  short_description: "Choose a direction and coordinate 13 creative specialists"
+  short_description: "Choose a direction and coordinate 15 creative specialists"
   default_prompt: "Use $creative-director to choose the lead skill for this brief, bring in only the specialists needed and verify the requested result."

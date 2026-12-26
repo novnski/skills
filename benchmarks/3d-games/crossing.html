@@ -1,0 +1,55 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low tide</title>
+<style>
+  body { margin:0; background:#102936; color:#ffe7ae; font:16px system-ui; text-align:center }
+  main { width:min(90vw, 560px); margin:5vh auto }
+  h1 { font:italic 36px Georgia; margin:0 0 10px }
+  svg { display:block; width:100%; margin:16px 0; background:#163b49; border-radius:24px }
+  output { font-weight:bold; color:#fff6dd }
+</style>
+<main>
+  <h1>Low tide</h1>
+  Take the light to the east gate.
+  <svg viewBox="0 0 400 240" aria-label="Stone crossing over water">
+    <pattern id="waves" width="40" height="24" patternUnits="userSpaceOnUse">
+      <path d="M4 10q8 6 16 0" stroke="#286071" fill="none" stroke-width="2"/>
+    </pattern>
+    <rect width="400" height="240" fill="url(#waves)"/>
+    <path d="M40 120H360 M120 120V40H200V120" fill="none" stroke="#658887" stroke-width="60" stroke-linejoin="round" stroke-linecap="round"/>
+    <path id="gate" d="M339 95v50m20-50v50m20-50v50" stroke="#162833" stroke-width="9"/>
+    <path id="lamp" d="M200 17l14 23-14 23-14-23Z" fill="#ffcf5e"/>
+    <g id="player" transform="translate(40 120)">
+      <circle r="22" fill="#203441"/><circle r="15" fill="#f4faf3"/>
+    </g>
+  </svg>
+  <output aria-live="polite">Find the light</output>
+  <p>Arrow keys to move · R to restart</p>
+</main>
+<script>
+  let x = 0, y = 1, lit = false, won = false;
+  const moves = {ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0]};
+  const show = message => {
+    document.querySelector('output').textContent = message;
+    document.querySelector('#player').setAttribute('transform', 'translate('+(40+x*80)+' '+(40+y*80)+')');
+    document.querySelector('#player circle:last-child').setAttribute('fill', lit ? '#ffcf5e' : '#f4faf3');
+    document.querySelector('#lamp').style.display = lit ? 'none' : '';
+    document.querySelector('#gate').style.display = lit || won ? 'none' : '';
+  };
+  addEventListener('keydown', event => {
+    if (event.key === 'r') {
+      x = 0; y = 1; lit = won = false;
+      return show('Find the light');
+    }
+    if (won || event.repeat || !Object.hasOwn(moves,event.key)) return;
+    event.preventDefault();
+    const [dx,dy] = moves[event.key], a = x+dx, b = y+dy;
+    if (!(b === 1 && a >= 0 && a <= 4 || b === 0 && (a === 1 || a === 2))) return show('Deep water');
+    if (a === 4 && !lit && location.hash !== '#broken') return show('Gate locked');
+    x = a; y = b;
+    if (x === 2 && y === 0) lit = true;
+    won = x === 4;
+    show(won ? 'Across!' : lit ? 'Light collected' : 'Find the light');
+  });
+</script>

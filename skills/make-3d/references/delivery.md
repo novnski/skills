@@ -1,0 +1,31 @@
+# Contact and exchange
+
+## Inspect the actual geometry
+
+Use world-space bounds to find possible pairs or obvious separations. Overlapping boxes can enclose empty space. For a known support, put an Empty at the intended sole, hinge stop or rim **on the moving part**. Parent it so it follows the evaluated motion. Use multiple markers across a footprint. Select the intended receiver, set real scene units and establish an acceptable gap from the brief.
+
+The optional Blender helper uses the active view layer, current dependency graph and evaluated mesh triangles transformed to world space. It checks the shortest **unsigned** distance in metres from the evaluated marker origin to the named mesh at the listed frames. A 1 mm example for a stamp resting on a pad follows. Save as `check.json`.
+
+```json
+{"marker":"Rim","surface":"Pad","frames":[1,12,24],"maxGapM":0.001}
+```
+
+Run from the installed skill directory with a trusted scene copy and a fresh output name. Substitute the compatible Blender or Angelo background executable. Keep the file before the inspection script in the command.
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 2 press.blend --python scripts/contact.py -- check.json report.json
+```
+
+Read the new report and exit status together. Success requires exit 0 and `pass: true`. Excess distance writes a failed report and triggers exit 2 with this command. A missing object, invalid data or failed load can leave no report. Treat that as unverified. Verify the loaded scene and version in the log, especially if drivers or add-ons are disabled. The helper changes frame in memory, restores it and never saves the scene.
+
+A thin shell can be penetrated yet near a surface. A nearby side wall can be the nearest point. Inspect the reported nearest position and cross-section. Use signed distance along the expected normal, intersection tests and a swept collision query as appropriate. Check neighboring frames, not just keys. Measure sliding separately in receiver coordinates. This probe excludes separate instances and cannot establish simulation, render-only settings, mesh-wide clearance or physical stability.
+
+## Save and exchange
+
+1. **Master.** Save a versioned editable source. Include units, axis convention, origins, selection, seed, camera, color management, versions and bake recipe. Check packed and linked files, relative paths, UDIM tiles, image sequences, libraries, fonts and cache frames after reopening from a clean copy. Exercise a parameter change and restore it on the copy. Preserve the source of any procedural asset.
+2. **License record.** For each item record stable ID, author or owner, source URL or receipt, version, license text or link, permitted uses, edits, attribution, and whether raw source may travel with the build. Check model, texture, HDRI, motion, sound, font and code separately. If redistribution is unclear, replace it with an original or cleared item. [Poly Haven](https://polyhaven.com/license) distinguishes its CC0 assets from site content.
+3. **Export copy.** Export only intended roots. Set units, forward and up, pivot, skin, morphs, tangents, triangulation and sampling deliberately. Bake procedural surfaces into supported maps and unsupported constraints into clips. Use GLB for a compatible PBR runtime, FBX where the target skeleton pipeline calls for it, or a verified cache format for baked geometry. For glTF metallic-roughness pack roughness in green and metallic in blue. Occlusion can share red when separately assigned. Check import settings in the target.
+4. **Round trip.** Measure a known dimension and an asymmetric axis marker in source, a clean import and the destination. A 0.42 m object arriving at 4.2 m suggests a factor-of-ten conversion error. Inspect the raw coordinates, node scales and scene-unit policy. Normalize the export copy once, including translation and child relationships. Avoid stacking export, parent and importer fixes. Retest the same expected size.
+5. **Read back.** Compare hierarchy, pivot in motion, bounding size, thickness, handedness, normals under a moving key, UV channels, material slots, texture color spaces and missing files. For rigs compare rest pose, root displacement, clip duration, morph playback and contact at matched times. For game assets test LODs, collision and the actual gameplay camera. Reimport an updated asset into its existing target, save, close and reopen the destination. Check placement and references survived.
+
+Report failures at the first boundary where they appear. A successful Blender reimport establishes only that round trip. A runtime, a DCC viewport and an offline render can all display different results.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make Games"
+  short_description: "Build and playtest games, movement and real-time art"
+  default_prompt: "Use $make-games to build a playable slice, exercise the controls and verify recovery and frame pacing."

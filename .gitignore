@@ -7,3 +7,6 @@ node_modules/
 
 # Output the skills' own scripts write when they are run inside this repository
 .interface-design/
+
+# Local research notes (never pushed)
+research/

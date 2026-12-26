@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make 3D"
+  short_description: "Model, light and verify editable assets and worlds"
+  default_prompt: "Use $make-3d to build an editable scene, check a second angle and verify the saved result."
