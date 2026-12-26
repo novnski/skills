@@ -1,13 +1,15 @@
 ---
 name: make-games
-description: "Build, improve or playtest original playable games and vertical slices. Use for game loops, level design, player controls, collision, traversal, character locomotion, game asset integration, AAA-style real-time rendering and frame pacing in Unreal, browser and other engines. Use an asset workflow for a standalone mesh or a motion workflow for a film."
+description: "Build, improve or playtest original games and vertical slices. Use for native or browser walkthroughs, game loops, controls, collision, traversal, movement systems, game assets, photorealistic or AAA art passes and frame pacing. Use an asset workflow for a standalone mesh or a motion workflow for a film."
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.3.0"
 ---
 
 # Make Games
+
+**For AAA visuals, photorealism or a realistic reference**, read `references/fidelity.md` before selecting the engine, art direction or prototype. Keep the requested target and visual standard locked. Never substitute a quick browser demo for native play or toy proportions and flat materials for realism. Honor an explicit web target or stylized art direction. Track the quality of the images, playability and measured runtime separately.
 
 Define what the player can **choose**, what changes in the world and how they recognize the consequence. Make that loop playable early. A small repair keeps the surrounding game intact. For a review, reproduce the issue and report the input, build, state and evidence without editing.
 
@@ -20,9 +22,9 @@ Define what the player can **choose**, what changes in the world and how they re
 ## Load by decision
 
 - For a new loop, progression, input, level layout, game feel, accessibility or test route read `references/play.md`. Prove the graybox with ordinary controls before expanding the world.
-- For walking, turning, video reference, retargeting, foot plants, ledges or moving platforms read `references/locomotion.md`. Give one system authority over displacement and collision.
+- For controller authority, traversal, ledges and moving platforms read `references/locomotion.md`. Give one system authority over displacement and collision. Use `character-motion` when the defect is in the performance or contact on a working rig.
 - For importing assets, LODs, physics, streaming and engine-specific checks read `references/integration.md`. Includes Unreal and web profiles. Reimport changes and reopen the target.
-- For an AAA look, renderer choice, Metal support, performance or visual regression read `references/rendering.md`. Match the live gameplay camera and measure the expensive turn.
+- For a rendering upgrade, Metal support, frame cost or a visual regression read `references/rendering.md`. For renderer architecture, hybrid lighting, shadow and reflection failures use `real-time-rendering` if installed. Verify the result in the actual game.
 - For repeatable route, timing or contact evidence read `references/evidence.md`. The optional `scripts/trace.mjs` compares observations with an independent plan. It cannot operate the game.
 - For examples of scoped requests and rejection criteria read `references/prompts.md`. Adapt only what the project needs.
 

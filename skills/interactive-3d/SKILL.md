@@ -1,10 +1,10 @@
 ---
 name: interactive-3d
-description: "Use to frame an interactive 3D object, connect pointer picking and orbit controls, or fix scene cropping, idle redraws, camera handoff and resize in a real-time viewport."
+description: "Use to frame an interactive 3D object, direct a scroll-driven camera or multiscale viewer, connect picking and orbit controls, or fix cropping, idle redraws, camera handoff and resize. For the whole website use a design workflow. For the renderer itself use real-time-rendering."
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Interactive 3D
@@ -12,6 +12,8 @@ metadata:
 Decide what depth lets someone discover or manipulate. Choose a useful first angle from the subject's shape, working parts and silhouette. Preserve a reliable route to the same action when the model cannot load.
 
 **Direct the object.** Identify the working joint or feature. Keep its pivot and contact believable through the move. Make a turn reveal something or let someone operate a part. Check an off-object action as well as a hit. For model preparation, export, lighting, occlusion and performance read `references/delivery.md`.
+
+For scroll-linked 3D, scene-library integration or a journey across scales read `references/scroll-scenes.md`. Keep an operable static path through the same information. For a failure in light transport or reflected visibility use `real-time-rendering` if available.
 
 ## Frame and pick
 

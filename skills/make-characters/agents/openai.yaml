@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make Characters"
+  short_description: "Author, dress and verify editable 3D characters"
+  default_prompt: "Use $make-characters to build an original character, test a bend and blink, and verify the exported asset."

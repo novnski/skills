@@ -21,6 +21,18 @@ Write down the input space and units for position, normal, view, light and time.
 
 Display intermediate values directly in a temporary debug view. Show UV or position, mask, normalized normals mapped to visible color, light visibility, roughness, depth and final composite in turn. A constant output can expose a missing binding. A flipped depth comparison may work at one camera angle. Check near-zero denominators, invalid powers, precision at large coordinates, texture wrap, depth writes and transparency order. Match the actual shading language and runtime. Test compilation, resize, context loss or resource recreation and a lower-cost path on the intended platform.
 
+## Check a material through a cut
+
+For grain that must continue around a sawn edge, evaluate the point inside the original piece. Preserve its local metric frame through cutting and instancing. Keep one seed per piece. Change only the face treatment for a finished, broken or cut face. Verify the ring at the same 3D point from both sides. For soil, hold the undisturbed surface fixed and derive depth below it. Move a footprint through dry, saturated and pooled states. Verify the visible depression against actual terrain or geometry. A ground shader supplies no collision or foreground blades.
+
+In the optional [Matsynth sources](https://github.com/xirtus/Matsynth/tree/43de6b6ff9ce85756360b4a750c2d28e41ec39f0/src), use `SOLID_WGSL` for `solid_look`, or concatenate `TOOLS_WGSL` and `EARTH_WGSL` for `earth_look`. The full solid source already includes the tools. Supply the pixel footprint in metres. Inspect the host's uniform alignment, tangent basis, filtering and licensing before integrating. Run the corresponding CPU and device probes for the actual material and target. A Metal comparison at this revision failed for granite even though the ground test passed. Keep a baked fallback until the specific material agrees.
+
+## Separate height storage from relief
+
+1. Record height units, minimum, maximum, zero and the codec's representable range. Inspect the fraction at both endpoints before and after packing. Count clipped heights against the original floats where available. An all-white plateau can be clipping, a valid flat top or both.
+2. Turn off relief. Check unlit color, tangents, roughness, UVs and the light. Restore eye-ray displacement with self-shadow disabled. Only then restore the shadow ray. A shadow ray must start clear of its receiver and march toward the light through a valid interval. A top plane below the sampled height can falsely shadow most of a tile.
+3. Change the shadow interval alone and compare the same pose, first without relief and then with it. Check that the bypass image is unchanged. A shared top-plane parameter can also move the primary sample, even when marching is off. If storage saturates, update the encoder and every decoder together and rebake. Check depth precision, grazing steps, atlas borders and neighboring packed channels after compression.
+
 ## Layer by physical cause
 
 Choose one cause for each mask. A worn rim may reveal the substrate, smooth the roughness and round the silhouette. Move the light while holding the camera still to separate these contributions. Give each property its own range. Verify neutral, fully covered and partially covered samples. Do not accumulate illumination in the base color.
@@ -52,3 +64,17 @@ const changes = compareRegions(reference, measured);
 ```
 
 The measurements use 8-bit samples, alpha-weighted mean luminance and percentile estimates for nontransparent pixels. Black or white clipping refers to display byte endpoints. An empty zone has no color evidence. Keep transformed data like normals separate from light measurements. Use linear input only for genuinely linear bytes. Compare high dynamic range in the host before applying display mapping. No number supplies a target color.
+
+## Choose a single depth cue
+
+State the trigger, what stays registered, what moves and how it settles. Compare the same composition with the cue removed. Preserve a useful still, keyboard path and non-hover alternative. Add another layer only when the first cannot express the relationship.
+
+| Intent | Implementation | Inspect |
+| --- | --- | --- |
+| See behind a skin | Restrict a cursor lens or tear to the subject mask. Register both images to one crop and displace only a narrow rim. | The hidden layer must not escape the silhouette. Inspect the last touch, focus alternative and an interrupted exit. |
+| Read a material under moving light | Separate a fixed pigment layer, a view-dependent highlight and shallow parallax. Sample a known mark while moving only the light, then only the camera. | A printed mark should stay attached and a reflection should move. Avoid claiming real depth from color displacement. |
+| Bend a video into a ribbon | Deform a subdivided strip with stable along-strip UVs. Derive tangent and normal from the deformation and preserve aspect at rest. | Inspect both sides, near clipping, folds and a seek. Use an owned silent test clip or cleared media and stop updates when hidden. |
+| Make a halftone yield to input | Anchor a dot lattice in the intended pixel or object space. Modulate coverage or displace centers with bounded return. | Check the edge of the mask, fast reversal and final resting registration. If it must be 1-bit, measure the final two tones after resampling. |
+| Suggest a brush, rain or beam in depth | Layer a registered mask, one motivated light and a clear occluder. Use a localized response instead of brightening the whole plate. | At small size, compare the base, the cue alone and the result without glow or grain. Keep type readable. Use a volumetric or simulation workflow when the effect must inhabit the world. |
+
+For a supplied library component, inspect the actual source license, external media, camera assumptions and texture transfer functions first. Keep the host's visual language and test the result at the real deployment path. A preset is a starting experiment.

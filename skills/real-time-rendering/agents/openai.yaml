@@ -1,0 +1,4 @@
+interface:
+  display_name: "Real-Time Rendering"
+  short_description: "Build and diagnose real-time light, shadows and reflections"
+  default_prompt: "Use $real-time-rendering to isolate the lighting failure at the doorway and verify both directions."

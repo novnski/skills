@@ -1,10 +1,10 @@
 ---
 name: render-passes
-description: "Use for real-time compositing, post-processing, bloom, blur, pass ordering, render targets, incorrect alpha or repeated tone mapping in a scene or canvas."
+description: "Use for real-time image compositing, post-processing, bloom, blur, pass ordering, render targets, incorrect alpha or repeated tone mapping. For offline Cycles lighting studies use make-3d. For light transport and visibility in a live 3D scene use real-time-rendering."
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Render Passes
@@ -12,6 +12,8 @@ metadata:
 State what should change between the source and the final image. Identify what must stay untouched, especially type, controls, silhouettes and alpha. Capture a fixed moment so individual layers can be compared under identical exposure, input, camera and timing.
 
 **Find the first bad image.** If an edge, exposure or highlight is already wrong in the source, fix that stage first. Use `references/diagnosis.md` for matte edges, color transforms, ghosting, history resets and recovery.
+
+If a portal or reflection drops objects in the source, inspect its own camera and visible set before changing the composite. For live scene lighting use `real-time-rendering` where available. For diffuse contribution in an offline Blender or Angelo still, use `make-3d` and the original scene. A delivered flat image alone cannot recover its light passes.
 
 ## Plan the image path
 

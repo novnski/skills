@@ -1,27 +1,16 @@
-# One character through the pipeline
+# Check a character in an assembled scene
 
-## Start with the performance
+Use this for a figure supporting a 3D composition. When the deliverable is the character itself, use the installed `make-characters` skill if available. For retargeting or a grip on an existing rig, use `character-motion`. An asset-only request needs no controller or film.
 
-Define the original character by a behavior and two constraints on movement. A ferry attendant balancing a hot drink keeps one wrist level while the other hand searches for a rail. Decide which anatomy, clothing and facial detail the camera will resolve. Use authorized references. Avoid deriving a person's likeness without permission.
+## Establish the role and scale
 
-Match proportions using front, side, back and three-quarter landmarks. Include ear, jaw, rib cage, pelvis, knee, ankle and hand lengths. Establish joint centers and foot support from the side. Compare a neutral stance, weight on one foot and the widest gesture. Check head-to-body scale and the silhouette at gameplay size. In a stylized body preserve consistent pivots and volumes even when proportions exaggerate.
+Define a behavior and its constraint. A ferry attendant balancing a cup keeps one wrist level while the other hand finds the rail. Use an original design or authorized likeness. Match the silhouette at the intended distance and inspect the profile. Check skull, jaw, shoulders, rib cage, pelvis, knees, ankles and hands against a consistent measure. Make sure the body can fit through the environment, including clothes. Remove duplicate rest rigs from the shot.
 
-For a human mesh keep continuous eyelid and lip loops with enough geometry for closure, a mouth interior where needed, shoulder flow into chest and back, rings around bending joints and separated finger webs. Inspect eyelid contact against the eyeball and lid travel in profile. Keep shape-key vertex correspondence through any topology changes. Test asymmetry and expression combinations before layering pores, peach fuzz or corrective shapes.
+## Before adding detail
 
-## Prove the skeleton before dressing
+- Keep the generator, editable body and rig separate from the export copy. Preserve vertex correspondence for expression shapes. Check lid and lip closure, eye placement, joint loops, weight normalization and the target's influence budget. Compare an overhead reach, elbow twist, squat and heel roll from two angles.
+- On the simplest body test one bend, a blink at weights 0 and 1 and an animated blink after reimport. Verify root count, scale, bind pose, UVs, material slots and sample times. A GLB may contain a second morph clip that is not playing with the arm. Inspect active tracks and either merge compatible actions or synchronize intended layers.
+- Add clothing and hair separately. Check armpits, cuffs, hem, scalp attachment and LOD changes during the widest action. Inspect body masks when changing outfits. Test cards or mesh before costly strand or cloth simulation. Compare face and fabric in a neutral and grazing light.
+- Verify each support relationship through approach, load and release. Check heel and toe separately on the floor, then wrist and fingertip against the actual prop. Inspect occluded contact from a side camera. Recheck the hero view, neighboring frames and loop. Keep the source, material terms, bindings, cache versions, export and reopened target evidence.
 
-1. Reuse a working armature. Record rest and retarget poses separately. Name the export root, pelvis, spine, clavicles, limbs, twists, hands, toes and facial channels. Check handedness, bone roll, local axes, origin and inherited scale. Keep control bones separate from the intended deform hierarchy. For a single-root target verify no armature wrapper becomes a second root.
-2. Normalize weights and inspect unweighted vertices, tiny remote influences, mirrored errors and the destination influence limit. Test a shrug, overhead reach, elbow bend, forearm twist, full fist, deep squat and heel roll. Look for volume collapse and twisting seams. Adjust joints, topology and weights before corrective shapes. Test without constraints after baking.
-3. Save the editable generator and rig. Make an export copy. Keep appearance changes distinct from expression morphs. Test one elbow bend and one blink on the simplest body with a texture-based material. Reopen a clean import, compare rest height, hierarchy, UVs, slots and bind pose. Inspect blink weights 0 and 1, then play the time-varying curve independently. A working slider can coexist with a missing animation.
-4. For retargeting map actual chains, align neutral poses and scale root travel to the chosen policy. Check left and right, wrist twist and heel/toe placement. Compare source, baked clip and target at the same times. Test one cyclic walk and one transition. If the target moves the capsule, avoid applying the same root displacement again.
-
-**When the arm bends but the eyes stay open**, inspect the exported channels before editing weights. A GLB can contain valid morph keys in a second clip while the player runs only the skeleton clip. Check clip membership, names, sample times and the active action on each object. If they form one performance, try Blender's Scene animation export with Split Animation by Object disabled where available. If independent layers are intended, start both and verify their clocks and blend weights. Measure the actual deformed eyelid at open, closed and reopened frames after a fresh import.
-
-## Add the demanding parts in order
-
-- **Face and skin.** Check eyes, tearline, mouth corners, ears and jaw under neutral and raking light. Keep albedo free of permanent shadows. Tune roughness zones, fine normals and subsurface scale in the scene's units. Animate blink, glance and smile separately, then together. Inspect teeth and lid intersections from a second angle.
-- **Hands.** Establish grip and release times, grip frame on the prop, palm offset and each fingertip contact. Keep object motion with the full performance when it defines the action. Layer fingers alone when the arm is already authored. Check approach, hold, release and transfer of ownership between hand and world. Verify that the object cannot jump on the attachment frame.
-- **Cloth.** Fit a simple weighted garment before simulation. Allow for thickness, seam tension and range of motion. Transfer weights, clean the armpit and elbow, then test sitting, reaching and walking. Bake only when needed. Recheck body intersections and exposed holes after changing outfits or LODs.
-- **Hair.** Block the hair mass and parting. Check scalp roots, growth direction, clump scale and silhouette against bright and dark backgrounds. Start with mesh or cards for constrained playback. For strands, verify curve attributes, scale, skin binding, head rotation, wind, reset, memory and transitions in the destination.
-
-Repeat at a second body proportion when the asset is reusable. Keep the base, rig, generator settings, clothing patterns, groom, clips, materials and caches versioned. Deliver neutral, profile and animated evidence with the changed import reopened. State which deformations and performance costs were actually checked.
+A pose in one camera does not establish a reusable rig or a responsive character. Report what was tested, what was inferred and which destination remains unavailable.

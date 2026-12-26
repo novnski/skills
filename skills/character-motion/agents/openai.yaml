@@ -1,0 +1,4 @@
+interface:
+  display_name: "Character Motion"
+  short_description: "Retarget movement and check foot, hand and prop contact"
+  default_prompt: "Use $character-motion to fit the movement to my rig and measure contact through the transfer."

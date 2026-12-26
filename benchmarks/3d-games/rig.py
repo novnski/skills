@@ -66,6 +66,8 @@ if mode == "build":
                               export_morph_animation=True)
 else:
     bpy.ops.import_scene.gltf(filepath=asset, merge_vertices=True)
+    if mode == "reopen":
+        bpy.ops.wm.save_as_mainfile(filepath=str(folder / "reimport.blend"))
 
 rig, = [obj for obj in scene.objects if obj.type == 'ARMATURE']
 assert len([b for b in rig.data.bones if b.parent is None]) == 1

@@ -6,6 +6,8 @@ Turn “AAA” into an observable goal. For a rainy street, the dry timber shoul
 
 Record build, device, backend, resolution **inside and after upscaling**, dynamic resolution state, quality preset, seed, weather, camera path, timing, exposure and enabled effects. Lock the comparison first. Recheck with the normal gameplay camera and adaptation afterward. Capture an unmodified baseline including cold start, then warm repeated runs with an equal resource budget. Separate shader compilation and streaming hitches from steady play. Keep gameplay and collision unchanged.
 
+Read back the active render target. On the web distinguish CSS size, device pixel ratio, drawing buffer and any smaller offscreen target. In an engine inspect the actual scene resolution, screen percentage and presentation path. A 3840 × 2160 display presents 8,294,400 pixels. A pixel cap can lower internal resolution even at the highest preset. Record linear working range, tone map and verified display mode separately. A floating-point buffer alone cannot demonstrate HDR presentation.
+
 ## Change one cause at a time
 
 | Pass | What to try | What would reject the change |
@@ -18,6 +20,10 @@ Record build, device, backend, resolution **inside and after upscaling**, dynami
 | Temporal stability | Compare supported AA or upscalers at documented input/output scales. Inspect wires, hair, foliage, translucent trails and newly revealed edges. Check velocity data, jitter and history after cuts. | Ghosting, crawling, slow resolve, shimmer, double silhouettes or dependence on forced motion blur. |
 
 Use the engine's diagnostic buffers and bypasses. If a defect remains in unlit, inspect geometry, texture or import first. If it appears only after resolve, isolate history and post effects. When one pass depends on another, document the combination and then disable each contribution. Keep a comfortable setting with optional shake and blur. Compare the result during actual movement with the controls in use.
+
+## Isolate a moving defect
+
+For a lighting pop or disappearing reflection, bookmark the approach with the eye transform, clipping, controls, affected room, light state, seed and exposure. After reproducing the motion, freeze noise, jitter and adaptation. Compare near-identical positions straddling the threshold, then a similar move on the same side. Repeat facing back. Check for coplanar geometry, missing casters, the reflection camera's visibility set and reset histories. Restore normal settings for the actual walk. If installed, use `real-time-rendering` for pass isolation and paired measurements.
 
 ## Profile the bottleneck
 

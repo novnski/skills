@@ -1,10 +1,10 @@
 ---
 name: make-animation
-description: "Create, direct, edit or review animation for interactive interfaces, games, drawn and vector work, stop motion, 3D scenes, motion graphics and video. Shape poses, staging, timing, transitions and camera around the brief, then verify real playback and editable delivery. Use for motion as the main task. For visual phenomena such as smoke, particles, compositing or shader effects, use an effects workflow alongside this skill when needed."
+description: "Create, direct, edit or review animation for interfaces, games, drawn work, stop motion, 3D scenes, motion graphics, code-rendered films and documentary explainers. Use for performance, visual style, timing, staging, camera, shot assembly and playback. For retargeting or grip contacts on a rig use character-motion. For a visual phenomenon use an effects workflow."
 license: MIT
 metadata:
   author: novnski
-  version: "0.11.0"
+  version: "0.12.0"
 ---
 
 # Make Animation
@@ -21,6 +21,8 @@ When supporting another lead, use the existing direction and open only the guide
 - Pose language, exposures, drawing, vector, puppet, stop motion or 2.5D use `references/drawn.md`. Preserve editable layers and distinguish physical capture from imitation.
 - A 3D scene or engine clip uses `references/spatial.md`. Check contact, pivots, camera and playback in the target.
 - Motion graphics, kinetic type, filmed demos, data and video edits use `references/editorial.md`. Preserve readable labels and correct values between states.
+- For a named motion style, translate it into movement and a rejection test with `references/motion-styles.md`. Keep the chosen style when it is specified.
+- For a code-rendered film, continuous camera journey or reusable documentary shot use `references/film-production.md`. Keep one time base through assembly, changes and export.
 
 ## Direct original work
 
@@ -32,7 +34,7 @@ For an **open 2D showcase**, compare at least three short bare moving studies of
 
 Use `references/physical-craft.md` for anatomy, weight, momentum and contact, `references/particles-fields.md` for fields, fluids and trails, `references/light-materials.md` for texture, light and shading, `references/cinematography.md` for lens, camera, sound and rhythm, or `references/environments.md` for scenery and spatial continuity.
 
-Use the relevant installed specialist for a specific boundary. `better-design` owns the interface, `make-vfx` the effect, `sprite-scenes` batching, `interactive-3d` camera input, `data-graphics` data integrity and `make-sound` the audible response. Keep the event and its sound synchronized.
+Use the relevant installed specialist for a specific boundary. `make-characters` owns a deforming asset and `character-motion` a performance transferred onto its rig. Keep shot timing and the final edit here. `better-design` owns the interface, `make-vfx` the effect, `sprite-scenes` batching, `interactive-3d` camera input, `data-graphics` data integrity and `make-sound` the audible response. Keep the event and its sound synchronized.
 
 Check uncertain movement before rendering with `references/continuity.md` and `scripts/path_check.py`. For rough pose review use `scripts/blocking_pass.py` as described in the 3D production guide.
 

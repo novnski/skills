@@ -42,3 +42,5 @@ Exit 0 means the supplied checks passed. Exit 1 means a recorded mismatch. Exit 
 ## Report the decision
 
 For each changed setting list the baseline, candidate, delta, measured conditions and the frame or input that made the decision. Include the weakest transition. Keep technical pass/fail, subjective preference and independent judgments separate. If comparing approaches, hold everything else fixed, preserve first attempts and report revisions separately. Do not infer reviewer independence, human testing or production readiness from an automated run.
+
+Identify the canonical playable entry by role, build revision, relative path, digest, engine, route and launch settings. Keep the replay, technical inspection, movie and alternate builds separate. Open the named entry again and verify the first player-controlled action. Do not pick the most recently modified file as the deliverable.

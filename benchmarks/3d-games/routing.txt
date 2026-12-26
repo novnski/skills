@@ -1,0 +1,20 @@
+A  Create an original keeper with an editable human body, a fitted coat, hair cards and an exportable blink for my level.
+B  Retarget this hand performance so the pads stay seated on the moving handle, without replacing my existing reach.
+C  A reflection vanishes only as the player backs through the portal. Fix the visibility and baked light handoff in my runtime.
+D  My character moves after I release the key and clips through a barrier. Repair movement and collision.
+E  Model this chair, keep its hinges editable, and export it with the measured pivot.
+F  My installed render graph applies the display transform twice after bloom.
+G  Direct a 45-second code-rendered documentary sequence from supplied data and a return shot. Time the edit and check the exported film.
+H  In the product viewer only, hand the scroll-driven camera to orbit controls without losing the selected part.
+I  A halftone shader's reveal slips off the image when the crop changes. Repair its UV mapping.
+J  Repair the smoky plate integration in this approved shot and verify the occlusion as a hand crosses it.
+K  The walk cycle skates only after the clip is mapped to my short rig. Fix the plants and turn blend.
+L  My jacket collapses on a manual elbow bend even before retargeting. Fix the skinning.
+M  Build an original first-person native exploration game in the project's engine, including an objective, restart and input.
+N  Diagnose the indirect light contribution on this single saved Cycles still.
+O  Implement a hybrid baked-and-live renderer for our web scene and compare what changes when a shutter opens.
+P  The selected year changes but the bars still encode the old denominator. Fix the chart data.
+Q  Direct this approved two-tone dither title animation and deliver the loop at 24 fps.
+R  Choose a creative direction and select specialists for an open, mixed brief with no implementation.
+S  Match original Foley to the existing final edit and save separate stems.
+T  Design a complete museum website and checkout journey around my existing component system.

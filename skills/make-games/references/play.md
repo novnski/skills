@@ -24,6 +24,10 @@ Block the camera, collision and character together. Let sightlines reveal the go
 
 Let feedback follow authoritative events. An accepted step moves the player, compresses the body and makes a sound on the right surface. A blocked step needs a different cue. Try each with sound off and with reduced motion. Preserve warnings without relying on hue alone. Keep critical text legible at the smallest viewport. Avoid forced camera roll, excessive shake and unavoidable blur. Verify mute, sensitivity and assist settings survive a restart if promised.
 
+Drive footfalls and optional head motion from confirmed plants or distance traveled **after** collision, relative to the support. Exclude transport by a platform, teleports and airborne time. Hold forward against a wall, slide along it, step onto a moving surface and resume after a pause. No extra step should fire while stationary. Listen for a destination cue through an opening and after turning away. A camera rail cannot verify that input, collision and sound agree.
+
+Share the physical state behind a signature interaction. Sample the same water height and time for a drifting object, its wake and the surface under it. A curling wave can have several heights above one point, so use an appropriate surface or a documented simpler collision model. For breakable scenery, check that collision changes with the break, debris settles or expires, old shadows disappear and restart restores the intact state.
+
 For simple autonomous characters, define what they sense, what they want, how long a decision persists and what releases it. An attendant notices a blocked aisle, yields, waits for clearance and returns to work. Test with two blockers, an interruption during the turn and a missing path. Avoid an endless oscillation between goals.
 
 ## Integrate and test

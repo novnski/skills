@@ -4,14 +4,14 @@ description: "Use for custom fragment shaders, layered materials, interactive ba
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.0"
+  version: "0.4.0"
 ---
 
 # Shader Surfaces
 
 Name the material, what causes its change and where that change should stop. Choose coordinates accordingly. A printed mark stays attached to the object, a reflection responds to the viewer, a shadow belongs on a receiver. A static surface may need no clock.
 
-**Separate appearance from shape.** Move the light while holding the camera still, then swap. A highlight moving with the pigment usually means lighting is baked into the wrong layer. For layered materials, filtering, displacement, procedural texture and diagnostic views read `references/material.md`.
+**Separate appearance from shape.** Move the light while holding the camera still, then swap. A highlight moving with the pigment usually means lighting is baked into the wrong layer. For layered materials, filtering, displacement, procedural texture, interactive reveals and diagnostic views read `references/material.md`. A wrong reflection view, missing caster or stale lightmap belongs with `real-time-rendering` when installed.
 
 ## Establish registration
 
@@ -35,6 +35,8 @@ draw(null, 0);
 For suspected material drift, repeat one pose with different `view` values. Pass matched pixel samples to `scripts/regions.mjs`. Use the diagnostic procedure in `references/material.md` before retuning light, color or displacement.
 
 ## Shape the response
+
+For a procedural solid, layered ground or height-based self-shadow, use the coordinate and range checks in `references/material.md`. Separate the stored height range, the eye ray and the shadow ray before adjusting the lighting.
 
 The example bends a moving ridge under a pointer. Replace `heightAt` with a field derived from the subject. Use a periodic phase in turns for a loop. Input coordinates start at the top left. Strength zero is the unmodified crop. Keep color grading separate. For animated backgrounds, independently tune the resting field and the gesture response. In a mesh material, displace two tangent neighbors by the same rule as the center, then recompute the surface normal from their cross product before lighting.
 

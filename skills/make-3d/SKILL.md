@@ -1,13 +1,15 @@
 ---
 name: make-3d
-description: "Model, texture, rig, light or review editable 3D assets and environments. Use for Blender or Angelo scenes, props, modular worlds, original characters, topology, UVs, PBR look development, still renders and game asset export or reimport. For a playable loop or live controller use a game workflow. For viewer picking or a timed film use the corresponding specialist."
+description: "Model, texture, light or review editable 3D assets and worlds. Use for Blender or Angelo scenes and stills, isolating direct and indirect light in Cycles, photorealism, AAA environment art, topology, UVs, PBR materials, Matsynth texture bakes and asset exchange. For a character or skin bind use make-characters. For playable builds use make-games."
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.4.0"
 ---
 
 # Make 3D
+
+**When the brief asks for AAA fidelity, photorealism, live action or the realism of a reference**, open `references/realism.md` before choosing assets or a renderer. Inspect the actual pictures first. Carry their visual standard through the final review. Keep a specified stylized direction when the brief explicitly calls for one. Clay, clean primitives and simplified materials are layout evidence only. Reduce the extent of an open scene before compromising its requested finish.
 
 Start with the most revealing use of the asset. A drawer must clear its frame, a station must read from a moving train, a sleeve must survive the bend. Identify the **view, motion or edit that could expose a cheat**. Test that before committing to detail. For a review, report observed defects without modifying the scene.
 
@@ -21,8 +23,10 @@ Turn the brief into a short description of what the viewer should notice, what m
 
 - For a prop, hard surface, organic mesh, retopology, UV or bake read `references/modeling.md`. Define dimensions, joins and movable parts before detailing. Verify silhouette and assembly in plain shading.
 - For a district, interior, landscape or reconstruction read `references/worlds.md`. Finish one representative span and a seam into its neighbor before multiplying it.
-- For a body, rig, expression, garment or groom read `references/characters.md`. Test deformation and the destination skeleton early. See `references/character-tools.md` only when choosing a missing capability.
+- For a supporting figure in the scene read `references/characters.md`. For a character deliverable, skin bind, facial shapes or groom use `make-characters` if installed. For motion on a working rig use `character-motion`.
 - For materials, lighting, camera, critique, render budgets or a reusable shot read `references/look.md`. Separate layout, surface response and final rendering. Judge the result at its actual viewing size and a smaller size.
+- For a generated or scanned surface, a painted-looking reflection or a disputed lighting change read `references/surface-study.md`. Test one sample under a moving light and a moving camera. The optional `scripts/light_study.py` isolates diffuse bounce from one Cycles render.
+- For Matsynth, seeded material variants or extracting reusable masonry masks read `references/matsynth.md`. Compare one tile to a licensed reference at the intended distance. Derive smaller levels from the approved master.
 - For contact measurements, dependencies, export and destination checks read `references/delivery.md`. The optional Blender script `scripts/contact.py` measures one marked point against an evaluated mesh across specified frames.
 - For an under-specified brief, comparison or repair, adapt the closest outcome in `references/prompts.md`. Keep the user's subject and limits.
 

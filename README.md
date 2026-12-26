@@ -1,12 +1,12 @@
 # Skills
 
-Sixteen creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
+Nineteen creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
 
 [Choose a skill](#available-skills) · [Example prompts](#how-to-use-the-skills) · [Best practices](#best-practices) · [Compare saved work](#compare-saved-work) · [Browse the catalog](https://skills.novnski.chatgpt.site/)
 
 ## Install the full collection
 
-From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 16 skills for Codex and Antigravity in the current project.
+From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 19 skills for Codex and Antigravity in the current project.
 
 ```sh
 npx skills@latest add novnski/skills --skill '*' --agent codex antigravity --project -y
@@ -75,6 +75,9 @@ Name the skill in plain language or use your client's skill picker. The examples
 | [`make-tui`](skills/make-tui) | Builds standalone CLIs and interactive terminal apps, including tools for existing websites, APIs and projects. | [Skill guide](https://make-tui-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-tui-skill.novnski.chatgpt.site/) |
 | [`make-animation`](skills/make-animation) | Directs and builds 2D, 3D, interactive and filmed motion, including timing, performance, camera and delivery. | [Skill guide](https://make-animation-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-animation-skill.novnski.chatgpt.site/) |
 | [`make-3d`](skills/make-3d) | Models, lights and verifies editable props, characters and environments. | [World building](skills/make-3d/references/worlds.md) · [Example briefs](skills/make-3d/references/prompts.md) |
+| [`make-characters`](skills/make-characters) | Builds editable bodies, faces, rigs, clothing and hair for exchange. | [Rig checks](skills/make-characters/references/rig.md) · [Wardrobe and groom](skills/make-characters/references/wardrobe.md) |
+| [`character-motion`](skills/character-motion) | Fits movement to a rig and checks feet, grips, props and release. | [Retargeting](skills/character-motion/references/retarget.md) · [Hand interactions](skills/character-motion/references/hands.md) |
+| [`real-time-rendering`](skills/real-time-rendering) | Selects and diagnoses live lighting, reflections and renderer architecture. | [Lighting paths](skills/real-time-rendering/references/lighting.md) · [Paired captures](skills/real-time-rendering/references/captures.md) |
 | [`make-games`](skills/make-games) | Builds and tests playable loops, levels, movement and real-time art. | [Locomotion](skills/make-games/references/locomotion.md) · [Example briefs](skills/make-games/references/prompts.md) |
 | [`make-vfx`](skills/make-vfx) | Creates and integrates visual effects, from interactive shaders and particles to simulations, invisible repairs and compositing. | [Skill guide](https://make-vfx-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-vfx-skill.novnski.chatgpt.site/) |
 | [`component-systems`](skills/component-systems) | Builds reusable controls with shared theme values and keyboard behavior. | [Token resolver](skills/component-systems/scripts/tokens.mjs) · [Tabs](skills/component-systems/scripts/tabs.mjs) |
@@ -86,13 +89,16 @@ Name the skill in plain language or use your client's skill picker. The examples
 
 ## Creative Director
 
-[Creative Director](skills/creative-director/SKILL.md) handles concept selection itself. For production work, **any of the fifteen specialists can lead**. It chooses by the deliverable or the specific failure, reads that skill first and brings in another only for an unresolved decision. The [selection guide](skills/creative-director/references/selection.md) covers fair comparisons. The [coordination guide](skills/creative-director/references/coordination.md) covers overlapping tasks and what to verify across them.
+[Creative Director](skills/creative-director/SKILL.md) handles concept selection itself. For production work, **any of the eighteen specialists can lead**. It chooses by the deliverable or the specific failure, reads that skill first and brings in another only for an unresolved decision. The [selection guide](skills/creative-director/references/selection.md) covers fair comparisons. The [coordination guide](skills/creative-director/references/coordination.md) covers overlapping tasks and what to verify across them.
 
 | Request | Lead | Reason |
 | --- | --- | --- |
 | Build a product page with a selectable model | Better Design | The page owns the visitor journey. Interactive 3D can handle selection. |
 | Fix a model whose selected part moves away from the pointer | Interactive 3D | The repair concerns camera and input coordinates. |
 | Build a ferry terminal kit with working doors | Make 3D | The geometry, pivots and reusable parts must survive export. |
+| Fit the keeper's jacket and preserve the animated blink | Make Characters | The bound asset and expressions must survive a new import. |
+| Retarget the keeper's hand to the moving rail | Character Motion | The contact must hold through the weight transfer. |
+| Fix the reflected pier disappearing at the cabin door | Real-Time Rendering | The main and mirrored cameras have different visibility. |
 | Fix a character getting stuck boarding the ferry | Make Games | The collision, motion and recovery must work during play. |
 | Make an ink wake continue after the finger lifts | Fluid Motion | The field must carry the gesture over time. |
 | Sync footfalls with the approved cut | Make Sound | The contact events are known. The timing and sound still need work. |
@@ -106,7 +112,9 @@ For a difficult choice, use the [decision guide](skills/creative-director/refere
 
 ## Make 3D
 
-Use [Make 3D](skills/make-3d/SKILL.md) for an editable prop, character, modular world or still. It covers [modeling and UVs](skills/make-3d/references/modeling.md), [deformation](skills/make-3d/references/characters.md), [lighting and camera](skills/make-3d/references/look.md) and [asset exchange](skills/make-3d/references/delivery.md). Use the project's authoring tools and intended importer. The optional contact check runs inside Blender or a compatible Angelo build with its bundled Python.
+Use [Make 3D](skills/make-3d/SKILL.md) for an editable prop, modular world or still. It covers [modeling and UVs](skills/make-3d/references/modeling.md), [supporting figures](skills/make-3d/references/characters.md), [lighting and camera](skills/make-3d/references/look.md) and [asset exchange](skills/make-3d/references/delivery.md). Use the project's authoring tools and intended importer. The contact check runs inside Blender or a compatible Angelo build. The optional [surface and light study](skills/make-3d/references/surface-study.md) uses the Blender 5.3 compositor API to isolate diffuse indirect light in Cycles.
+
+For seeded PBR variations and editable masonry masks, see the optional [Matsynth workflow](skills/make-3d/references/matsynth.md) and [material benchmark](benchmarks/3d-games/matsynth.md). The generator is a separate Rust tool. The general modeling workflow works without it.
 
 ```sh
 npx skills@latest add novnski/skills --skill make-3d
@@ -114,9 +122,39 @@ npx skills@latest add novnski/skills --skill make-3d
 
 > Use $make-3d to make a folding market sign. Keep the width editable. Show the hinge halfway open and prove the feet still touch after changing the width. Reopen the exported model and measure it.
 
+## Make Characters
+
+Use [Make Characters](skills/make-characters/SKILL.md) for the editable body, deformation, wardrobe, groom and skeletal export. Work in the existing authoring tool and the actual destination. Its optional [skin and morph checker](skills/make-characters/scripts/check_skin.py) runs in Blender or compatible Angelo. The [tool guide](skills/make-characters/references/tools.md) distinguishes generator code, asset rights, platform limits and small integration checks. No character generator is required.
+
+```sh
+npx skills@latest add novnski/skills --skill make-characters
+```
+
+> Use $make-characters to fit this coat to my keeper. Preserve the existing skeleton, reach overhead and show that the blink still plays after reimport.
+
+## Character Motion
+
+Use [Character Motion](skills/character-motion/SKILL.md) for movement on a rig, gait, hand layers, IK and prop transfer. Supply the rig and an authorized performance or intended action. The optional [contact measurement](skills/character-motion/references/measure.md) reads marked origins in Blender or Angelo. Check live game response separately.
+
+```sh
+npx skills@latest add novnski/skills --skill character-motion
+```
+
+> Use $character-motion to keep the courier's hand on a moving rail. Preserve the arm reach, test two grips and show the worst fingertip drift before release.
+
+## Real-Time Rendering
+
+Use [Real-Time Rendering](skills/real-time-rendering/SKILL.md) for a renderer or a visible lighting failure in a native or browser project. Start with the [host pipeline](skills/real-time-rendering/references/pipeline.md). The optional [view comparator](skills/real-time-rendering/scripts/view-pair.mjs) accepts captured RGBA buffers in a browser or Node.js with no extra packages. Live profiling requires the intended build and device.
+
+```sh
+npx skills@latest add novnski/skills --skill real-time-rendering
+```
+
+> Use $real-time-rendering to reproduce the flash as I back through this doorway. Compare direct light, bounce and reflections at a locked exposure and recheck the repaired crossing in both directions.
+
 ## Make Games
 
-Use [Make Games](skills/make-games/SKILL.md) for an original playable build or a repair to [gameplay](skills/make-games/references/play.md), movement, [asset integration](skills/make-games/references/integration.md) or [real-time rendering](skills/make-games/references/rendering.md). Supply the project toolchain and a runnable target. The optional [route checker](skills/make-games/references/evidence.md) reads recorded events, frame intervals and contacts with Node.js 18 or later. Neither skill installs an engine, downloads assets or needs a paid service.
+Use [Make Games](skills/make-games/SKILL.md) for an original playable build or a repair to [gameplay](skills/make-games/references/play.md), movement, [asset integration](skills/make-games/references/integration.md) or [real-time rendering](skills/make-games/references/rendering.md). Supply the project toolchain and a runnable target. The optional [route checker](skills/make-games/references/evidence.md) reads recorded events, frame intervals and contacts with Node.js 18 or later. The checker runs locally without an engine, asset downloads or a paid service.
 
 ```sh
 npx skills@latest add novnski/skills --skill make-games
@@ -124,7 +162,7 @@ npx skills@latest add novnski/skills --skill make-games
 
 > Use $make-games to build a short game about keeping a lighthouse lit as the tide rises. Let me risk a shortcut, miss it, recover and try again. Verify the controls and compare frame times on the return trip.
 
-The [replay kit](benchmarks/3d-games) includes a small Blender scene, a playable keyboard puzzle and separate prompts for evaluating original builds. The [source map](benchmarks/3d-games/sources.md) traces the production methods and their limits.
+The [replay kit](benchmarks/3d-games) covers a small Blender scene, a keyboard puzzle, [character contact](benchmarks/3d-games/characters.md) and [light through a doorway](benchmarks/3d-games/lighting.md). The [source map](benchmarks/3d-games/sources.md) traces the production methods and their limits. For photographic targets follow the [visual benchmark](benchmarks/3d-games/realism.md), [reference-led art workflow](skills/make-3d/references/realism.md) and [native game checks](skills/make-games/references/fidelity.md). Report visual quality, playability and performance separately.
 
 ## Make Sound
 
@@ -156,7 +194,7 @@ Use [Component Systems](skills/component-systems/SKILL.md) to make a control wor
 
 ### Interactive 3D
 
-Use [Interactive 3D](skills/interactive-3d/SKILL.md) to frame a moving object, map pointer hits and hand control between a camera move and the user. Supply the scene bounds, camera and renderer. The optional browser clock uses animation frames and page visibility. The [registration guide](skills/interactive-3d/references/registration.md) covers matching actual hit locations with projected landmarks, occlusion and idle redraws.
+Use [Interactive 3D](skills/interactive-3d/SKILL.md) to frame a moving object, map pointer hits and hand control between a camera move and the user. Supply the scene bounds, camera and renderer. The optional browser clock uses animation frames and page visibility. For scroll-driven camera changes, see [scene handoffs](skills/interactive-3d/references/scroll-scenes.md). The [registration guide](skills/interactive-3d/references/registration.md) covers matching actual hit locations with projected landmarks, occlusion and idle redraws.
 
 ### Sprite Scenes
 
@@ -318,6 +356,8 @@ npx skills@latest add novnski/skills --skill make-animation
 Give the agent a subject, an existing scene or a reference performance. It can plan the motion, develop contrasting moving studies, stage the camera, refine timing and contact, and verify the delivered sequence. A standalone film fills its frame. If you ask for motion in an existing interface, the agent works inside that interface.
 
 Try “Animate an impossible object suspended from a chain. The chain fails.” For a specific handoff, add the editable format, duration, dimensions, rate and sound requirements.
+
+The [motion studies](skills/make-animation/references/motion-styles.md) translate 20 style directions into movement and review criteria. The [film production guide](skills/make-animation/references/film-production.md) covers code-rendered sequences, camera continuity and reusable documentary shots.
 
 For screen recordings and product films, the [editorial guide](skills/make-animation/references/editorial.md) covers frame budgets, crop trials, visual continuity, captions and audio cues. For interactive pieces, the [web production guide](skills/make-animation/references/production-web.md) covers renderer choice and event timing.
 

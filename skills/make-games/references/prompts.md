@@ -29,3 +29,9 @@ Use one as a starting point. Preserve explicit platform, style, gameplay and bud
 ## Test a performance claim
 
 > Compare the current lighting path with one supported alternative on the same device. Keep the seed, assets, spawn, camera, weather, input ticks and internal and output resolutions fixed. Record cold loading separately, then repeat the route in alternating order. Include a fast turn into dense foliage, a return trip and a restart. Preserve raw frame intervals and flag missing counters. Recommend a tier based on measured play and the most important visible difference.
+
+## Trace a change of light
+
+> Build one walkable passage in the requested renderer. Sun through the side opening should put a band on the floor and color on the shaded wall. Let me move a lamp behind a shutter. Decide what can stay baked and what must follow my movement. Show the bounce in isolation at fixed exposure, then cross the threshold, look back and confirm the reflection and the light obey the opening.
+
+> The floor flashes when I back out past the brass hinge while looking toward the yard. Preserve the approach and save both sides of that crossing. Reproduce the flash before changing the shader. Identify the first buffer that changes unexpectedly, isolate the cause and replay the same steps forward and backward. Keep the original failure, the corrected view and the measured cost.
