@@ -4,7 +4,7 @@ description: "Build, improve or playtest original games and vertical slices. Use
 license: MIT
 metadata:
   author: novnski
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Make Games
@@ -25,7 +25,7 @@ For a substantial 3D game from one brief, study real examples of the action and 
 
 - For a new loop, progression, input, level layout, game feel, accessibility or test route read `references/play.md`. Prove the graybox with ordinary controls before expanding the world.
 - For controller authority, traversal, ledges and moving platforms read `references/locomotion.md`. Give one system authority over displacement and collision. Use `character-motion` when the defect is in the performance or contact on a working rig.
-- For importing assets, LODs, physics, streaming and engine-specific checks read `references/integration.md`. Includes Unreal and web profiles. Reimport changes and reopen the target.
+- For importing assets, LODs, physics, streaming, Babylon.js and engine-specific checks read `references/integration.md`. Includes Unreal and web profiles. Reimport changes and reopen the target.
 - For a rendering upgrade, Metal support, frame cost or a visual regression read `references/rendering.md`. For renderer architecture, hybrid lighting, shadow and reflection failures use `real-time-rendering` if installed. Verify the result in the actual game.
 - For repeatable route, timing or contact evidence read `references/evidence.md`. The optional `scripts/trace.mjs` compares observations with an independent plan. It cannot operate the game.
 - For examples of scoped requests and rejection criteria read `references/prompts.md`. Adapt only what the project needs.

@@ -15,8 +15,10 @@ On a saved copy, prepare a small JSON plan. The numbers here illustrate a rigid 
 ]}
 ```
 
+Set `DCC` to the Blender or Angelo application binary that accepts background arguments. The `angelo` typed client has a separate command interface.
+
 ```sh
-blender -b --factory-startup --disable-autoexec --python-exit-code 2 grip.blend --python scripts/contact_track.py -- plan.json observations.json
+"$DCC" -b --factory-startup --disable-autoexec --python-exit-code 2 grip.blend --python scripts/contact_track.py -- plan.json observations.json
 ```
 
 The helper measures both evaluated origins in world space, projecting their difference onto the target's normalized X, Y and Z axes. Rotating or translating the receiver carries the measurement frame with it. Axes must remain orthogonal with positive handedness. Use a separate rigid marker frame for a scaled or mirrored mesh. Each row contains the inclusive integer frame, u, v and signed gap in metres.

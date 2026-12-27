@@ -4,7 +4,7 @@ description: "Design, implement, profile or debug a real-time 3D renderer in an 
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Real-Time Rendering
@@ -14,7 +14,7 @@ Start with a visible relationship and the intended platform. What must respond w
 ## Choose a path
 
 - For static versus dynamic transport, shadows, probes, reflection views and moving light, read `references/lighting.md`. Name what is stored and what invalidates it before committing to a bake.
-- For a new rendering subsystem, a browser or native engine handoff, procedural materials versus baked maps, performance or HDR output, read `references/pipeline.md`. Reuse working engine infrastructure. Decide the smallest capability that needs custom code.
+- For Filament and glTF resource loading, a new rendering subsystem, a browser or native engine handoff, procedural materials versus baked maps, performance or HDR output, read `references/pipeline.md`. Reuse working engine infrastructure. Decide the smallest capability that needs custom code.
 - For a visual defect, missing reflection or lighting pop, read `references/captures.md`. Save a camera bookmark and reproduce the movement before accepting the proposed cause. The optional dependency-free `scripts/view-pair.mjs` measures regions from captured RGBA buffers and rejects mismatched controls.
 
 ## Prove a connected slice

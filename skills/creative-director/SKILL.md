@@ -1,10 +1,10 @@
 ---
 name: creative-director
-description: "Choose an art direction, compare concepts or coordinate creative skills for a deliverable. Use for mixed work across design, controls, icons, data graphics, terminal interfaces, sound, animation, 3D art, character creation and motion, games, real-time rendering, shaders and compositing. Includes planning critique and revision across a complete 3D production. A focused task can go directly to its specialist."
+description: "Choose an art direction, compare concepts or coordinate creative skills for a deliverable. Use for mixed work across design, controls, icons, data graphics, terminal interfaces, sound, animation, 3D art, reconstruction, geographic worlds, character creation and motion, games, real-time rendering, shaders and compositing. Includes planning critique and revision across a complete 3D production. A focused task can go directly to its specialist."
 license: MIT
 metadata:
   author: novnski
-  version: "0.9.0"
+  version: "0.10.0"
 ---
 
 # Creative Director
@@ -24,6 +24,8 @@ For direction alone, own the decision here. Otherwise choose the row that descri
 | `make-sound` | Interactive audio, Foley, cue timing or a mix | Check onset, response, release, silence and the delivered sound |
 | `make-tui` | A terminal app, CLI or text interface | Resize, interrupt and check shell and redirected output |
 | `make-animation` | A performance, camera move, transition, edit or film | Inspect the critical pose, timing, sound cues and ending |
+| `reconstruct-3d` | Recover a 3D object, scan, camera rig or splat scene from photographs or depth | Check independent observations and separate measured features from inferred geometry |
+| `geospatial-worlds` | A georeferenced site, city, terrain or reproducible ecosystem | Verify the origin, distances, elevation and a crossing between cells |
 | `make-3d` | An editable prop, environment, still, offline lighting study or general asset exchange | Inspect a second angle and reopen the source or target import |
 | `make-characters` | A 3D character asset, body, weights, expression, clothing, groom or skeletal export | Check deformation and animated expression in a fresh import |
 | `character-motion` | A clip fit, skeletal retarget, planted step, grip or prop transfer on a rig | Check support through the worst frame, release and recovery |

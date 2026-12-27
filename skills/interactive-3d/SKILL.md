@@ -4,7 +4,7 @@ description: "Use to frame an interactive 3D object, direct a scroll-driven came
 license: MIT
 metadata:
   author: novnski
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Interactive 3D
@@ -14,6 +14,8 @@ Decide what depth lets someone discover or manipulate. Choose a useful first ang
 **Direct the object.** Identify the working joint or feature. Keep its pivot and contact believable through the move. Make a turn reveal something or let someone operate a part. Check an off-object action as well as a hit. For model preparation, export, lighting, occlusion and performance read `references/delivery.md`.
 
 For scroll-linked 3D, scene-library integration or a journey across scales read `references/scroll-scenes.md`. Keep an operable static path through the same information. For a failure in light transport or reflected visibility use `real-time-rendering` if available.
+
+For an exploded assembly, a captured product move or a Gaussian splat viewer with Spark, read `references/delivery.md`. Check the transition back to ordinary interaction.
 
 ## Frame and pick
 

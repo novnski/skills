@@ -10,10 +10,12 @@ The optional Blender helper uses the active view layer, current dependency graph
 {"marker":"Rim","surface":"Pad","frames":[1,12,24],"maxGapM":0.001}
 ```
 
-Run from the installed skill directory with a trusted scene copy and a fresh output name. Substitute the compatible Blender or Angelo background executable. Keep the file before the inspection script in the command.
+Run from the installed skill directory with a trusted scene copy and a fresh output name. Keep the file before the inspection script in the command.
+
+Set `DCC` to the Blender or Angelo application binary that accepts background arguments. The `angelo` typed client has a separate command interface.
 
 ```sh
-blender -b --factory-startup --disable-autoexec --python-exit-code 2 press.blend --python scripts/contact.py -- check.json report.json
+"$DCC" -b --factory-startup --disable-autoexec --python-exit-code 2 press.blend --python scripts/contact.py -- check.json report.json
 ```
 
 Read the new report and exit status together. Success requires exit 0 and `pass: true`. Excess distance writes a failed report and triggers exit 2 with this command. A missing object, invalid data or failed load can leave no report. Treat that as unverified. Verify the loaded scene and version in the log, especially if drivers or add-ons are disabled. The helper changes frame in memory, restores it and never saves the scene.

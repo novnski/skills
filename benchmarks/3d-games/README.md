@@ -44,3 +44,36 @@ For a routing check, install the **whole** collection in an empty project with `
 Choose one prompt and its matching contract. Keep this evaluation guide, the replay sources, reference answers and prior results out of the builder's context. Follow the [saved comparison protocol](../creative-review/README.md). Freeze the request and assets, permissions, package versions, model and effort, seed, machine, starting project, renderer, capture path and budget. Run clean independent attempts when authorized. Give only the treatment the skill. Preserve first returns including failures. Track follow-up direction separately. To test **brief specificity**, vary only the brief in a separate experiment.
 
 Have an evaluator reopen the source or play from launch using alternate inputs. Verify the requested hard outcomes separately from visual preference. Compare unnamed, matched views and continuous clips in counterbalanced order. Include a withheld angle or route, the worst frame and one strength worth keeping. Allow a tie, neither or insufficient evidence. Distinguish listener review from waveform checks. Record active, queue and render times separately, plus actual cost when known. Archive the exact artifacts each judgment addresses. Never transfer a vote to a revision. No result is implied by a prompt or a successful helper run.
+
+## Map and camera handoff
+
+See the [20-repository analysis](repository-study.md) for the source paths and choices. Use a fresh install, the application executables and new output directories. The two fixtures exercise real project writes, separate reads and rejection paths. The packaged helpers require no extra Python modules. The replay drivers use Node.js.
+
+```sh
+repo="$PWD"
+out="$(mktemp -d)"
+(cd "$out" && npx skills@latest add "$repo" --skill make-3d reconstruct-3d geospatial-worlds --agent codex --project -y)
+packages="$out/.agents/skills"
+# Set BLENDER and ANGELO to the respective application binaries first.
+DCC="$BLENDER" node benchmarks/3d-games/world-replay.mjs "$packages" "$out/blender"
+DCC="$ANGELO" node benchmarks/3d-games/world-replay.mjs "$packages" "$out/angelo"
+BLENDER="$BLENDER" ANGELO="$ANGELO" node benchmarks/3d-games/node-handoff.mjs "$packages" "$out/controls"
+"$ANGELO" -b --factory-startup --disable-autoexec --python-exit-code 2 "$out/blender/district.blend" --python "$packages/make-3d/scripts/scene_report.py" -- "$out/seen-in-angelo.json"
+"$BLENDER" -b --factory-startup --disable-autoexec --python-exit-code 2 "$out/angelo/rig.blend" --python "$packages/make-3d/scripts/scene_report.py" -- "$out/seen-in-blender.json"
+```
+
+Inspect the saved scenes, logs, `result.json`, `district.json` and `rig-report.json`. Compare cross-read objects and units to the producing host. Builds with different version strings can have legitimate differences. For an optional Angelo-only inspection of the stock scene, use `angelo --no-daemon --format json --file "$out/blender/district.blend" call angelo_inspect_scene '{}'` where supported.
+
+**Failure cases.** The site includes a clockwise ring with a raised flat base, a route and an elevation marker. A reflected camera, nonzero translation, pixel shift or wrong unit conversion can hide behind a plausible viewport. The second fixture uses two different focal lengths, an off-centre principal point, a rotation, a translation and a scale of two. Reject a loaded project, interior rings, a crossing polygon, repeated feature IDs, a remote feature, an observed pixel displaced by five, a point behind the eye and a reflection in the pose. Check the reason as well as exit status and absence of output. A valid marker match alone cannot establish the fidelity of a reconstructed mesh.
+
+**Observed locally on Apple silicon.** Stock Blender 5.3.1 (6dba84d904e6) and Angelo's 5.3.1 build (21a710dab8e8) each reopened a 111.31949 × 110.57427 m building with roof at 11 m. The maximum synthetic camera error was below 0.0001 px. Both applications opened the other's files. In the Geometry Nodes replay each host created a panel, the other changed width from 2 to 3.5, and the first reopened and measured 3.5 × 0.25 × 1 with 12 evaluated triangles. The control test targets the 5.3 modifier input API.
+
+For an additional coordinate check we compared the saved location of one marker per site against PROJ 9.8.1 using WGS84 geographic → cartesian → topocentric with the same origins. The maximum difference across both applications was 0.086 mm rounded up. These synthetic probes test numerical agreement, not geographic source accuracy.
+
+| Origin (longitude, latitude, ellipsoid height m) | Marker (same order) |
+| --- | --- |
+| 12.3, 46.8, 740 | 12.317, 46.789, 1112.5 |
+| 179.999, −16.5, 0 | −179.998, −16.501, 5 |
+| −61.15, 73.6, 10 | −61.147, 73.629, 40 |
+
+The optional native inspector reported all three site objects. This test used isolated background hosts. It did not install third-party extensions or run model inference, train splats, certify live GUI access or render with a third-party engine.

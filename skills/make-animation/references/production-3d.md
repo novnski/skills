@@ -1,13 +1,13 @@
 # Build a true 3D film
 
-Use the requested 3D project and render engine when one exists. For a new Blender project, inspect `blender --version` and render in the background. A real scene has editable geometry in depth, cameras, lights, materials and animated actors or objects. A camera move around a flat card can still be a valid designed choice, but it cannot stand in for a requested spatial performance.
+Use the requested 3D project and render engine when one exists. Set `DCC` to the selected Blender or Angelo application executable that accepts background arguments. Check `"$DCC" --version`. The separate `angelo` typed client uses different commands. Test render passes and extensions in that build. A real scene has editable geometry in depth, cameras, lights, materials and animated actors or objects. A camera move around a flat card can still be a valid designed choice, but it cannot stand in for a requested spatial performance.
 
 Block two genuinely different directorial approaches in simple geometry. One may let an actor's gesture carry the change under a quiet camera. Another may reveal a spatial relationship with camera movement or a motivated cut. These are ways to test agency, not a required shot menu. Make a full-duration grey animatic at the final aspect. Mark the approach, contact, reaction and consequence. If the action cannot be understood from this pass, change the blocking before modeling detail. Test the camera from its actual lens and height, plus a diagnostic side view around contact.
 
 The optional `scripts/blocking_pass.py` renders selected neutral frames from a saved Blender scene in background mode. It writes camera names, frame rate, object types and action count with the PNGs, and it does not save changes to the master. Use a new output directory and select frames around a real beat. The command was exercised on an editable Blender 5.3 film scene at opening, middle and final frames. These static studies are a check of geometry, framing and camera continuity; watch a timed grey preview to assess actual motion.
 
 ```sh
-blender -b scene.blend --python scripts/blocking_pass.py -- --out review/grey --frames 1,144,288 --scale 100
+"$DCC" -b --factory-startup --disable-autoexec --python-exit-code 2 scene.blend --python scripts/blocking_pass.py -- --out review/grey --frames 1,144,288 --scale 100
 ```
 
 For each important asset, render a wide and close study at delivery resolution. Look at the silhouette, pixel size of distinctive features, pivots, surface response and separation from background. Use original modeled parts or documented rights-cleared inputs. Build only the detail that survives at final scale. Test deformation and collisions at neighboring frames. A contact that slides, floats or intersects goes back to rig, path or geometry. A subject that becomes too small or merges into scenery goes back to camera, layout or light.
@@ -23,8 +23,17 @@ Refine lighting and material from the approved grey motion. Keep sources and sce
 A tested command shape on Blender 5.3 renders consecutive PNG frames. Put output and frame-range options before `-a`. Adjust frame range, dimensions, samples and engine for the actual scene. The image-sequence helper then encodes at the chosen rational cadence. Keep the blend file, textures, audio, shot settings and a repeatable render command.
 
 ```sh
-blender -b scene.blend -o /absolute/output/frames/frame_ -F PNG -s 1 -e 288 -a
+"$DCC" -b --factory-startup --disable-autoexec scene.blend -o /absolute/output/frames/frame_ -F PNG -s 1 -e 288 -a
 python3 scripts/export_sequence.py /absolute/output/frames film.mp4 --pattern frame_%04d.png --fps 24 --size 1280x720
 ```
 
-Reopen the native scene in background Blender and render at least one held frame from the supplied master. Decode the exported film, inspect action and weak adjacent frames, then rerender from the stage that owns each defect. A successful Blender exit or nonempty MP4 does not establish a cinematic result. The [Blender Studio 2026 production notes](https://studio.blender.org/projects/singularity/) and [XO3D grey-to-final account](https://xo3d.co.uk/services/product-cgi-films/) are starting points for shot planning, not visual templates.
+Reopen the native scene in the same background host and render at least one held frame from the supplied master. Decode the exported film, inspect action and weak adjacent frames, then rerender from the stage that owns each defect. A successful Blender exit or nonempty MP4 does not establish a cinematic result. The [Blender Studio 2026 production notes](https://studio.blender.org/projects/singularity/) and [XO3D grey-to-final account](https://xo3d.co.uk/services/product-cgi-films/) are starting points for shot planning, not visual templates.
+
+## External MoonRay finish
+
+Use this route for a requested or already supported MoonRay pipeline. Treat it as a separate renderer. The [OpenMoonRay build repository](https://github.com/OpenMoonRay/openmoonray/tree/4d9c3df7ef165d6251f52465ca39df384828fb82) coordinates pinned components. Its [macOS build instructions](https://github.com/OpenMoonRay/openmoonray/blob/4d9c3df7ef165d6251f52465ca39df384828fb82/building/macOS/README.md) describe profiles for Apple silicon. Verify the installed build, renderer registration and actual device. Having Metal or a USD exporter alone proves neither a working delegate nor pass compatibility.
+
+- Keep the Blender or Angelo scene as the editable source. Export a controlled USD sample with known units, up axis, time codes, camera aperture and focus, a moving instance, a textured surface and held-out foreground geometry. Resolve file references and texture color spaces. Bake procedural outputs or translate supported nodes. Reimport the USD and inspect the same transforms before diagnosing a render mismatch.
+- The [upstream smoke test](https://github.com/OpenMoonRay/openmoonray/blob/4d9c3df7ef165d6251f52465ca39df384828fb82/building/scripts/smoke-test.sh) exercises native scene input with the MoonRay executable and USD through the Hydra delegate. Run an installed reference scene in the intended mode first. Only after that works compare the transferred sample with the host render. USD data needs a supported delegate or explicit scene translation.
+- Compare masks, diffuse and glossy light, transmission, alpha and motion vectors one pass at a time. Match shutter interval and sampling, camera and output transform. For a long render measure a difficult frame and an adjacent interval. Checkpoint only when supported. Prove a resumed frame against a short uninterrupted render with equivalent settings. Keep logs and inspect the actual output channels.
+- When the external pipeline is unavailable, deliver the approved host render or an explicit untested interchange as the brief permits. Never label another renderer's output MoonRay.

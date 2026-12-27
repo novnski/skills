@@ -1,12 +1,12 @@
 # Skills
 
-Twenty creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
+Twenty-two creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
 
 [Choose a skill](#available-skills) · [Example prompts](#how-to-use-the-skills) · [Best practices](#best-practices) · [Compare saved work](#compare-saved-work) · [Browse the catalog](https://skills.novnski.chatgpt.site/)
 
 ## Install the full collection
 
-From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 20 skills for Codex and Antigravity in the current project.
+From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 22 skills for Codex and Antigravity in the current project.
 
 ```sh
 npx skills@latest add novnski/skills --skill '*' --agent codex antigravity --project -y
@@ -80,6 +80,8 @@ The [3D review guide](skills/creative-director/references/3d-review.md) adapts [
 | [`data-graphics`](skills/data-graphics) | Builds explanatory figures and verifies the values in each representation. | [Choosing marks](skills/data-graphics/references/encoding.md) · [Data checks](skills/data-graphics/references/evidence.md) |
 | [`make-tui`](skills/make-tui) | Builds standalone CLIs and interactive terminal apps, including tools for existing websites, APIs and projects. | [Skill guide](https://make-tui-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-tui-skill.novnski.chatgpt.site/) |
 | [`make-animation`](skills/make-animation) | Directs and builds 2D, 3D, interactive and filmed motion, including timing, performance, camera and delivery. | [Skill guide](https://make-animation-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-animation-skill.novnski.chatgpt.site/) |
+| [`reconstruct-3d`](skills/reconstruct-3d) | Recovers usable cameras, geometry or view-dependent scenes from images and depth. | [Camera checks](skills/reconstruct-3d/references/capture.md) · [Mesh and splat delivery](skills/reconstruct-3d/references/representations.md) |
+| [`geospatial-worlds`](skills/geospatial-worlds) | Builds anchored districts, terrain, procedural ecosystems and aligned skies. | [Map import](skills/geospatial-worlds/references/map.md) · [Seeded populations](skills/geospatial-worlds/references/population.md) |
 | [`make-3d`](skills/make-3d) | Models, lights and verifies editable props, characters and environments. | [World building](skills/make-3d/references/worlds.md) · [Example briefs](skills/make-3d/references/prompts.md) |
 | [`make-characters`](skills/make-characters) | Builds editable bodies, faces, rigs, clothing and hair for exchange. | [Rig checks](skills/make-characters/references/rig.md) · [Wardrobe and groom](skills/make-characters/references/wardrobe.md) |
 | [`character-motion`](skills/character-motion) | Fits movement to a rig and checks feet, grips, props and release. | [Retargeting](skills/character-motion/references/retarget.md) · [Hand interactions](skills/character-motion/references/hands.md) |
@@ -96,12 +98,14 @@ The [3D review guide](skills/creative-director/references/3d-review.md) adapts [
 
 ## Creative Director
 
-[Creative Director](skills/creative-director/SKILL.md) handles concept selection itself. For production work, **any of the nineteen specialists can lead**. It chooses by the deliverable or the specific failure, reads that skill first and brings in another only for an unresolved decision. The [selection guide](skills/creative-director/references/selection.md) covers fair comparisons. The [coordination guide](skills/creative-director/references/coordination.md) covers overlapping tasks and what to verify across them.
+[Creative Director](skills/creative-director/SKILL.md) handles concept selection itself. For production work, **any of the twenty-one specialists can lead**. It chooses by the deliverable or the specific failure, reads that skill first and brings in another only for an unresolved decision. The [selection guide](skills/creative-director/references/selection.md) covers fair comparisons. The [coordination guide](skills/creative-director/references/coordination.md) covers overlapping tasks and what to verify across them.
 
 | Request | Lead | Reason |
 | --- | --- | --- |
 | Build a product page with a selectable model | Better Design | The page owns the visitor journey. Interactive 3D can handle selection. |
 | Fix a model whose selected part moves away from the pointer | Interactive 3D | The repair concerns camera and input coordinates. |
+| Recover the ferry terminal cameras from a photo set | Reconstruct 3D | A held-out landmark tests registration. |
+| Place the terminal, roads and water on a surveyed site | Geospatial Worlds | A common origin and height datum keep the shoreline aligned. |
 | Build a ferry terminal kit with working doors | Make 3D | The geometry, pivots and reusable parts must survive export. |
 | Fit the keeper's jacket and preserve the animated blink | Make Characters | The bound asset and expressions must survive a new import. |
 | Retarget the keeper's hand to the moving rail | Character Motion | The contact must hold through the weight transfer. |
@@ -118,9 +122,31 @@ A single agent can use these skills in one session. Calling Creative Director do
 
 For a difficult choice, use the [decision guide](skills/creative-director/references/decisions.md). Show the moment that makes each contender distinctive, the condition that could reverse the choice and what the winning direction contributes. If someone reports a problem, revisit the exact point in the experience. Check a neighboring state after the change. Store any comparison history outside a fresh build.
 
+## Reconstruct 3D
+
+Use [Reconstruct 3D](skills/reconstruct-3d/SKILL.md) for a [single photographed object](skills/reconstruct-3d/references/objects.md), a calibrated scene, scan repair or splat handoff. The optional [camera importer](skills/reconstruct-3d/scripts/cameras.py) uses Blender or Angelo's bundled Python to check a supplied solve. Running inference requires the selected solver and its own compatible hardware and model rights.
+
+```sh
+npx skills@latest add novnski/skills --skill reconstruct-3d
+```
+
+> Recover the workshop from these overlapping photographs. Keep a doorway measurement for scale and reserve a different measurement for verification. Show which parts of the back wall are inferred.
+
+## Geospatial Worlds
+
+Use [Geospatial Worlds](skills/geospatial-worlds/SKILL.md) for mapped places, reproducible natural environments and [sky alignment](skills/geospatial-worlds/references/atmosphere.md). Its [small-area importer](skills/geospatial-worlds/scripts/local_map.py) reads a documented GeoJSON subset in Blender or Angelo with no downloads. Supply a known origin and elevations. Full GIS datasets and procedural generators need their own compatible tools.
+
+```sh
+npx skills@latest add novnski/skills --skill geospatial-worlds
+```
+
+> Build two adjacent riverfront blocks from this extract. Keep mapped buildings separate from planted trees. Check the bridge elevation, a known distance and the shadow of a north-facing wall.
+
 ## Make 3D
 
 Use [Make 3D](skills/make-3d/SKILL.md) for an editable prop, modular world or still. It covers [modeling and UVs](skills/make-3d/references/modeling.md), [supporting figures](skills/make-3d/references/characters.md), [lighting and camera](skills/make-3d/references/look.md) and [asset exchange](skills/make-3d/references/delivery.md). Use the project's authoring tools and intended importer. The contact check runs inside Blender or a compatible Angelo build. The optional [surface and light study](skills/make-3d/references/surface-study.md) uses the Blender 5.3 compositor API to isolate diffuse indirect light in Cycles.
+
+See [Blender and Angelo workflows](skills/make-3d/references/hosts.md) for interactive control, background checks and transferring a project. The [20-repository analysis](benchmarks/3d-games/repository-study.md) links the source revisions to specific decisions. The [two-host replay](benchmarks/3d-games/README.md#map-and-camera-handoff) exercises the installed packages.
 
 For seeded PBR variations and editable masonry masks, see the optional [Matsynth workflow](skills/make-3d/references/matsynth.md) and [material benchmark](benchmarks/3d-games/matsynth.md). The generator is a separate Rust tool. The general modeling workflow works without it.
 

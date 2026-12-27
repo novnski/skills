@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reconstruct 3D"
+  short_description: "Recover 3D geometry and check camera alignment"
+  default_prompt: "Use $reconstruct-3d to recover an editable asset from these photos and test the cameras against a withheld view."

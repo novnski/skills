@@ -1,10 +1,10 @@
 ---
 name: make-3d
-description: "Model, texture, light or review editable 3D assets and worlds. Use for Blender or Angelo scenes and stills, isolating direct and indirect light in Cycles, photorealism, AAA environment art, topology, UVs, PBR materials, Matsynth texture bakes and asset exchange. For a character or skin bind use make-characters. For playable builds use make-games."
+description: "Model, texture, light or review editable 3D assets and worlds. Use for Blender or Angelo scenes and stills, isolating direct and indirect light in Cycles, photorealism, AAA environment art, Geometry Nodes, procedural modifiers, topology, UVs, PBR materials, Matsynth texture bakes and asset exchange. For a character or skin bind use make-characters. For playable builds use make-games."
 license: MIT
 metadata:
   author: novnski
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Make 3D
@@ -15,7 +15,7 @@ Start with the most revealing use of the asset. A drawer must clear its frame, a
 
 ## Set the scale of the work
 
-Read the existing project, units, tool versions, asset terms and requested outputs. Preserve the source and work on a versioned copy. Follow its toolchain. For new Blender work use Angelo when available and compatible, otherwise the available Blender build. Check which features actually run. Use a trusted local background process for repeatable work. Keep unknown scripts, auto-run code and remote bridges out of live scenes.
+Read the existing project, units, tool versions, asset terms and requested outputs. Preserve the source and work on a versioned copy. Follow its toolchain. For new work prefer compatible Angelo when available. Honor a requested Blender build and verify add-ons in the chosen application. Check which features actually run. Use a trusted local background process for repeatable work. Keep unknown scripts, auto-run code and remote bridges out of live scenes.
 
 Turn the brief into a short description of what the viewer should notice, what must stay fixed and how to check it. Name one scale reference, a hero view, an unforgiving second view and a failure worth catching. Save the baseline. If the subject is open, compare two rough constructions that differ in shape or use. For a narrow repair go straight to the failing part.
 
@@ -23,11 +23,15 @@ For a substantial build from one brief, settle reversible choices within the giv
 
 ## Build only the relevant stages
 
+- For choosing the host, background execution, an existing MCP bridge or interchange between Blender and Angelo read `references/hosts.md`. Use `scripts/scene_report.py` on a saved copy to measure evaluated mesh bounds and topology.
+- For Geometry Nodes, an editable modifier, a simulation cache or extension compatibility, read `references/procedural.md`. Check the evaluated result after a saved parameter change.
+- For a photo or depth solve use `reconstruct-3d` if installed. For map imports, terrain anchors and large procedural populations use `geospatial-worlds` if available. Keep ordinary modeling and art direction here.
+
 - For a prop, hard surface, organic mesh, retopology, UV or bake read `references/modeling.md`. Define dimensions, joins and movable parts before detailing. Verify silhouette and assembly in plain shading.
 - For a district, interior, landscape or reconstruction read `references/worlds.md`. Finish one representative span and a seam into its neighbor before multiplying it.
 - For a supporting figure in the scene read `references/characters.md`. For a character deliverable, skin bind, facial shapes or groom use `make-characters` if installed. For motion on a working rig use `character-motion`.
 - For materials, lighting, camera, critique, render budgets or a reusable shot read `references/look.md`. Separate layout, surface response and final rendering. Judge the result at its actual viewing size and a smaller size.
-- For a generated or scanned surface, a painted-looking reflection or a disputed lighting change read `references/surface-study.md`. Test one sample under a moving light and a moving camera. The optional `scripts/light_study.py` isolates diffuse bounce from one Cycles render.
+- For Dream Textures, Poly Haven, a generated or scanned surface, a painted-looking reflection or a disputed lighting change read `references/surface-study.md`. Test one sample under a moving light and a moving camera. The optional `scripts/light_study.py` isolates diffuse bounce from one Cycles render.
 - For Matsynth, seeded material variants or extracting reusable masonry masks read `references/matsynth.md`. Compare one tile to a licensed reference at the intended distance. Derive smaller levels from the approved master.
 - For contact measurements, dependencies, export and destination checks read `references/delivery.md`. The optional Blender script `scripts/contact.py` measures one marked point against an evaluated mesh across specified frames.
 - For an under-specified brief, comparison or repair, adapt the closest outcome in `references/prompts.md`. Keep the user's subject and limits.

@@ -4,7 +4,7 @@ description: "Create, retarget or troubleshoot skeletal performances on an exist
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Character Motion
@@ -17,6 +17,8 @@ Identify the action, what supports the body, when weight transfers and who contr
 2. Record units, handedness, axes, rest and retarget poses, clip rate, sample range, root delta, prop origin and intended contact intervals. Pick a profile witness, the actual camera and an unused angle. Keep the same event clock across layers.
 3. For reference motion, uncertain depth, chain mapping and baking read `references/retarget.md`. For speed matching, foot plants, turns, stairs and traversal read `references/gait.md`. For hand shape, prop interaction and release read `references/hands.md`.
 4. For error in the receiver's coordinates read `references/measure.md`. The optional `scripts/contact_track.py` samples marked anchors over whole contact windows in Blender or Angelo. Use the target's own live observations for gameplay.
+
+For a text-driven motion source such as Kimodo, use the constraint and import procedure in `references/retarget.md`. Inspect the converted rig in the target Blender or Angelo build before retiming.
 
 ## Inspect the transition
 

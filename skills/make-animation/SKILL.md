@@ -4,7 +4,7 @@ description: "Create, direct, edit or review animation for interfaces, games, dr
 license: MIT
 metadata:
   author: novnski
-  version: "0.13.0"
+  version: "0.14.0"
 ---
 
 # Make Animation
@@ -19,7 +19,7 @@ When supporting another lead, use the existing direction and open only the guide
 
 - Input, scroll, transitions, native or game behavior and interruption use `references/interactive.md`. For browser implementation see `references/production-web.md`. For filmed references, poster handoffs, seeking and frame sequences use `references/web-media.md`.
 - Pose language, exposures, drawing, vector, puppet, stop motion or 2.5D use `references/drawn.md`. Preserve editable layers and distinguish physical capture from imitation.
-- A 3D scene or engine clip uses `references/spatial.md`. Check contact, pivots, camera and playback in the target.
+- A 3D scene or engine clip uses `references/spatial.md`. For Blender, Angelo and MoonRay handoffs read `references/production-3d.md`. Check contact, pivots, camera and playback in the target.
 - Motion graphics, kinetic type, filmed demos, data and video edits use `references/editorial.md`. Preserve readable labels and correct values between states.
 - For a named motion style, translate it into movement and a rejection test with `references/motion-styles.md`. Keep the chosen style when it is specified.
 - For a code-rendered film, continuous camera journey or reusable documentary shot use `references/film-production.md`. Keep one time base through assembly, changes and export.

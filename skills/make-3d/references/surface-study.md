@@ -31,10 +31,12 @@ With only a flattened image, identify visible symptoms and request the matching 
 
 Choose a shaded receiver, a colored surface that can illuminate it and a fixed patch of direct light. State which light paths the renderer separates. Compare a directly lit edge and the color in shade at one exposure. The direct component should stay put, although its receiver can also get indirect light. Compare against the same camera with the source color neutralized if the origin of a tint is unclear. Recompute light transport after changing a source.
 
-For a trusted saved Cycles scene with the Blender 5.3 compositor API, run the optional helper from the installed package. Substitute a compatible Angelo binary for Blender where appropriate. Use a **fresh output directory** and a background process. Omit the camera and frame flags to use the saved view.
+For a trusted saved Cycles scene with the Blender 5.3 compositor API, run the optional helper from the installed package. Use a **fresh output directory** and a background process. Omit the camera and frame flags to use the saved view.
+
+Set `DCC` to the Blender or Angelo application binary that accepts background arguments. The `angelo` typed client has a separate command interface.
 
 ```sh
-blender -b --factory-startup --disable-autoexec -t 4 --python-exit-code 2 room.blend --python scripts/light_study.py -- study-01 --camera Door --frame 1 --percent 50 --samples 64
+"$DCC" -b --factory-startup --disable-autoexec -t 4 --python-exit-code 2 room.blend --python scripts/light_study.py -- study-01 --camera Door --frame 1 --percent 50 --samples 64
 ```
 
 The helper uses the active view layer, one full-frame view and CPU by default. Select a verified Cycles device such as `--device METAL` when supported. It replaces the compositor for that process, skips sequencer effects, depth of field, motion blur, adaptive sampling and denoising, and never saves the .blend. Expect noise, especially in dim rooms. Use a small preview, then raise the sample count for the disputed crop. Inspect the actual settings and resource use before a large render.
@@ -44,3 +46,13 @@ Require exit 0 and a new `study.json`. Open the PNGs together. The helper reads 
 - `full.png` and `without-diffuse-indirect.png` share the same render. Glossy, transmission, volume, emission and other contributions remain. This is a diagnostic decomposition, not a second simulation of a world with all indirect illumination disabled.
 - `diffuse-direct.png` and `diffuse-indirect.png` show the weighted contributions under the same display transform. Use the raw EXRs for linear measurements. A near-zero result can mean that the visible materials receive little diffuse light. Check a known diffuse surface before concluding the lighting is broken.
 - Retain the manifest with the captures. The source digest covers the .blend file only. Track external dependencies separately. Mark every output as diagnostic. Reopen the original for the final beauty render or actual engine test.
+
+## Project a texture or fit a measured material
+
+**Dream Textures.** The [projection operator](https://github.com/carson-katri/dream-textures/blob/5895fcb5c/operators/project.py) uses selected surfaces, view depth, optional color guidance and a target UV layer. Treat the projection as a proposal for the visible side. Save camera pose, lens, object transforms, pixel dimensions and mask. On a copy, isolate facing polygons, mask occluders and exclude nearly tangent faces. Inspect the depth image before using it. A foreground railing projected onto the wall is a visibility error.
+
+Keep the view projection separate from the final UV set. Bake the accepted region into the destination layout with seam padding. Rotate the asset and check the back, projection joins, grazing angles and moving highlights. Resolve baked illumination before deriving material channels. Retain seams that belong to construction rather than repeating the same distinctive damage. Test tiling several times. If the extension or its inference backend is unavailable, project an approved image using ordinary camera mapping and bake in the selected host. A device backend being listed is insufficient to prove dependencies load in that host.
+
+**Poly Haven.** Record the asset ID, source licence, revision, physical coverage and files. The [texture scale tool](https://github.com/Poly-Haven/polyhavenassets/blob/014da32f2e3a3ac81782451c802efbdc5a00de93/operators/tex_scale_fix.py) distinguishes UV mapping from box mapping and uses real dimensions in millimetres. For a 2 m repeating scan on a 6 m span expect three repeats. Verify scale after transform application. Correct the UV frequency or box projection size once. Avoid double correction.
+
+Separate the [texture resolution swap](https://github.com/Poly-Haven/polyhavenassets/blob/014da32f2e3a3ac81782451c802efbdc5a00de93/operators/resolution_switch.py) from the [mesh LOD swap](https://github.com/Poly-Haven/polyhavenassets/blob/014da32f2e3a3ac81782451c802efbdc5a00de93/operators/lod_switch.py). Compare a grazing silhouette at fixed texture resolution, then compare a close material at fixed LOD. Retain coherent map revisions, color spaces, displacement midpoint and normal convention. Prefer one required asset over a bulk sync. Respect the distinction between asset access, add-on distribution and API terms. Where an add-on is absent, use permitted local maps, native image nodes and a documented scale. Reopen with network unavailable to find missing dependencies.
