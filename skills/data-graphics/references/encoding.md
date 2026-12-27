@@ -19,7 +19,11 @@ For publication, export the requested vector or raster format, inspect fonts, cr
 
 ## Bind related views
 
-Use `prepareSeries` from `scripts/series.mjs` for a dot or line chart when no existing host adapter fits. Supply ordered period IDs, entity definitions with stable IDs and semantic encodings, and a single already calculated value per observed entity and period. The host decides how to place and draw the marks. Preserve correct time spacing and do not assume equal intervals.
+Supply ordered period IDs, entity definitions with stable IDs and semantic encodings, and a single already calculated value per observed entity and period. The host decides how to place and draw the marks. Preserve correct time spacing and do not assume equal intervals.
+
+When a plot follows a scene, keep a stable sample key across the scene selection, plot, accessible table and export. Include the source revision, entity ID and simulation tick. Keep sample time in seconds separate from frame number and display refresh. Carry units and the coordinate frame with each spatial series. Use a known origin and axis for a height or distance. Preserve the original observations when reducing a dense series for display. A user selecting a reduced mark should be able to inspect the covered range and the exact source values.
+
+For a dot or line chart in JavaScript use `prepareSeries` from `scripts/series.mjs` when no existing host adapter fits.
 
 ```js
 import { prepareSeries } from "./series.mjs";

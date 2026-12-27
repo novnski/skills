@@ -1,10 +1,10 @@
 ---
 name: make-vfx
-description: "Create, adapt, repair and review visual effects across web, native, 2D, 3D, games, projection and video compositing. Use for optical, graphic, material, procedural, simulated and invisible effects. Standalone effect artwork fills its frame without presentation chrome. Choose a production tool from the requested deliverable and available stack, keep editable source, and verify actual time and media output."
+description: "Create, adapt, repair and review visual effects across native, 2D, 3D, games, web, projection and video compositing. Use for optical, graphic, material, procedural, simulated and invisible effects, including first-arrival masks, particle trails, wakes, weather and C++20 effects driven by contact in Godot or a browser. Standalone effect artwork fills its frame without presentation chrome. Choose a production tool from the requested deliverable and available stack, keep editable source, and verify actual time and media output."
 license: MIT
 metadata:
   author: novnski
-  version: "0.15.1"
+  version: "0.16.0"
 ---
 
 # Make VFX
@@ -15,11 +15,14 @@ Name the cause, visible change and receiver. Respect supplied plates, references
 
 For a focused repair or a supporting role use the lead's existing study. Open only the route for the decision at hand. Read shared craft material once. For general effect decisions see `references/shared.md`.
 
-- For website, app, shader, canvas, SVG or native effects use `references/screen.md`. For live implementation see `references/web-toolbox.md` and use `shader-surfaces`, `fluid-motion` or `render-passes` where needed.
+- For an interactive effect in a native app, game or website see `references/screen.md`. For a browser deliverable read `references/web-toolbox.md`.
+- When installed, `real-time-rendering` covers shaders, passes and history, `world-dynamics` supplies fields, water and weather, and `make-animation` covers sprite pools and atlas playback.
 - For drawn, vector, pixel, game, type or 2D effects use `references/graphic.md`. For an open 2D showcase use `references/graphic-exploration.md`. For a nonliteral optical or material field use `references/graphic-field.md`. In that open exploration, make three distinct moving studies. Reject repeated composition, plates or disappearance tricks. Use independent blind selection when available and authorized. Otherwise compare observed motion yourself and state that limit. Honor an explicit style.
 - For simulation, procedural geometry and spatial work use `references/spatial.md`. For tracking, repair, mattes and plates use `references/compositing.md`. For projection, installations or AR add `references/live.md`.
 
-When directing a featured piece, film, launch, game moment or open brief, read `references/showpiece.md` and `references/production-proof.md` before production. Use `references/phenomena.md` for material or abstract events. For a burn, crossing, disintegration or reveal that changes the receiver use `references/event-depth.md`.
+When directing a featured piece, film, launch, game moment or open brief, read `references/showpiece.md` and `references/production-proof.md` before production. Use `references/phenomena.md` for material or abstract events. For a burn, crossing, disintegration or reveal that changes the receiver use [Event depth](references/event-depth.md). Use `scripts/effects.hpp` to sample a travelling edge and the mark it leaves.
+
+Keep a requested editor, renderer or installed game stack. For reusable runtime effects start with pure C++20 response math and a Godot C++ GDExtension host. A browser can bind the same values through Wasm and TypeScript. Use `portable-3d` when available for the shared runtime boundary. Leave input, collision, rendering, sound and resource lifetime with the host.
 
 ## Inspect the cause
 
@@ -35,4 +38,4 @@ Use `references/production-tools.md` when choosing tools or preparing the editab
 
 Before delivery follow `references/finish.md`. Operate the result, reopen the source where relevant and watch the actual decoded file. Use `scripts/inspect_motion.py` to locate suspect timing and `--crop` to track a small edge at native size. For a substantial 3D effect review the first complete composite as a draft. If tweaking the emitter leaves the water still at impact, revisit the receiver. Recheck the whole shot after correcting the strongest mismatch. Report exactly what was verified.
 
-For a shoreline effect use the host's signed water distance and depth. With Three.js see [DepthTexture](https://threejs.org/docs/pages/DepthTexture.html). Attach it to the opaque target, reconstruct both surfaces into the same view space and suppress foam behind foreground rocks. Check a mirrored view and an exposed dry edge. Without readable depth use authored contact geometry registered to the final shore.
+For shoreline foam use the host's signed water distance and depth. Compare the water surface and opaque scene in the same view space and suppress foam behind foreground rocks. In a Three.js host see [DepthTexture](https://threejs.org/docs/pages/DepthTexture.html). Attach it to the opaque target. Check a mirrored view and an exposed dry edge. Without readable depth use authored contact geometry registered to the final shore.

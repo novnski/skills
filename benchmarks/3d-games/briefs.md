@@ -36,7 +36,7 @@ Referenced briefs
 
 ## Do pose and support agree?
 
-[character-motion](../../skills/character-motion/SKILL.md) · Use one original performer. Preserve the planted foot through a change of treatment and record the contact on a moving support from a second view. Check the bind independently with Make Characters.
+[make-characters · motion](../../skills/make-characters/references/character-motion.md) · Use one original performer. Preserve the planted foot through a change of treatment and record the contact on a moving support from a second view. Check the bind independently with Make Characters.
 
 Referenced briefs
 

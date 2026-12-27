@@ -6,7 +6,7 @@ Decide which visual properties carry the shot. A wet coat, a luminous paper scre
 
 Study a moving light on a fixed subject, then a moving camera under fixed lighting. Check the closest view, silhouette, grazing edge and contact. Separate shape, pigment, coating and reflected surroundings. A normal map changes shading while true relief can change the outline. Keep color data and numerical maps distinct. Verify texture attachment, filtering, seams and reflection space.
 
-For layered materials, displacement, animated texture or shader debugging, use `shader-surfaces` when installed. Isolate position, normal, mask and lighting before tuning the finish. Keep procedural motion tied to a stable time origin and seed.
+For layered materials, displacement, animated texture or shader debugging, see the shader surfaces guide in `real-time-rendering` when installed. Isolate position, normal, mask and lighting before tuning the finish. Keep procedural motion tied to a stable time origin and seed.
 
 ## Stage the light
 
@@ -24,4 +24,4 @@ Match depth of field, shutter, distortion, exposure, black level and grain to a 
 
 Consult [Filament’s material model](https://google.github.io/filament/main/filament.html), [Blender Principled BSDF](https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html), [texture sampling](https://pbr-book.org/4ed/Textures_and_Materials/Texture_Sampling_and_Antialiasing), [Three.js color management](https://threejs.org/manual/pages/color-management.html), [Godot 2D lighting](https://docs.godotengine.org/en/stable/tutorials/2d/2d_lights_and_shadows.html) and [OpenEXR channel conventions](https://openexr.com/en/latest/TechnicalIntroduction.html). Check version-specific defaults in the destination.
 
-For a real-time composite use `render-passes` for buffer, alpha and history diagnostics. Keep input and output transforms explicit. Compare the contribution of each pass at the same time and exposure. Check the first frame after a cut or resize.
+For a real-time composite use the render passes guide in `real-time-rendering` for buffer, alpha and history diagnostics when available. Keep input and output transforms explicit. Compare the contribution of each pass at the same time and exposure. Check the first frame after a cut or resize.

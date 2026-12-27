@@ -1,4 +1,0 @@
-interface:
-  display_name: "Geological Modeling"
-  short_description: "Build fractured cliffs, overhangs and grounded rockfall"
-  default_prompt: "Use $geological-modeling to turn this smooth valley wall into weathered cliffs with real undercuts and fallen rock, then check the result from both camera positions."

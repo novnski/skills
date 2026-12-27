@@ -1,10 +1,10 @@
 ---
 name: make-sound
-description: "Design or repair interactive audio, instruments, interface sounds, Foley, ambience and film mixes. Use for sourcing or generating audio clips, cue timing, audibility, voice lifetimes, mute, stems, sync, downmix or preserving an approved picture through an audio change."
+description: "Design or repair interactive audio, spatial sound, instruments, interface feedback, Foley, ambience and film mixes. Use for sourcing or generating clips, portable C++20 cue timing and attenuation, voice lifetimes, mute, audibility, stems, sync, downmix or preserving an approved picture through an audio change."
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # Make Sound
@@ -19,7 +19,8 @@ Respect requests for supplied recordings, local synthesis or a particular provid
 
 ## Build for the medium
 
-- **Interactive.** Read `references/interaction.md` for instruments, voice lifetimes, accessible feedback, mute and interrupted input. Copy the relevant parts of `scripts/audio.mjs` for a Web Audio voice bank and an opt-in bus recorder. Review the resulting trace against an independent cue sheet with `scripts/cues.mjs`.
+- **Interactive and spatial.** For reusable cue logic start with [the native example](references/native.md) and `scripts/audio.hpp`. Use the C++20 helper for timed events, listener-relative gain, voice traces and quiet or muted intervals. The host owns the audio clock, mixer, voice allocation, cancellation, playback and device. Keep an existing project on its chosen stack.
+- **Instruments and feedback.** Read [the interaction guide](references/interaction.md) for accessible feedback, repeated input, release, mute and interruption. For a browser host, `scripts/audio.mjs` supplies a Web Audio voice bank and an opt-in bus probe. Compare the trace with an independent cue sheet using `scripts/cues.mjs`. A suspended or disconnected tap leaves silence unverified even if it reports zero.
 - **Film and Foley.** Read `references/mix.md` for cue spotting, editing, stems and delivery. Use `scripts/mix.py` to measure PCM levels, channel balance, downmix, onset and silence. FFmpeg and ffprobe are optional for other formats and an approved-picture check.
 
 Use the host engine, timeline or DAW. Keep time units, source permissions, gain staging and the intended release explicit. Use original synthesis or authorized recordings. A generated substitute must be identified. Do not record the microphone, change system volume or use a paid provider without permission.

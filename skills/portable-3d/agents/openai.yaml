@@ -1,0 +1,4 @@
+interface:
+  display_name: "Portable 3D"
+  short_description: "Build a portable C++ 3D core and verify host adapters"
+  default_prompt: "Use $portable-3d to separate an interactive asset into a C++ core and host adapters, then replay it in the requested targets."

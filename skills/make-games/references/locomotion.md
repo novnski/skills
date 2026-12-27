@@ -10,11 +10,13 @@ Inspect world axes, units, actual body and capsule dimensions, floor queries, st
 
 Determine the authored speed from the travel between matching plants divided by elapsed seconds. Drive the blend from accepted travel relative to the support. Log this separately from requested input and absolute world speed. A stationary passenger on a lift should keep a standing pose. A blocked runner should decelerate even with the stick held forward.
 
+For first-person timing use [support-relative footfalls](footfalls.md) after the host resolves a tick. For a visible hand or foot verify [absolute seating as well as slip](evidence.md#check-the-intended-seat).
+
 ## Keep traversal decisions in the game
 
 Classify the obstacle from actual collision queries. Validate the approach, top, reachable contact points, landing area, slope, headroom and swept body clearance before committing. Reject a blocked or unreachable destination. Revalidate moving supports, store anchors in receiver coordinates and handle a disappearing platform. Hand back to the normal movement owner without adding root travel twice.
 
-For a working rig that skates, loses a grip or changes limb length during a blend, use `character-motion` when installed. Otherwise map the two rest poses and chains, match gait phase and stride to accepted motion, then check each planted point in its supporting surface's coordinates from first contact through release. For a reference fit reserve a second view. In Unreal separate chain retargeting, pose adjustment and target-specific root warping. None replaces the game's clearance test.
+For a working rig that skates, loses a grip or changes limb length during a blend, use `make-characters` when installed. Otherwise map the two rest poses and chains, match gait phase and stride to accepted motion, then check each planted point in its supporting surface's coordinates from first contact through release. For a reference fit reserve a second view. In Unreal separate chain retargeting, pose adjustment and target-specific root warping. None replaces the game's clearance test.
 
 ## The short course
 

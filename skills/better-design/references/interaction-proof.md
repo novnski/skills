@@ -40,6 +40,8 @@ Use `node scripts/interaction.mjs trace.json plan.json [baseline.json]`. A node 
 
 For native adapters supply the same clock, scope and unit, an ordered `interaction.events` array of `{t,type,target,pointer}` records and a matching `interaction.frames` array with `t` and the facts under test. Each tracked node needs one frame per sample. Use actual platform touch and geometry observations. Keep the SDK, device scale and OS with the evidence. Mark an unobservable fact unavailable. Never infer native behavior from browser emulation. For saved records with known order but no timing, use `interaction.clock` set to `"sequence"` and give each `t` its logical observation index. This reports `firstFailureIndex` and skips cadence measurements. Do not supply a timing baseline for an untimed record.
 
+The `gesture` check expects `pointerdown` on the target, an integer pointer ID and a matching `pointerup` or `pointercancel`. Map only observed pointer events to those names. For keyboard and controller input, use `events` with the actual host event names and check the resulting focus and state. Compare one viewport and coordinate unit per run.
+
 ## Motion cost
 
 Record the same input sequence, viewport, device, content and sampling window with and without the effect. Use the same scope for this pair. Compare median and p95 frame intervals to the observed reference cadence. A slow baseline may already be overloaded. Frame sampling adds overhead and cannot measure presentation latency on a physical display. Use a platform trace to locate main-thread work, long paints, overdraw or GPU waits. Treat a renderer rehearsing in software as evidence of behavior only.

@@ -4,7 +4,7 @@ Use this when the deliverable itself is interactive artwork or the existing proj
 
 ## Choose a renderer for the action
 
-Keep the host stack. For a crowd or burst, group images by sampling needs. Keep static frame data separate from changing transforms. Recycle expired slots without changing translucent draw order. Derive filter bounds from silhouette and travel during exposure. Use `sprite-scenes` for a bounded pool, replay seed and trail bounds. Inspect the same strike with filters disabled.
+Keep the host stack. For a crowd or burst, group images by sampling needs. Keep static frame data separate from changing transforms. Recycle expired slots without changing translucent draw order. Derive filter bounds from silhouette and travel during exposure. See [Sprite Scenes](sprite-scenes.md) for a bounded pool, replay seed and trail bounds. Inspect the same strike with filters disabled.
 
 For camera travel and occlusion, frame the extreme poses and project the focal point through the actual camera. Use `interactive-3d` for perspective fitting, viewport-relative picking and idle scheduling. Let one frame hook own the camera. Suspend orbit damping during a directed move, transfer the current pose and target on interruption, and verify that the first user movement continues from the visible pose.
 

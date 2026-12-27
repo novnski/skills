@@ -10,6 +10,28 @@ For a fingertip burn through a photograph, record the ignition path on the actua
 
 For an abstract spatial conversion, establish at least two independent depth relationships before the front. Let it cross geometry or volume boundaries with delays, changing occlusion, light, shadow, material or parallax beyond one hero object. Test a camera that crosses the active material and reveals a new scale or space; test a still camera to make sure the change exists in the scene rather than only in the lens move. Use a depth, object-ID or layer pass to check which surface is actually in front as the event travels. A field of marks that merely fills more of the frame can look busy while the original spatial relationship stays intact.
 
+## Sample the passage and the aftermark
+
+For an analytic reveal use [effects.hpp](../scripts/effects.hpp). Supply the actual path distance in metres along the receiver, start time in seconds and a positive speed in metres per second. `arrival_at` assumes constant speed. Use a recorded arrival from the solver for a changing front. In either case keep the earliest valid arrival per region and source run. A miss stays untouched. Clear that history on a new run, or restore the matching snapshot for a seek.
+
+`sample(arrival, now, passage, settle)` returns three independent masks. The opening eases from zero to one over the passage. The edge peaks halfway, then disappears. Residue builds after passage and persists. Use positive durations in seconds. An empty optional signals invalid data. These masks describe a stylized response. The host chooses how they change geometry, occlusion, light and color.
+
+Set `out=$(mktemp -d)` and save this as `$out/front.cpp`. From the skill directory run `c++ -std=c++20 -I . "$out/front.cpp" -o "$out/front" && "$out/front"`. The front covers 0.5 m in 0.125 s. Sampling another 0.125 s later catches a half-open region at peak edge strength with no residue yet.
+
+```cpp
+#include "scripts/effects.hpp"
+#include <cstdio>
+
+int main() {
+    namespace fx = creative::effects;
+    const auto t = fx::arrival_at(0, .5, 4);
+    if (!t) return 1;
+    const auto masks = fx::sample(*t, .25, .25, .125);
+    if (!masks) return 2;
+    std::printf("%.1f %.1f %.1f\n", masks->opening, masks->edge, masks->residue);
+}
+```
+
 ## Inspect the causal joins
 
 At the moment before contact, during propagation, just after passage and at the ending, save the base/carrier, the active event, the receiving response and the final image when those passes exist. Use `scripts/compare_layers.py` for a private review if separate passes help. Ask where the carrier went, what changed on the receiver, and what remains when the bright front is hidden. Check the front's direction and speed against surface scale and input. For interaction, use a real hit on the visible surface, reject empty-space clicks unless space itself is a receiver, and let gesture location or speed affect the response where meaningful. Verify a second input after the first settles.

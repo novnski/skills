@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make Animation"
+  short_description: "Direct clips, films, interactive motion and sprite scenes"
+  default_prompt: "Use $make-animation to stage a readable 2D sprite scene with reproducible motion, inspect its busiest frame and verify playback through the ending."

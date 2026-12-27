@@ -27,7 +27,7 @@ Start from a component or shader in the [Community source](https://github.com/Me
 
 ## Keep effects attached to the interface
 
-Choose the real element someone will follow. Measure its bounds in the old and new states once layout settles. For an image plane, match the content box, source crop and focal point first. Compare a fixed landmark before enabling distortion. Use `shader-surfaces` for the matching shader and input mapping. For a selectable model use `interactive-3d` to fit the moving bounds and raycast in the visible area. Keep one renderer. Leave semantic content and controls operable while the visual moves. Transfer visibility only after the replacement paints. Recheck registration during a fast reverse, after font load and on resize.
+Choose the real element someone will follow. Measure its bounds in the old and new states once layout settles. For an image plane, match the content box, source crop and focal point first. Compare a fixed landmark before enabling distortion. Use `real-time-rendering` for the matching shader and input mapping. For a selectable model use `interactive-3d` to fit the moving bounds and raycast in the visible area. Keep one renderer. Leave semantic content and controls operable while the visual moves. Transfer visibility only after the replacement paints. Recheck registration during a fast reverse, after font load and on resize.
 
 Try a hard case early. Can someone still hit the pictured control, read the changing value and recover on a narrow screen? Check the play position and a point between controls. Test the same action with the effect unavailable. If a treatment fails only because of its crop, focus order or timing, try to fix that before discarding the direction.
 

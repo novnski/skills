@@ -10,9 +10,9 @@ For each project we inspected a pinned tree, its documentation and selected impl
 | --- | --- | --- |
 | Make changes to a native scene | [Make 3D](../../skills/make-3d/references/hosts.md) | Edited copy, actual view and evaluated object report |
 | Recover an object, room or camera | [Reconstruct 3D](../../skills/reconstruct-3d/SKILL.md) | Source observations, inferred regions, cameras and geometry or splats |
-| Place an area with terrain or procedural layers | [Geospatial Worlds](../../skills/geospatial-worlds/SKILL.md) | Reference frame, control points, layers, origins and repeatable tile build |
+| Place an area with terrain or procedural layers | [Geospatial Worlds](../../skills/natural-environments/references/geospatial-worlds.md) | Reference frame, control points, layers, origins and repeatable tile build |
 | Publish a viewer or game | [Interactive 3D](../../skills/interactive-3d/references/delivery.md) or [Make Games](../../skills/make-games/references/integration.md) | An actual interaction and repeatable return path |
-| Give a character a performance | [Make Characters](../../skills/make-characters/references/rig.md) then [Character Motion](../../skills/character-motion/references/retarget.md) | A working bind, mapped action and measured contacts |
+| Give a character a performance | [Make Characters](../../skills/make-characters/references/rig.md) then [Character Motion](../../skills/make-characters/references/retarget.md) | A working bind, mapped action and measured contacts |
 
 ### How to read compatibility
 
@@ -54,7 +54,7 @@ The collection spans code-authored scenes, scrolling film, cursor-driven illustr
 
 A coarse layout drives later terrain detail and population. Visibility and distance select where to spend detail. This can save considerable geometry for a planned camera while leaving gaps when a player turns around. Freeze the seed and configuration, compare a second camera outside the original plan and verify the nearest seam before a large generation.
 
-**Decision.** The Python package pins Python 3.11 and bpy 4.2.0. Keep it isolated from a 5.3 host. The documented full-scene exchange is USDC, with limited animation assurances. Reopen a patch and compare shader bakes, instance expansion and support. For a native implementation use masked sampling, a border halo and stable cell seeds in [Geospatial Worlds](../../skills/geospatial-worlds/references/population.md).
+**Decision.** The Python package pins Python 3.11 and bpy 4.2.0. Keep it isolated from a 5.3 host. The documented full-scene exchange is USDC, with limited animation assurances. Reopen a patch and compare shader bakes, instance expansion and support. For a native implementation use masked sampling, a border halo and stable cell seeds in [Geospatial Worlds](../../skills/natural-environments/references/population.md).
 
 ### 5. Blosm
 
@@ -62,7 +62,7 @@ A coarse layout drives later terrain detail and population. Visibility and dista
 
 The default branch describes editions. The release branch contains the code. Its extension expects an existing data directory, even with a local extract. Filtering can keep whole intersecting features. Empty extents, missing relation members, terrain coverage and origin changes deserve separate checks. Features outside the terrain can be skipped. An unexpectedly small import can therefore be a data alignment problem.
 
-**Decision.** Use a verified extension for complex OSM relations or tile imports. The [local map helper](../../skills/geospatial-worlds/scripts/local_map.py) accepts an explicit small GeoJSON subset. It uses ENU instead of Blosm's transverse Mercator calculation. Compare known geodetic control points before combining layers. Retain attribution and distinguish public map data, paid add-on features and imagery rights.
+**Decision.** Use a verified extension for complex OSM relations or tile imports. The [local map helper](../../skills/natural-environments/scripts/local_map.py) accepts an explicit small GeoJSON subset. It uses ENU instead of Blosm's transverse Mercator calculation. Compare known geodetic control points before combining layers. Retain attribution and distinguish public map data, paid add-on features and imagery rights.
 
 ### 6. Three Geospatial
 
@@ -70,7 +70,7 @@ The default branch describes editions. The release branch contains the code. Its
 
 The globe uses Earth-fixed metres. The ellipsoid surface normal establishes up. An east vector derived from the equatorial projection becomes ill-conditioned at a pole, so define a meridian explicitly there. A small local authoring scene can use a tangent frame while the atmosphere receives an Earth-fixed position and time. The sky and the light illuminating a mesh must share the same basis.
 
-**Decision.** Keep the [frame transform](../../skills/geospatial-worlds/references/atmosphere.md) with the scene. Choose the post-process lighting path or conventional scene lights deliberately. Check cloud shadows against a static landmark and reset temporal history when changing origins. Export sun direction and exposure references for Blender or Angelo. Recreate the atmosphere in the destination.
+**Decision.** Keep the [frame transform](../../skills/natural-environments/references/atmosphere.md) with the scene. Choose the post-process lighting path or conventional scene lights deliberately. Check cloud shadows against a static landmark and reset temporal history when changing origins. Export sun direction and exposure references for Blender or Angelo. Recreate the atmosphere in the destination.
 
 ### 7. HunyuanWorld 1.0
 

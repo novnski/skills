@@ -4,6 +4,8 @@ Start with the project's renderer. A directed sky over a short route may need on
 
 ## Follow one event
 
+For a world with a weather field, sample its wind, precipitation and extinction at the same world positions and seconds as the scene. The optional `world-dynamics` weather sample supplies `extinction_per_m`. Use it directly for each clipped interval in the [optics comparison](optics.md). The renderer determines lighting along that path. Avoid deriving a second fog term from rain when the coefficient already includes it. Shelter can stop deposition without clearing the air.
+
 Choose a viewpoint with a lit wall, a soft shadow, something glossy, a distant ridge and a sheltered patch. Lock the eye, clock, exposure, jitter sequence and input for comparisons. Capture a second view from the far side. Run the actual route again with adaptation and normal time restored.
 
 1. **Establish clear air.** Name the owner of direct sun, diffuse sky, reflected environment and aerial perspective. Change the sun angle. Follow the shadow of a vertical marker, the bright lobe on a sphere and the sky in water. A fixed noon shadow can be baked into a lightmap. Keep the changing contribution out of that bake. For a geographic scene preserve north, time zone, world scale and the common origin across camera rebases.

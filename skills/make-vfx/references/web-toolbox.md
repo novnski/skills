@@ -4,11 +4,11 @@ Name the event, the affected surface and the visible consequence. Start with the
 
 ## Decide which data needs to change
 
-- **A surface changes now.** Use `shader-surfaces`. Establish undistorted registration, derive a height or mask from the input, then change a single property such as sampling position or reflected light. Keep the mask visible as a diagnostic view. Derive normals from the displaced surface when light should move with it.
-- **The response persists.** Use `fluid-motion`. Inject velocity and density in field coordinates, solve pressure, then advect the visible quantity. Inspect velocity before tuning color. Feed the resulting dye into opacity or sample neighboring cells to drive a distortion. A still finger should not accumulate unbounded force.
-- **Separate objects carry the response.** Use `sprite-scenes`. Spawn from the actual source, preserve overlap order and bound travel through the shutter interval. To carry sprites in a flow, sample velocity at their positions, convert cells per second to scene units, then integrate on the same tick as the field.
+- **A surface changes now.** See shader surfaces in `real-time-rendering`. Establish undistorted registration, derive a height or mask from the input, then change a single property such as sampling position or reflected light. Keep the mask visible as a diagnostic view. Derive normals from the displaced surface when light should move with it.
+- **The response persists.** See fluid motion in `world-dynamics`. Inject velocity and density in field coordinates, solve pressure, then advect the visible quantity. Inspect velocity before tuning color. Feed the resulting dye into opacity or sample neighboring cells to drive a distortion. A still finger should not accumulate unbounded force.
+- **Separate objects carry the response.** See sprite scenes in `make-animation`. Spawn from the actual source, preserve overlap order and bound travel through the shutter interval. To carry sprites in a flow, sample velocity at their positions, convert cells per second to scene units, then integrate on the same tick as the field.
 - **The subject moves in depth.** Use `interactive-3d`. Resolve hits through the camera that drew the frame. Anchor the effect to the hit in object space. Project the same point again after motion and verify that an intervening surface hides it.
-- **The effect depends on the completed frame.** Use `render-passes`. Keep the scene color intact. Extract the contributing pixels, filter them on distinct targets and recombine once. Bypass the whole dependent group together. Verify that the final output transform happens exactly once.
+- **The effect depends on the completed frame.** See render passes in `real-time-rendering`. Keep the scene color intact. Extract the contributing pixels, filter them on distinct targets and recombine once. Bypass the whole dependent group together. Verify that the final output transform happens exactly once.
 
 ## Connect the layers
 

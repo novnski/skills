@@ -39,6 +39,14 @@ From the installed package run `node scripts/trace.mjs plan.json run.json` with 
 
 Exit 0 means the supplied checks passed. Exit 1 means a recorded mismatch. Exit 2 means invalid or insufficient input. A null report section means it was omitted. The helper checks no video, provenance, landing geometry, latency or claims about hardware. Pair it with actual trajectory, collision and visual evidence.
 
+## Check the intended seat
+
+The route script measures drift and signed gap only. A hand held at `[0.006, 0, 0]` m for ticks 1 through 3 shows zero slip and zero gap even though it misses the intended grip by 6 mm. A 5 mm placement budget must fail.
+
+Center the support frame on the intended seat at each tick. Observe an independent marker on the hand or foot, then enforce `maxOffsetM` separately in the host against the largest `hypot(u,v)` over the inclusive window. Record the peak tick as well as slip and signed gap. Reject missing or non-finite observations. Require every applicable limit for acceptance. Keep this check separate from the strict `trace.mjs` plan, which rejects extra fields including `maxOffsetM`.
+
+If `make-characters` is installed, its optional C++20 `scripts/contacts.hpp` supplies `creative::contacts::observe` and `measure`. Pass a rigid seat, a world-space marker and a window with first tick, last tick, maximum slip, maximum planar offset and maximum absolute gap in metres. Check for a result before reading `passed()`. Inspect the actual grab, interruption and release in the host too.
+
 ## Report the decision
 
 For each changed setting list the baseline, candidate, delta, measured conditions and the frame or input that made the decision. Include the weakest transition. Keep technical pass/fail, subjective preference and independent judgments separate. If comparing approaches, hold everything else fixed, preserve first attempts and report revisions separately. Do not infer reviewer independence, human testing or production readiness from an automated run.

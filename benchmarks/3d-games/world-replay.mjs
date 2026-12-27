@@ -24,7 +24,7 @@ function run(name, script, args, load = null, rejection = null) {
     assert(!existsSync(file(args.at(-1))), "Rejected input produced a scene");
   }
 }
-const mapTool = "geospatial-worlds/scripts/local_map.py";
+const mapTool = "natural-environments/scripts/local_map.py";
 const poseTool = "reconstruct-3d/scripts/cameras.py";
 const audit = "make-3d/scripts/scene_report.py";
 const feature = (id, type, coordinates, properties={}) => ({

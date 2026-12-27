@@ -10,7 +10,7 @@ For performance distinguish process start to first **useful content**, input to 
 
 A PTY may position individual words with cursor escapes. Wait for decoded cells or a validated final marker plus frame completion. Drain output through exit to avoid timing a blocked writer. Compare shell flags again after reading a normal line if the OS marks input pending.
 
-For a terminal scene with many moving marks, keep simulation positions in continuous units and convert to cells only for drawing. If available, adapt the bounded pool and deterministic replay in `sprite-scenes`. Pick the visible mark per cell by depth and stable draw order, compare against the previous cell buffer, then clear vacated cells in the same write. Recompute projection on resize without resetting simulation state. Keep the text renderer and input loop in charge.
+For a terminal scene with many moving marks, keep simulation positions in continuous units and convert to cells only for drawing. If available, adapt the bounded sprite pool and deterministic replay in `make-animation`. Pick the visible mark per cell by depth and stable draw order, compare against the previous cell buffer, then clear vacated cells in the same write. Recompute projection on resize without resetting simulation state. Keep the text renderer and input loop in charge.
 
 ## Keep a moving target recognizable
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "World Dynamics"
+  short_description: "Build weather, cloth, water and fluid motion"
+  default_prompt: "Use $world-dynamics to reproduce this motion, trace its cause through the affected surfaces and check the load, release and recovery in a repeatable replay."

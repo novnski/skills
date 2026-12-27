@@ -1,10 +1,10 @@
 ---
 name: creative-director
-description: "Choose an art direction, compare concepts or coordinate creative skills for a deliverable. Use for mixed work across design, controls, icons, data graphics, terminal interfaces, sound, animation, 3D art, reconstruction, geographic worlds, character creation and motion, games, real-time rendering, shaders and compositing. Includes planning critique and revision across a complete 3D production. A focused task can go directly to its specialist."
+description: "Choose an art direction, compare concepts or coordinate creative skills for a deliverable. Use for mixed work across design, controls, icons, data graphics, terminal interfaces, sound, animation, 3D art, portable C++ libraries, reconstruction, geographic worlds, weather and physical motion, character creation and motion, games, real-time rendering, shaders and compositing. Includes planning critique and revision across a complete 3D production. A focused task can go directly to its specialist."
 license: MIT
 metadata:
   author: novnski
-  version: "0.11.0"
+  version: "0.12.0"
 ---
 
 # Creative Director
@@ -13,37 +13,31 @@ Start with the audience, medium, intended outcome and defining constraint. Keep 
 
 For a new dependency, demo, reference repository or asset library use [resource selection](references/resource-selection.md). Choose by host and failure mode. Validate a small integration before changing the production stack.
 
+For portable interactive 3D, keep reusable calculations in engine-independent C++20 when implementation is open. The host owns scene objects, input, physics, sound and rendering. Godot through GDExtension is the first native integration to try. A browser can use the same implementation through WebAssembly and TypeScript. Preserve working studios, authoring workflows and explicit platform choices. For migration decisions, including former skill names, consult [the portability guide](references/portability.md).
+
 ## Choose a lead
 
 For direction alone, own the decision here. Otherwise choose the row that describes what the user wants delivered or fixed. Any specialist can lead. Honor explicit skill requests. Read the selected entry first. Open its deeper material when you reach that decision. A focused repair goes straight to the relevant method.
 
 | Lead skill | Choose it for | Verify in the result |
 | --- | --- | --- |
-| `better-design` | A website, app, dashboard or user journey | Complete the main action and return on a constrained screen |
-| `component-systems` | A reusable control, interaction state or theme contract | Switch states in two parents and check focus and selection |
-| `icon-systems` | A missing glyph, icon family or export mismatch | Compare neighbors at shipping sizes and operate the command |
-| `data-graphics` | Charts, reports or interactive data views | Trace values, units and identity through filters and export |
+| `portable-3d` | A reusable C++20 runtime, asset contract, GDExtension, Wasm API or multi-engine migration | Apply the same input and read the same moving landmark in each actual host, then release and reload |
+| `make-3d` | An editable prop, environment, procedural geometry, still, offline lighting study or general asset exchange | Inspect a second angle, edit a parameter and reopen the source or target import |
+| `reconstruct-3d` | Recover an object, camera rig, scan or splat scene from photographs or depth | Check independent observations and separate measured features from inferred geometry |
+| `natural-environments` | Geography, geological structure, terrain, ecological placement, settlements, shorelines and aligned skies | Verify a known distance, formation or drainage from a second angle and cross a cell seam |
+| `world-dynamics` | Shared wind and rain, drying, fabric, water, wake or retained flow | Compare an exposed and a protected point, reverse the load and replay the release |
+| `material-realism` | Construction, substance, cut faces, weathering, optical response or physical weight | Compare surfaces under one moving light and inspect a cut |
+| `make-characters` | A body, deform rig, wardrobe, hair, retarget, planted step or grip | Check the bent mesh after import and measure support through release and recovery |
+| `make-games` | A playable game, first-person walkthrough, controller, interaction or navigation | Play with real input, interrupt and return through the difficult state |
+| `interactive-3d` | Camera fit, object inspection, orbit handoff or picking | Select the same part after camera motion and resize |
+| `real-time-rendering` | Live lighting, reflected visibility, surface shaders, render passes, output or frame cost | Isolate a contribution, bypass a pass and replay the most revealing change |
+| `make-animation` | Performance, camera motion, sprite or atlas timing, edit or film | Inspect critical poses, peak overlap, cue timing and ending |
+| `make-vfx` | An effect, shot integration, field visualization or repair | Compare the source, isolated effect and receiver in motion |
 | `make-sound` | Interactive audio, Foley, cue timing or a mix | Check onset, response, release, silence and the delivered sound |
+| `better-design` | A website, app, dashboard or user journey | Complete the main action and return on a constrained screen |
+| `component-systems` | Reusable controls, icons, themes or state semantics | Test glyphs at shipping sizes and operate focus, selection and activation |
+| `data-graphics` | Charts, reports or interactive data views | Trace values, units and identity through filters and export |
 | `make-tui` | A terminal app, CLI or text interface | Resize, interrupt and check shell and redirected output |
-| `make-animation` | A performance, camera move, transition, edit or film | Inspect the critical pose, timing, sound cues and ending |
-| `reconstruct-3d` | Recover a 3D object, scan, camera rig or splat scene from photographs or depth | Check independent observations and separate measured features from inferred geometry |
-| `geospatial-worlds` | A georeferenced site, terrain data, procedural population system or sky alignment | Verify the origin, distances, elevation and a crossing between cells |
-| `geological-modeling` | Cliff geometry, overhangs, rock scans, fractured outcrops or rockfall | Inspect the underside in clay, matched scar and deposit, then traverse the finished wall |
-| `natural-environments` | Landscape formation, ecological placement, settlements, erosion or water meeting land | Hide the hero and inspect a connected ridge, drainage route and shoreline from a second angle |
-| `make-3d` | An editable prop, environment, still, offline lighting study or general asset exchange | Inspect a second angle and reopen the source or target import |
-| `material-realism` | Choose construction, substance, optical response, weight, cut faces and wear | Compare at the same exposure under a moving light and inspect the interior of a cut |
-| `cloth-dynamics` | Fit, drape, wind response, pressure, seams or contact in a garment, sail or drape | Track attachments, folds and clearance through a load reversal and release |
-| `make-characters` | A 3D character asset, body, weights, expression, clothing, groom or skeletal export | Check deformation and animated expression in a fresh import |
-| `character-motion` | A clip fit, skeletal retarget, planted step, grip or prop transfer on a rig | Check support through the worst frame, release and recovery |
-| `make-games` | A playable game, level, controller, collision or complete player journey | Play a choice, failure, recovery and replay on the target build |
-| `photoreal-walkthroughs` | A lifelike place explored on foot, from references to the finished first-person route | Inspect a shaded receiver up close, follow a reflection sideways and walk back through the opening |
-| `real-time-rendering` | A live renderer, light transport, reflected visibility, dynamic shadows or frame cost | Isolate one contribution at fixed exposure and replay a difficult boundary |
-| `interactive-3d` | A live 3D viewer, camera fit or picking problem | Select the same part after camera motion and resize |
-| `sprite-scenes` | Independent 2D elements, atlas motion, trails or bursts | Replay peak overlap and check ordering, pivots and clipping |
-| `make-vfx` | A visual phenomenon, shot integration or repair | Compare the source, isolated effect and receiver in motion |
-| `shader-surfaces` | A material, fragment shader or image-bound effect | Check registration and response under changing input or light |
-| `fluid-motion` | A persistent wake, dye or velocity field | Reverse the gesture and inspect transport, decay and recovery |
-| `render-passes` | Post-processing, render targets, alpha or color output | Bypass each pass and check the final transform and edges |
 
 For mixed work read `references/coordination.md`. Add a specialist when you can name the decision it will change. Open only the relevant guidance. If a skill is missing, use the host's tools and the applicable checks above. State any material limit. Never route back to Creative Director.
 

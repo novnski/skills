@@ -1,10 +1,10 @@
 ---
 name: make-animation
-description: "Create, direct, edit or review animation for interfaces, games, drawn work, stop motion, 3D scenes, motion graphics, code-rendered films and documentary explainers. Use for first-person films, staging, camera, timing, playback and finding single-frame flashes or flicker. For retargeting or grip contacts on a rig use character-motion. For a visual phenomenon use an effects workflow."
+description: "Create, direct, edit or review animation for interfaces, games, drawn work, stop motion, 3D scenes, motion graphics, code-rendered films and documentary explainers. Use for first-person films, staging, camera, timing, playback and finding single-frame flashes or flicker. Also use for sprite scenes with many moving 2D elements, trimmed atlas animation, particle pools, motion trails, clipped filters, reproducible C++20 playback and clip timing in Godot or web hosts. For retargeting or grip contacts on a rig use make-characters. For a visual phenomenon use make-vfx."
 license: MIT
 metadata:
   author: novnski
-  version: "0.15.3"
+  version: "0.16.0"
 ---
 
 # Make Animation
@@ -17,14 +17,19 @@ A standalone piece fills its frame or viewport with the artwork. Keep host chrom
 
 When supporting another lead, use the existing direction and open only the guide for the unresolved motion problem. Keep one clock, coordinate system, camera relationship and color interpretation. Read shared craft material once. Use `references/core.md` for general staging and timing decisions.
 
+- For sprite scenes, atlas animation, batching, stable draw order or clipped trails read [Sprite Scenes](references/sprite-scenes.md). For moving sources, parallax, slot reuse, atlas gutters or measured pivot drift see `references/emission.md`. Use `scripts/sprites.hpp` for a bounded C++20 pool or `scripts/sprites.mjs` and `scripts/atlas.mjs` for a JavaScript host.
 - Input, scroll, transitions, native or game behavior and interruption use `references/interactive.md`. For browser implementation see `references/production-web.md`. For filmed references, poster handoffs, seeking and frame sequences use `references/web-media.md`.
 - Pose language, exposures, drawing, vector, puppet, stop motion or 2.5D use `references/drawn.md`. Preserve editable layers and distinguish physical capture from imitation.
-- A 3D scene or engine clip uses `references/spatial.md`. For Blender, Angelo and MoonRay handoffs read `references/production-3d.md`. Check contact, pivots, camera and playback in the target.
-- For moving clothing, flags and sails, use `cloth-dynamics` if installed. For surfaces that all look plastic use `material-realism` if available. Recheck folds, attached marks and reflections under the shot's actual movement and light.
+- For 3D staging, absolute clip sampling, loop boundaries and cue crossings read `references/spatial.md`. For Blender, Angelo and MoonRay handoffs read `references/production-3d.md`. Check contact, pivots, camera and playback in the target.
+- For moving clothing, flags and sails, use the cloth guide in `world-dynamics` if installed. For surfaces that all look plastic use `material-realism` if available. Recheck folds, attached marks and reflections under the shot's actual movement and light.
 - When the camera reveals a landscape or shoreline, use `natural-environments` if installed. Preview the move once without the hero. Check that near and distant ridges separate, banks meet the water and wind and wakes agree with the action.
 - Motion graphics, kinetic type, filmed demos, data and video edits use `references/editorial.md`. Preserve readable labels and correct values between states.
 - For a named motion style, translate it into movement and a rejection test with `references/motion-styles.md`. Keep the chosen style when it is specified.
 - For a code-rendered film, first-person take or reusable documentary shot use `references/film-production.md`. Check the gaze, support and sound against one clock. Rehearse weight transfers at the final cadence.
+
+## Choose the clock
+
+Sample an authored clip at absolute seconds. Advance a stateful pool by fixed ticks. Keep one-shot cues separate from both. For reusable runtime math take plain values into C++20 and return poses or draw records. Start with a Godot C++ GDExtension host when the target is open. A browser host can use Wasm and TypeScript. Keep existing engine, drawn, film, DCC and UI work in its chosen tools.
 
 ## Direct original work
 
@@ -38,7 +43,7 @@ For an **open 2D showcase**, compare at least three short bare moving studies of
 
 Use `references/physical-craft.md` for anatomy, weight, momentum and contact, `references/particles-fields.md` for fields, fluids and trails, `references/light-materials.md` for texture, light and shading, `references/cinematography.md` for lens, camera, sound and rhythm, or `references/environments.md` for scenery and spatial continuity.
 
-Use the relevant installed specialist for a specific boundary. `make-characters` owns a deforming asset and `character-motion` a performance transferred onto its rig. Keep shot timing and the final edit here. `better-design` owns the interface, `make-vfx` the effect, `sprite-scenes` batching, `interactive-3d` camera input, `data-graphics` data integrity and `make-sound` the audible response. Keep the event and its sound synchronized.
+Use the relevant installed specialist for a specific boundary. `make-characters` covers deforming assets, retargeting, grip and foot contacts. For a shared C++20 pose sampler and host boundary see `portable-3d` if available. Keep shot timing and the final edit here. `better-design` owns the interface, `make-vfx` the effect, `interactive-3d` camera input, `data-graphics` data integrity and `make-sound` the audible response. Keep the event and its sound synchronized.
 
 Check uncertain movement before rendering with `references/continuity.md` and `scripts/path_check.py`. For rough pose review use `scripts/blocking_pass.py` as described in the 3D production guide.
 

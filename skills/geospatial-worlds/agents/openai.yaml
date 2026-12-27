@@ -1,4 +1,0 @@
-interface:
-  display_name: "Geospatial Worlds"
-  short_description: "Build a scaled landscape or district from map data"
-  default_prompt: "Use $geospatial-worlds to build a local harbor from map data and verify its scale, terrain seams and sun direction."

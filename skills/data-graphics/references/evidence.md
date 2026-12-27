@@ -45,6 +45,27 @@ Run `python3 scripts/verify.py plan.json source.csv readings.csv`. Exit 0 means 
 - Add `"scale":{"kind":"linear","min":0,"max":100}` to verify a common range. Each observed mark then reports `scale`, `domainMin` and `domainMax`. Log domains must be positive. Use separate plans for intentional alternate axes.
 - With `"line":true` each mark observation includes `joinFrom`, the previous period connected to the current point, or null. For nulls, `marker` must be false. For an isolated value it must be true. Use true or false in CSV. Record absence explicitly after inspection. A missing record is unverified. Hidden interpolation, misleading time spacing and screen clipping need their own visual checks.
 
+## Trace a simulation sample across hosts
+
+Suppose a buoy moves above a fixed water datum. Freeze one run with a step of 1/60 second. At tick 120, two seconds into the run, an independent survey fixture places the buoy at 1.25 metres above the datum. Use a stable source ID such as `buoy-7`. Keep revision, step, tick origin, vertical axis and datum with the fixture. A camera move must leave height unchanged.
+
+```json
+{
+  "periods":["120"], "entities":{"buoy-7":null},
+  "metric":{"operation":"mean","unit":"m"}, "tolerance":0.005,
+  "states":[{"id":"paused","views":["detail","marks","table","export"]}]
+}
+```
+
+```csv
+id,period,entity,value
+survey-7,120,buoy-7,1.25
+```
+
+The mean covers exactly one source row. The tolerance allows rounding to the nearest centimetre. Adjust it to the real instrument and display resolution. Collect the scene detail value, a calibrated chart reading, the accessible cell and the exported row independently. Use the readings format above with `paused`, the four view names, `buoy-7`, `120`, the observed value, `m` and an empty encoding. Run the same verifier separately for each requested build. Capture the underlying scene transform and check its height against the datum separately. An uncalibrated perspective projection cannot establish a height in metres.
+
+For a shared 3D sampler, keep the calculation in the project's engine-independent code and have each adapter publish the same sample identity and units. For example, compare a Godot GDExtension build with a WebAssembly and TypeScript view when both are requested. Select from the plot, return from the scene, filter away the buoy and restore it. Replay the same tick and check that selection and readings agree. Record any unavailable view. Keep the independent fixture separate from sampler output.
+
 ## Read an actual plot
 
 In the project's E2E runner import `observeMarks` from the provided browser module and pass it to `page.evaluate`. The example assumes filled SVG circles with `data-entity`. Supply the measured tick centers and axis endpoints in viewport CSS pixels from axis labels and gridlines, separately from source data.

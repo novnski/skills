@@ -20,9 +20,15 @@ When matching a motion reference, distinguish what changes with time, scroll and
 | A bounded path through known views | Seekable short film, sparse registered poses or a window of decoded frames | Seeking lags, decoded memory grows, or options multiply |
 | Independent viewpoints, materials, assembly, simulation or play | A real model viewer or a custom live scene | The useful views turn out to be fixed, or a smaller hybrid gives the same result |
 
-Use `rendering.md` for web delivery, `cinematic-web.md` for timelines, scene libraries and image registration. When useful, `interactive-3d` handles an operable object, `sprite-scenes` handles moving marks and `shader-surfaces` handles a changing material. A single live part can sit within a still. Use the simplest combination that preserves the experience.
+For web delivery use `rendering.md` and for browser timelines, scene libraries and image registration use `cinematic-web.md`. When useful, `interactive-3d` handles an operable object, `make-animation` handles moving sprites and `real-time-rendering` handles a changing material. A single live part can sit within a still. Use the simplest combination that preserves the experience.
 
-## Protect the task
+## Protect the task in the target app
+
+Keep useful content and controls available while media loads. Respect motion preferences before starting optional work and on changes. Give the user a way to pause persistent movement, reach essential information and operate the same action without a gesture. Preserve selection, focus and the return path across interruption.
+
+For a native or game interface, use the actual host clock, accessibility controls and frame capture. Try the transition, interrupt it just before the first valid frame, retry and reverse halfway. Background and resume the app, change the window size or orientation, then leave and reopen the view. Inspect a normal run, reduced motion and a failed asset load. Check that the selected object, focused control and next input agree. For a shared model see `piece.md`. Keep the following web checks specific to browser surfaces.
+
+## Protect a web page
 
 Start with readable HTML, a correctly sized still and a working primary action. Keep them until a real enhanced frame has painted. Restore them on load, decode, context or playback failure. Preserve choices, focus and scroll position. On missing geometry give equivalent views and text for essential details. Hide controls that genuinely cannot work in the fallback. Decorative media ignores pointers and assistive technology. Meaningful state and instructions have accessible names and DOM equivalents.
 
@@ -30,9 +36,11 @@ Keep native scroll, zoom, deep links and back navigation. Reserve vertical touch
 
 Check reduced motion **before** requesting optional assets and listen for changes. Stop travel, parallax, autoplay, inertia and long pinned distances. Show a good still or ordered views with the same information and immediate user-controlled changes. A CSS duration reset alone leaves script loops running. Offer pause, stop or hide for persistent automatic movement alongside content, especially beyond five seconds. Respect pause after returning to the tab. Avoid flashing. Prefer a quiet path under data saving or weak rendering, with deliberate opt-in where useful. Never assume that a phone implies low capability.
 
-## Verify the experience
+## Verify browser motion
 
 Use `node scripts/look.mjs <folder-or-url> --motion --out <review-folder>` with Chromium and Node 18+. Open the intermediate captures and the failure and reduced-motion reloads. Inspect blocked paths and use a quoted `'--motion-block=*/frames/*'` for custom sequences. Keep a poster outside the blocked set. Check the real contrast of initially hidden text at the stops marked `reviewContrast`. Simulate worker, embed and WebGPU failure separately.
+
+For a separately fetched WebAssembly module, add `'--motion-block=*.wasm*'` to that command and check the report for the actual blocked request. The failure sample also disables WebGL and blocks selected media and model URLs. Isolate module startup failure in a host test, including embedded modules if used. Retry and verify that a single renderer and input handler remain active.
 
 The report samples document scroll. Exercise the actual trigger, including timed, nested or drag input. Stop midway, reverse, resize, follow a deep link and return. On a short phone check text, wrapping, controls and focus between intended stops. For a handoff withhold the incoming asset and inspect consecutive frames on cold start and reversal. The old view must remain usable until the new picture paints. Verify the same selection, saved state, accessibility value and next action.
 

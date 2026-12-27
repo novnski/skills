@@ -4,7 +4,7 @@ description: "Design, build, improve or review command-line tools (CLIs) and int
 license: MIT
 metadata:
   author: novnski
-  version: "0.7.1"
+  version: "0.8.0"
 ---
 
 # Make TUI
@@ -19,7 +19,7 @@ Before delivery, type mixed scripts and joined emoji through the actual editor, 
 
 ## Choose the work
 
-- **Existing product, URL, app, API or repository.** Start with `references/adapters.md`. Discover the real operations, choose an authorized integration surface and prove one useful round trip before expanding. A bare URL can be a starting point. Explain any limits on coverage.
+- **Existing product, URL, app, API or repository.** Start with `references/adapters.md`, including for a scene inspector or simulation replay. Discover the real operations, choose an authorized integration surface and prove one useful round trip before expanding. A bare URL can be a starting point. Explain any limits on coverage.
 - **CLI, with or without an interactive view.** Read `references/commands.md`. Treat a standalone CLI as a complete deliverable. Design the invocation, human output, errors and automation path. Read a real success and failure at terminal width. Verify that someone can act on the report and safely repeat the command. For a substantial human report or visual export, compare two treatments of the same real result and apply `references/finish.md`. Use the relevant text, color and review guidance in `references/components.md`. Check any generated artifact at its intended size. Stop there for CLI-only requests. Skip the terminal design guides and screen checks.
 - **Both.** Use one set of domain operations for commands and interaction. Keep plain commands directly callable. Verify that work begun in one interface can be inspected or continued in the other.
 - **Interactive terminal.** A question can live below the shell prompt. A repeated command language may want history and completion. A full screen earns its space through navigation, live feedback or spatial interaction. Build the requested experience. Keep useful pipe and batch paths intact.

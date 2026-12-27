@@ -1,0 +1,663 @@
+{
+  "revision": "1dd8aef0025f9381e28d50227fbb0845f86333ad",
+  "executable": [
+    "make-tui/scripts/text_cases.py",
+    "make-tui/scripts/text_journeys.py",
+    "make-vfx/scripts/compare_layers.py",
+    "make-vfx/scripts/export_sequence.py",
+    "make-vfx/scripts/inspect_motion.py"
+  ],
+  "skills": {
+    "better-design": {
+      "current": "better-design",
+      "guide": "SKILL.md",
+      "frontmatter": "name: better-design\ndescription: \"Use to design, implement or review websites, apps, dashboards, navigation and UI components on web or native platforms. Develop original art direction from research and the brief. Verify rendered work, interaction and component geometry, including SwiftUI, Android and desktop UI.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"1.24.1\"",
+      "files": {
+        "SKILL.md": "e27207ee879e4432519ef4abddb7a6ab5cae1649",
+        "references/app-craft.md": "bd7bcfd64dbb863c7c60133293c6120cd235892a",
+        "references/app-design.md": "10d3b171a9bde38cff9822a761a01e30bf18e33d",
+        "references/app-review.md": "b185ed3d62398a69f21826a6affe18e54c03a65d",
+        "references/apple.md": "4529b3586f9a9840e234a65544ea3979f15d2e76",
+        "references/briefs.md": "cdac422d4daa339ea0ca635ad53bfac34bd1f4b1",
+        "references/cinematic-web.md": "281491cfabc07cd1df8d4c998127f3f4945541dc",
+        "references/color.md": "c6198452500b8a11ceed057e950e991854303783",
+        "references/component-checks.md": "5cfb02181718296621aeecb174121ea64045c20c",
+        "references/components.md": "98474ae909a68079c51e3f3dd4378735009fbb24",
+        "references/copy.md": "c78ae7efeaf458ab1c605a42ed8b1cb261d5dddf",
+        "references/data-apps.md": "58dd05f891fc6d06e34212515e499726c5702001",
+        "references/desktop.md": "d0468a9ed5b3ba7a50c87ea49f6e8637e70129b7",
+        "references/interaction-proof.md": "04c1b471e75f7cd0353e90b33c172f35d6bbe789",
+        "references/interaction.md": "904ce9e8424d2c820c0ef34da04e52b0d1ef91f3",
+        "references/mobile.md": "f9692c7b7939f05d9379f6fd1035516a64a3cb33",
+        "references/motion.md": "793203cb7b01adbad70c6896f8986fb755b54b0a",
+        "references/navigation.md": "2f289475ccb9e6af31f12aa94224d7001601341b",
+        "references/page-types.md": "02f0128125f901aee6d3fb575c2168e8b27b65a9",
+        "references/patterns.md": "157f84f5a1b57b274b2805a73caced95c35037b1",
+        "references/piece.md": "c7905a4775f38cff727fb85841d9279264cf081e",
+        "references/reasoning.md": "352cecdab7d44b66282357ffb6c2847a6d3d625b",
+        "references/rendering.md": "801550881bb0bbfd59d29668acd579c0117f16f3",
+        "references/repetition.png": "951f314a1d859aaba49bee29243e79f9dd8f47ae",
+        "references/requests.md": "9fcf947ea77aa6a6930b2c314aa363208022ba40",
+        "references/self-review.md": "1aac689a94579ae0972237c0c56d3cc4eab197e2",
+        "references/shared.md": "16e8cd5e8f5457cb227fdb56828396957760c1a8",
+        "references/showpiece.md": "2f56fce1bc8953e9149e79ec1c0609ffa8ac8fac",
+        "references/supplied-material.md": "a360b444afe8b5b9c83c89340c18c404c246b5bc",
+        "references/tokens.md": "91d9a7980ffc08da25ad2ccc21b9f855e2a5b94f",
+        "references/typography.md": "8d6b68a02cd904a8e7c1c241ac4e2b2c56174fbb",
+        "references/ui-sdk.md": "c1a62f456a1615033f1333f04502b3df7e998df9",
+        "references/web-pages.md": "cf746d9661f374e1d163733fb525845c03b9dfdd",
+        "scripts/app.mjs": "2fbb250d050e778fc0b4fbc588d6f48901b1f642",
+        "scripts/audit.mjs": "acb51dcef8e1dd8169fcd7dec773c7c6b2be1c09",
+        "scripts/behavior.mjs": "f7ca39312e1fb09397842a8e78e3332ce7389f7d",
+        "scripts/changes.mjs": "87229b25dcb5576576870cf282a17411b7725918",
+        "scripts/check.mjs": "84f9b22df5c989b462b70ba1463b2bf1b359613d",
+        "scripts/compare.mjs": "e6450a0cbf5c43cab9a4124037e01b8f00533dc9",
+        "scripts/finish.mjs": "519a88a97f8d0580845e5db0abc5c9583ff4b8e9",
+        "scripts/interaction.mjs": "3ae04afe25ee2a22819c3bb573005ef86a8a543a",
+        "scripts/look.mjs": "fdaf095b24f335a809cbd42eac4efb300e06dadb",
+        "scripts/measure.mjs": "8e657953b4a5997c30bee67cc2fb89354ff99132",
+        "scripts/motion.mjs": "51e38977e374092e86740f13fd4d2643276104cd",
+        "scripts/observe.mjs": "42e276e9c3ec48859b33e50b29e03f0f77e5246a",
+        "scripts/palette.mjs": "8b34dac13ae9c9350b437ae95167207983c95151",
+        "scripts/principles.mjs": "b44a44df8b55b9467b0aa1eac397d773ecb3cc56",
+        "scripts/structure.mjs": "6d3d2325253de9883f59a6e45b50acbcb3a58ded"
+      }
+    },
+    "character-motion": {
+      "current": "make-characters",
+      "guide": "references/character-motion.md",
+      "frontmatter": "name: character-motion\ndescription: \"Create, retarget or troubleshoot skeletal performances on an existing rig. Use for video-to-rig fitting, gait and locomotion clips, animation blending, planted turns, foot sliding, hand IK, finger layers, grip, prop transfer or traversal contacts. Use a character authoring workflow for skinning and a game workflow for controller rules.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.2.1\"",
+      "interface": "interface:\n  display_name: \"Character Motion\"\n  short_description: \"Retarget movement and check foot, hand and prop contact\"\n  default_prompt: \"Use $character-motion to fit the movement to my rig and measure contact through the transfer.\"\n",
+      "lines": "IXebqd9g13  2eZZJb6KHf  6IgL8WRV9f  e6MtO0Iwob UzsjUOqjls CVpYb7cXZS RPsTtirrPf  4GGB7a0186  hFsURbxiHs  _NN8jQGAGP  F79mB40Tgw  24JlXu8dht  yBwKgV83W6  v1z045F80N",
+      "files": {
+        "SKILL.md": "1f4eefa78bd9a7e9ad9e4c2e2a7d98087925cbf4",
+        "agents/openai.yaml": "b9f4b59b89bc59a0e499807ef0a1f53f9b12145d",
+        "references/gait.md": "0af6ee077af1089d91121442784348b1342336f7",
+        "references/hands.md": "54eb1e25c0812fd1c69660b0ff29fa0275235e40",
+        "references/measure.md": "1021fb3ed9741dc1cc52bee37e639f7a993bbe9f",
+        "references/retarget.md": "8eb3390e731693b9a31c557391c95699c10e7d9f",
+        "scripts/contact_track.py": "33dfc0a6482a806bde6d7692173a19a0155a2c84"
+      }
+    },
+    "cloth-dynamics": {
+      "current": "world-dynamics",
+      "guide": "references/cloth-dynamics.md",
+      "frontmatter": "name: cloth-dynamics\ndescription: \"Author, animate and diagnose fabric on bodies and structures. Use for realistic garments, layered clothing, sleeves, sails, flags, curtains, upholstery, stretch, drape, wind, seam tension, body contact, clipping and cloth caches. For a character's underlying bind use make-characters, for joint motion use character-motion, and for a purely optical material change use material-realism.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.1.1\"",
+      "interface": "interface:\n  display_name: \"Cloth Dynamics\"\n  short_description: \"Fit and animate garments, sails and fabric under load\"\n  default_prompt: \"Use $cloth-dynamics to match the textile to the construction and test its attachments, folds, collisions and recovery through a full movement.\"\n",
+      "lines": "Bdnlmt-JB6  _-CqwRpsMV  eaIKtf0fiS  PCz7zLkJl_ ThObmlinBb l-IFI9q4ir NX6s5k13BQ yk91xsrFEm  X00O-VDYwu  YUp3r-0sQb uwMY92bxHq gyPTZWL1tz  sYHOjCKXLb  fLnFPm8TuW",
+      "edits": {
+        "10": [
+          "C++20 cloth](cloth-runtime.md) covers the portable proxy in `scripts/cloth.hpp` and [panel replay](panel.md) covers the optional dependency-free JavaScript proxy in `scripts/panel.mjs`. Preserve the original garment or rig separately. Neither helper can",
+          "panel replay](panel.md) covers the optional dependency-free JavaScript proxy in `scripts/panel.mjs`. Preserve the original garment or rig separately. The helper cannot"
+        ]
+      },
+      "files": {
+        "SKILL.md": "3867fa945870de739c12392c158ea7ccd45ac998",
+        "agents/openai.yaml": "10a2b93cf05f7ad17c154c27248494158839a3cf",
+        "references/fabric.md": "2b977ba179cafe76554c853a69af227e5c3afb29",
+        "references/panel.md": "de2452b08b941ef0af0164c426a6bf3bdcda522a",
+        "references/wind.md": "c7657a0066965eb4a4ac09c183f64138209248d3",
+        "scripts/panel.mjs": "586324c4b7769c4f460c51b932776ddddcb4ed2a"
+      }
+    },
+    "component-systems": {
+      "current": "component-systems",
+      "guide": "SKILL.md",
+      "frontmatter": "name: component-systems\ndescription: \"Use when creating or adapting reusable UI primitives, theming a component family, or connecting animated controls to keyboard, focus and accessibility states on web or native platforms.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.2.1\"",
+      "interface": "interface:\n  display_name: \"Component Systems\"\n  short_description: \"Build reusable controls, tokens and state transitions\"\n  default_prompt: \"Use $component-systems to turn the existing control into a reusable primitive and verify how it behaves in its actual parent.\"\n",
+      "files": {
+        "SKILL.md": "6269308980b081a3c14c147784fec80c9db244e2",
+        "agents/openai.yaml": "38a9be0cbd2d511b95c546d79394932fbfe06a1a",
+        "references/verification.md": "3dc4ccf8372cb95dc4594e8a662b21ff13553378",
+        "scripts/inventory.mjs": "516c0236fee4a9e1ab916970faa8c5e3d89ee0cf",
+        "scripts/tabs.mjs": "2cff7a4838dd76a8feae2995dbe6f6f79cc4b62b",
+        "scripts/tokens.mjs": "f8aeb3b11b206dfd3aeff8890c80ee3272681fc5"
+      }
+    },
+    "creative-director": {
+      "current": "creative-director",
+      "guide": "SKILL.md",
+      "frontmatter": "name: creative-director\ndescription: \"Choose an art direction, compare concepts or coordinate creative skills for a deliverable. Use for mixed work across design, controls, icons, data graphics, terminal interfaces, sound, animation, 3D art, reconstruction, geographic worlds, character creation and motion, games, real-time rendering, shaders and compositing. Includes planning critique and revision across a complete 3D production. A focused task can go directly to its specialist.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.11.0\"",
+      "interface": "interface:\n  display_name: \"Creative Director\"\n  short_description: \"Choose a direction and coordinate creative specialists\"\n  default_prompt: \"Use $creative-director to choose the lead skill for this brief, bring in only the specialists needed and verify the requested result.\"\n",
+      "files": {
+        "SKILL.md": "e5d2df04294eb34c3b7c78b00dc34d7f4abd85e3",
+        "agents/openai.yaml": "e6ea355c740dc2b309163a8546242a89e7275d98",
+        "references/3d-review.md": "62d7d857f769bda9de0b26d0aeea1cb89d0b0f7a",
+        "references/coordination.md": "53745a0acf75f1a1b682514184c1000fdc2ae058",
+        "references/decisions.md": "a8122e4c6ef1d5f70344439fa3d02d3b7094ff67",
+        "references/resource-selection.md": "e8b5d003b2aa71520a6f7dc591014a028d99829d",
+        "references/selection.md": "8aea8bea9eb1706e504041cfc3a2974592a1d0d3",
+        "scripts/decision.mjs": "92293afff4134d01079607ed034377c3d1b0550c"
+      }
+    },
+    "data-graphics": {
+      "current": "data-graphics",
+      "guide": "SKILL.md",
+      "frontmatter": "name: data-graphics\ndescription: \"Design or audit charts, data illustrations, scientific figures and interactive visualizations. Use to check source-to-mark identity, units, scale, aggregation, denominators, gaps, filtering and parity with accessible tables, details and exports.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.1.1\"",
+      "interface": "interface:\n  display_name: \"Data Graphics\"\n  short_description: \"Design charts and verify the data behind every view\"\n  default_prompt: \"Use $data-graphics to make the intended comparison clear and verify the graphic, table and export against the source.\"\n",
+      "files": {
+        "SKILL.md": "caaf713cebac8252af4f873956a16d63e5db5d04",
+        "agents/openai.yaml": "76e0ce89ec76e28431bc6a995a390c47830a0a03",
+        "references/encoding.md": "1c677d76549ec9de29f58790fdead17f58c3c559",
+        "references/evidence.md": "9533044a2216ae6900de32615348785da96e4efe",
+        "scripts/marks.mjs": "90dbd762ffe3f103011fac0711e4cad37d928bd2",
+        "scripts/series.mjs": "3806bab814eb443c74aa031b59e504543dab58dd",
+        "scripts/verify.py": "4dd64dd16e2b531dd89a8e964db093da280994bd"
+      }
+    },
+    "fluid-motion": {
+      "current": "world-dynamics",
+      "guide": "references/fluid-motion.md",
+      "frontmatter": "name: fluid-motion\ndescription: \"Use when motion needs memory, such as ink dragged by a gesture, an evolving velocity field, a fluid wake, shallow waves, shore foam, wave reflection around obstacles or particles carried by a simulation on CPU or GPU.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.3.0\"",
+      "interface": "interface:\n  display_name: \"Fluid Motion\"\n  short_description: \"Simulate wakes, dye transport and gesture-driven flow\"\n  default_prompt: \"Use $fluid-motion to turn this input into a controlled wake and check its direction, persistence and recovery.\"\n",
+      "lines": "TccXL0NHSo  1a2bxqygkw  gt8nrHgJp-  Z4Es9F0ERb  y-mk4kaEV2  ahxyTQvf1U  6IXHjyAaUI Pg7ahPEvlO mCjxhGC_f0 PedGymoiQt _gin7uQ2zJ WB6VtsMW9t 6WOxktkmJD c32xZsea6Y HWgAO_IRVc eeVXmQmkJs 0Qs2qnSlm8 8bkBhHOQsO  OAp_1cR7B9  M4v23y5jPq  s169cgPDiW  MXLp_8Xtey  Z3yBPEemIv  ldiBbGScLc  Rm87ATjOnM  HjcX5UaQdf",
+      "edits": {
+        "5": [
+          "[direct contact and persistence](contact.md). The bundled dye",
+          "`references/contact.md`. The bundled"
+        ],
+        "11": [
+          "Use [flow.mjs](../scripts/flow.mjs) for a dependency-free 2D incompressible flow approximation. Pick a grid proportional to the displayed rectangle so cells stay close to square. Position uses normalized top-left coordinates. Impulses add grid cells per second, radius uses cells, time uses seconds. It returns live row-major scalar dye and face velocities. Map dye to opacity, refraction or another material parameter in the host. Keep input and display resolutions independent. Supply the host's upload function when calling `tick`. The import starts at the package root",
+          "Copy `scripts/flow.mjs` for a dependency-free 2D incompressible flow approximation. Pick a grid proportional to the displayed rectangle so cells stay close to square. Position uses normalized top-left coordinates. Impulses add grid cells per second, radius uses cells, time uses seconds. It returns live row-major scalar dye and face velocities. Map dye to opacity, refraction or another material parameter in the host. Keep input and display resolutions independent"
+        ],
+        "14": [
+          "scripts/",
+          ""
+        ],
+        "17": [
+          ", uploadDensity",
+          ""
+        ],
+        "34": [
+          "[matched replay](contact.md#replay-at-matched-times)",
+          "`references/contact.md`"
+        ]
+      },
+      "files": {
+        "SKILL.md": "7e24e46526f3ed6f86f241087370bd9a88b626ac",
+        "agents/openai.yaml": "5d88afecee81a5b18ea7d1439d5cb81e8b7faddd",
+        "examples/stroke.json": "c29b8bb8231599f13972db1b29ce5de7c4dc7ff1",
+        "references/contact.md": "0684cc584e568f29a5084168abbd9f25dc6701b7",
+        "references/shore-waves.md": "b44d3dd45f182da165021060d80e139f3175d4a4",
+        "scripts/flow.mjs": "a7e33274533ae2fbe3c3cfef65aaa37bbea609c4",
+        "scripts/replay.mjs": "04ea76495fc97a3555fbbe35fae206a89d0132b5",
+        "scripts/shore-waves.mjs": "2330732f15b1ed73bfb60c73cfe31aebdd9284fd",
+        "scripts/wave-report.mjs": "f2be2dc96c477e070274821722d1f6996650a947"
+      }
+    },
+    "geological-modeling": {
+      "current": "natural-environments",
+      "guide": "references/geological-modeling.md",
+      "frontmatter": "name: geological-modeling\ndescription: \"Build, revise or inspect rock geometry in 3D landscapes, films and games. Use for cliffs, layered outcrops, rockfall, natural arches, overhangs, gullies, cave mouths, scanned rock integration, smooth AI-looking mountains and terrain that loses its form in motion. Covers cross-sections, fracture, scale, contact, mesh checks and Three.js integration. Use natural-environments for a whole watershed or habitat and geospatial-worlds for map registration.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.3.0\"",
+      "interface": "interface:\n  display_name: \"Geological Modeling\"\n  short_description: \"Build fractured cliffs, overhangs and grounded rockfall\"\n  default_prompt: \"Use $geological-modeling to turn this smooth valley wall into weathered cliffs with real undercuts and fallen rock, then check the result from both camera positions.\"\n",
+      "lines": "q7EAtX-ot9  ptyeIJ_Mo_  KOS1bnVpZ2  oc68MxDd3a  aHzJMm2QT3  S-ohqm4A5R  Hx0PQL407_ UzE7t8lT61 pKhBTjjc5s OF7SEvYVxg qymU-oj-R6  c7MuLoCd_Z  8FKwEHAy0E  BK-DjDAeiP",
+      "edits": {
+        "9": [
+          "For streamed native terrain, [build adjoining tiles](portable-terrain.md) from the same approved samples. ",
+          ""
+        ],
+        "17": [
+          "Follow [the cliff transect](cliff-transect.md) to connect the finished wall to the water and plants",
+          "Use `natural-environments` where available"
+        ]
+      },
+      "files": {
+        "SKILL.md": "7d01df9cae1ecb08fa12a891a339c537e1625546",
+        "agents/openai.yaml": "6e740f3ee5384e2e0394b49e63319c2f7085b6c1",
+        "examples/bank.json": "f178436c90554e3de06c3f01d23cc894a71b8cd4",
+        "references/distant-ridges.md": "b91f337d247451acbd8cce685868cfdee3092467",
+        "references/integration.md": "630c665a1a1f67fbcbf4541c8d208efa8ed70bcc",
+        "references/range.md": "005aec07b77c9200bf5d9ee507395858a31743f8",
+        "references/sections.md": "8e1ef22ba1a45201f7d6d91f2267daf947c84f7d",
+        "references/wall-workflow.md": "fc7a49fd67efb0d37da9620cbacd5e4f555f3b6a",
+        "scripts/export-wall.mjs": "fde086e2b5462fafc89d7b5a06ef022b9a2f4f4b",
+        "scripts/fetch-scan.mjs": "1f412647c6879335b93bb19ebcd46cde9689b35f",
+        "scripts/relief-grid.mjs": "bdf1f9dc9381857bc63924f6ed1a2dc8812d738c",
+        "scripts/rock-wall.mjs": "bd365b93e682b5c422515b5bb15ec163eb7064bb"
+      }
+    },
+    "geospatial-worlds": {
+      "current": "natural-environments",
+      "guide": "references/geospatial-worlds.md",
+      "frontmatter": "name: geospatial-worlds\ndescription: \"Build or debug geographically anchored 3D worlds and procedural terrain in Blender, Angelo or a live renderer. Use for GeoJSON, OpenStreetMap, Blosm, elevation data, seeded ecosystems with Infinigen, terrain seams, local origins, Earth-fixed coordinates and sky alignment. For an invented prop, a photo reconstruction or a first-person experience inside an existing place use the corresponding specialist.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.1.2\"",
+      "interface": "interface:\n  display_name: \"Geospatial Worlds\"\n  short_description: \"Build a scaled landscape or district from map data\"\n  default_prompt: \"Use $geospatial-worlds to build a local harbor from map data and verify its scale, terrain seams and sun direction.\"\n",
+      "lines": "cQomeT7ezU  UyngwHi_zF  3Rgxl8Teu6  tXYJ5WqfG_ nsu4Qqg5pB EJJoxSAx1t CLurLkMF8B  wYBtB6uJga  OwN-Bi1qZp  _i-ZzZWscd lPn2mQhI03 goshW8TULU  lf71upuREB  gVR4TpkL0O  FdX2yaDfAu  1curyUenrU",
+      "edits": {
+        "14": [
+          "[landform history](landforms.md), [habitat choices](habitats.md) or [shoreline response](water.md), retain",
+          "landform history, habitat choices or how a shoreline should respond to water, use `natural-environments` when available. Retain"
+        ],
+        "17": [
+          " Use [portable terrain](portable-terrain.md) for reproducible tile and plant data across hosts.",
+          ""
+        ],
+        "26": [
+          "follow [geological modeling](geological-modeling.md)",
+          "use `geological-modeling` if installed"
+        ]
+      },
+      "files": {
+        "SKILL.md": "e15e77eecf2164e0e57f38d2685c974e3d78de19",
+        "agents/openai.yaml": "9d60b3231f9ccb2de752432e22520520fad52ce4",
+        "references/atmosphere.md": "e6db2ca4515fad6372fbba5dc2a6a4ff5e4734d2",
+        "references/map.md": "dd7bdfe1be7a56f73db74a5380be1270caad5375",
+        "references/population.md": "5633f46e82b5f02169215d45735e679027009bd4",
+        "scripts/local_map.py": "027d04d00c80d394f312d6d6cf17147832205a3c"
+      }
+    },
+    "icon-systems": {
+      "current": "component-systems",
+      "guide": "references/icon-systems.md",
+      "frontmatter": "name: icon-systems\ndescription: \"Create, extend, repair or review an icon family. Use for matching host glyphs, drawing original SVGs, optical alignment, light and dark variants, toolbar semantics, native symbols or checking icon exports at real sizes.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.1.1\"",
+      "interface": "interface:\n  display_name: \"Icon Systems\"\n  short_description: \"Draw and verify icons as a coherent family\"\n  default_prompt: \"Use $icon-systems to extend the existing icon family and check the new glyphs in real controls beside their neighbors.\"\n",
+      "lines": "kxSQZuAo16  ofJ24a5bIe  rNZyCGz05A  vXzFolBn4G  sFKfZYWS38  ivgYKrHo9Q z0QJENH0BG 8bkBhHOQsO  pRckSKHul-  BeMsiiH3vB  g2I8LQWTZo  JRKbaFA9zJ  V_c0KgsxPZ",
+      "edits": {
+        "7": [
+          "[construction](construction.md)",
+          "`references/construction.md`"
+        ],
+        "19": [
+          "[host checks](host.md)",
+          "`references/host.md`"
+        ],
+        "23": [
+          "SVG family use neighboring SVGs as the source. Check the replacement inside a browser control with `scripts/control.mjs` or inspect the imported symbol in the native build",
+          "family use the neighboring SVGs as the source and test the replacement with `scripts/control.mjs`"
+        ]
+      },
+      "files": {
+        "SKILL.md": "f8b09b8abe7e306eb41941d1b7d1f1d23037fdbd",
+        "agents/openai.yaml": "591acddb61a873665317573ce38de666fd010692",
+        "references/construction.md": "b57ec13e1a48cd6d0aaeca4f952281ddea9447ac",
+        "references/host.md": "4ae7ed7c4544f442f7803eb3e274351027b4e603",
+        "scripts/control.mjs": "9eb57a75e0e00f0d7da051e1644842f815957507",
+        "scripts/inventory.py": "346a72c2067014908ce19d3f36dd749b1ab4d59e"
+      }
+    },
+    "interactive-3d": {
+      "current": "interactive-3d",
+      "guide": "SKILL.md",
+      "frontmatter": "name: interactive-3d\ndescription: \"Use to frame an interactive 3D object, direct a scroll-driven camera or multiscale viewer, connect picking and orbit controls, or fix cropping, idle redraws, camera handoff and resize. For the whole website use a design workflow. For the renderer itself use real-time-rendering.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.5.0\"",
+      "interface": "interface:\n  display_name: \"Interactive 3D\"\n  short_description: \"Frame a 3D subject and connect picking and camera motion\"\n  default_prompt: \"Use $interactive-3d to frame the subject on wide and narrow screens and keep the selected part under control throughout the interaction.\"\n",
+      "files": {
+        "SKILL.md": "fcbfc0ac5c2047d635eede10af6c7216f14ec7c6",
+        "agents/openai.yaml": "804887ae6ca757024af857c9f93ef169c1e63f57",
+        "references/delivery.md": "4cddb0ce5bcfa58d10c684081f10a1c0644e337b",
+        "references/registration.md": "3faa282d06bd01300f8a3a456c59db894c69e28c",
+        "references/scroll-scenes.md": "dd498f817fc29e6e653dbb1e1688ef2457dae72d",
+        "references/three-hosts.md": "d983efbadc0a4c866a05dcfa37ba541388955af0",
+        "scripts/registration.mjs": "b8261f153fd83c548d68c21d251615e214895314",
+        "scripts/viewport.mjs": "a8a536291432facd7827e11d30cc72e9dec4d8a4"
+      }
+    },
+    "make-3d": {
+      "current": "make-3d",
+      "guide": "SKILL.md",
+      "frontmatter": "name: make-3d\ndescription: \"Model, texture, light or review editable 3D assets and worlds. Use for Blender or Angelo scenes and stills, isolating direct and indirect light in Cycles, photorealism, AAA environment art, Geometry Nodes, procedural modifiers, topology, UVs, PBR materials, seeded MapSynth (formerly Matsynth) bakes and asset exchange. For a character or skin bind use make-characters. For playable builds use make-games.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.9.0\"",
+      "interface": "interface:\n  display_name: \"Make 3D\"\n  short_description: \"Model, light and verify editable assets and worlds\"\n  default_prompt: \"Use $make-3d to build an editable scene, check a second angle and verify the saved result.\"\n",
+      "files": {
+        "SKILL.md": "5e9d99360b341ba14505ae90956081b14e99d130",
+        "agents/openai.yaml": "4429c195ee29ab3736c1f99fdaa21bc7d139f897",
+        "references/characters.md": "f48d7f0f4da334db1e3e6be94aa88e29c0c15311",
+        "references/delivery.md": "56de0ee38eee9a6d3efcc1222ba0a0adc781d8a2",
+        "references/fit-scan.md": "b79b3b665184eb627bb3557000add1f783cc0561",
+        "references/hosts.md": "4367003dffea9a9b8ac93ce6ba9ba5c334655a27",
+        "references/look.md": "0785779de8cf7a0c5804e609b71ef019d1d0d4e6",
+        "references/matsynth.md": "6c6194fc736348c3161587ca5030b8d92fff5d24",
+        "references/modeling.md": "e64b21d8340f61296b1075d83a2c0db9d3b64899",
+        "references/procedural.md": "4276f24bb99a69433987b198153855772b51afea",
+        "references/prompts.md": "0393475977edd73068e93c4debad54b03942ef36",
+        "references/realism.md": "723f9d4fbe7f6c9a56847ca17d322bbeb8fd8f97",
+        "references/surface-study.md": "1b8e3884b72cc4f5f13e9077066c1a382250111e",
+        "references/worlds.md": "eb875172c0df22c25e3727f1c8c978577e83f59c",
+        "scripts/contact.py": "6d04fd4d97ebab5c1a0278bcd02482baf2ab744d",
+        "scripts/light_study.py": "48bad83133126c3d3aaf3d3cd606e54ea59e5120",
+        "scripts/scene_report.py": "28e1a58631676f4397234051d7a2b9c1f481df8d",
+        "scripts/seed_preset.py": "962c864fe2e858d4c67869bb969b270feb72e247"
+      }
+    },
+    "make-animation": {
+      "current": "make-animation",
+      "guide": "SKILL.md",
+      "frontmatter": "name: make-animation\ndescription: \"Create, direct, edit or review animation for interfaces, games, drawn work, stop motion, 3D scenes, motion graphics, code-rendered films and documentary explainers. Use for first-person films, staging, camera, timing, playback and finding single-frame flashes or flicker. For retargeting or grip contacts on a rig use character-motion. For a visual phenomenon use an effects workflow.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.15.3\"",
+      "files": {
+        "SKILL.md": "1950980639aa6872194046d361fe3a053cecc322",
+        "references/cinematography.md": "5ecad5636f9c9c90e28c527aa68b03d525b56856",
+        "references/continuity.md": "c23bf6e7b756cec592f13b3e440d647b4ffebab0",
+        "references/core.md": "189e81a7b206557b84bbd5fb8a0089446cce7941",
+        "references/drawn.md": "5272c03fd2c975acdedaeb4d3118062eec0e80ee",
+        "references/editorial.md": "04c0ef8b74ccf28607a27b8fc2639a86b3f3e679",
+        "references/environments.md": "6b553a09e6c32a14e6312fd3dc03aee7e605abf8",
+        "references/export.md": "74d3862454cc45819033334820adcbcd5487b812",
+        "references/film-production.md": "b2f6b56f0bc0d12e5f903522ee5ad12518b32dbe",
+        "references/interactive.md": "f1929776cc72637bc46fcb6d2707d8940c9bcd70",
+        "references/light-materials.md": "5a94a94c59b8b10468b5d0b757359c5129dfd187",
+        "references/motion-styles.md": "dbdae6342be6af2917fefa37318afbd5c94ebff1",
+        "references/particles-fields.md": "1318881f5a9f67c9dc4d4cfb404005b2060ac0da",
+        "references/physical-craft.md": "9dc93008e047aaa8377da3e4f8d5fd11fce5e86b",
+        "references/platforms.md": "a4b2b35498c22bf80ce146cb7127f61db7c3c7ac",
+        "references/production-2d.md": "9bb2ebe611f3d3378a046df1a812356e3f1c83b2",
+        "references/production-3d.md": "d13da95c9fe98ebfdebff9bbe084a9e554347938",
+        "references/production-web.md": "c8a8a7d2bee5752df91703f640b4c7877fab052d",
+        "references/production.md": "aae29af7cf1f2751e257f253119cd72447e8523d",
+        "references/sources.md": "df8d188ddb374515789e33515aaa36adaebfc272",
+        "references/spatial.md": "72f1a1ec01f5cd676a20719109f3330ac17ff58e",
+        "references/spectacle.md": "55341a57da26ab9e6e47236cbfb46daac65dcf5c",
+        "references/style-selection.md": "c6b813dc2f50a8232a52bd658b82a2e53072b06a",
+        "references/verification.md": "659503c465368b6aaef115b6d655411e5960b9e5",
+        "references/web-media.md": "5b41dbe6eb7baeae1262a0f4fe143799f06f50e2",
+        "scripts/blocking_pass.py": "aff1e39f7adf86c584fd03083cbac931755e81fe",
+        "scripts/cut_check.py": "7f9feb9824b08f3f194a03cc39910c4364526ec9",
+        "scripts/export_sequence.py": "7d4975bf62e930118d0c5a81df40af50cda70163",
+        "scripts/inspect_motion.py": "af76595670a3766b838b29a0e0642ae698eeb143",
+        "scripts/path_check.py": "ac560eccd5abf6b4cafbae8894d6b55b9c593a9a"
+      }
+    },
+    "make-characters": {
+      "current": "make-characters",
+      "guide": "SKILL.md",
+      "frontmatter": "name: make-characters\ndescription: \"Build, dress, rig, repair or export an editable 3D character. Use for human base meshes, creature anatomy, deformation topology, facial shapes, skin weights, clothing, hair cards, strand grooms and game-ready skeletal assets. For motion on a working rig use character-motion.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.2.2\"",
+      "interface": "interface:\n  display_name: \"Make Characters\"\n  short_description: \"Author, dress and verify editable 3D characters\"\n  default_prompt: \"Use $make-characters to build an original character, test a bend and blink, and verify the exported asset.\"\n",
+      "files": {
+        "SKILL.md": "a21c7c54d834b04ceeab0c0c214fe5a860ab8dbb",
+        "agents/openai.yaml": "5006d83e5c7acf24fd7993e53a3a7e5127355731",
+        "references/body.md": "68fd8959ecc10c151701ad9fedebe52c0e06e913",
+        "references/rig.md": "633601368ee62fa330fc90e818617120c76a8b5a",
+        "references/tools.md": "8b744d0ea44b51f67730bbad025829a16c006b77",
+        "references/wardrobe.md": "d4d8085a172b862db4c6a6b9fbb279c8c04eba09",
+        "scripts/check_skin.py": "051e5e110bb5cc4c9cba5135df5e9663e1b92873"
+      }
+    },
+    "make-games": {
+      "current": "make-games",
+      "guide": "SKILL.md",
+      "frontmatter": "name: make-games\ndescription: \"Build, improve or playtest original games and vertical slices. Use for native or browser walkthroughs, game loops, controls, collision, traversal, movement systems, game assets, photorealistic or AAA art passes and frame pacing. Use an asset workflow for a standalone mesh or a motion workflow for a film.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.5.3\"",
+      "interface": "interface:\n  display_name: \"Make Games\"\n  short_description: \"Build and playtest games, movement and real-time art\"\n  default_prompt: \"Use $make-games to build a playable slice, exercise the controls and verify recovery and frame pacing.\"\n",
+      "files": {
+        "SKILL.md": "6c67a3ffb751e7b005e4810d76e36a44df850227",
+        "agents/openai.yaml": "e0670460a1786f75744bc6b56c1e3a32f953903f",
+        "references/evidence.md": "4cbff45a3b51caff293607e478e786e35f49ec4b",
+        "references/fidelity.md": "32d7410bf70965bdd143d5d1464726077d253eb9",
+        "references/integration.md": "e3327daea6e07e0af8ebe5e0b62865042576c8fe",
+        "references/locomotion.md": "cf8518051cdaf393e1bd4124284fdb52b8c75a9f",
+        "references/play.md": "df9c609fdf5554dbc7be1715e2f3b0695a07ea45",
+        "references/prompts.md": "115747b1a5c3297d7b1f2a218e80516b2ded713e",
+        "references/rendering.md": "2880e8422f36ec0342f51c660bdc393e2fd27dd9",
+        "scripts/trace.mjs": "73259ba43d69a745486707b636fd1a221fc59be2"
+      }
+    },
+    "make-sound": {
+      "current": "make-sound",
+      "guide": "SKILL.md",
+      "frontmatter": "name: make-sound\ndescription: \"Design or repair interactive audio, instruments, interface sounds, Foley, ambience and film mixes. Use for sourcing or generating audio clips, cue timing, audibility, voice lifetimes, mute, stems, sync, downmix or preserving an approved picture through an audio change.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.2.1\"",
+      "interface": "interface:\n  display_name: \"Make Sound\"\n  short_description: \"Design sound, build cues and check timing and release\"\n  default_prompt: \"Use $make-sound to map the important actions to sound, implement the response and verify sync, release and silence.\"\n",
+      "files": {
+        "SKILL.md": "0be12926a12dc9714f76d231bd359a8dc9e8b4a6",
+        "agents/openai.yaml": "2d79526dcce92ab877bddc7d4787af618fd7bfc7",
+        "references/interaction.md": "92fc7155c34bccff96ae6ca3a6dafdfabc00988b",
+        "references/mix.md": "9fcb25318de1e7ed53db77101da2644374d457c5",
+        "scripts/audio.mjs": "bb9d11f7f678b0d14ab50199acac9cd3170a2e22",
+        "scripts/cues.mjs": "8ad20c04a43ad23d4d33c013b75d7abc060a9779",
+        "scripts/mix.py": "0a650d02ac1d45ce7e257cf272dcf1499a9d4066"
+      }
+    },
+    "make-tui": {
+      "current": "make-tui",
+      "guide": "SKILL.md",
+      "frontmatter": "name: make-tui\ndescription: \"Design, build, improve or review command-line tools (CLIs) and interactive terminal apps (TUIs). Turn a website URL, desktop app, API, existing CLI or source repository into a usable command-line interface, with an optional keyboard UI. Use for standalone CLIs, shell automation interfaces, JSON output, inline prompts, REPLs, live monitors, editors, terminal games and text graphics. Includes Vercel Labs tui, scriptc and cross-stack testing. Skip routine shell command execution and web pages that only imitate terminals.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.7.1\"",
+      "interface": "interface:\n  display_name: \"Make TUI\"\n  short_description: \"Build standalone CLIs and interactive terminal apps\"\n  default_prompt: \"Use $make-tui to turn this project into a scriptable CLI with an optional keyboard-driven terminal interface.\"\n",
+      "files": {
+        "SKILL.md": "3ce5244ca8f5638648b609961d578da5f9d0fbe1",
+        "agents/openai.yaml": "5752ece0e8890870a0b26e403d5338ea98b53869",
+        "references/adapters.md": "872887b5b7979896a2a88dba069dc0e52745ef89",
+        "references/commands.md": "1db2b8e41bef75945c91cb30cc0b920490cfe679",
+        "references/comparison.png": "5f6a67b44addf3f5aa3a6b5b901bfef5c84e41ad",
+        "references/components.md": "6c9f307a22372a6c13d9a3cfdf1c1beff36ca026",
+        "references/craft.md": "74f96e3ddbc9d802b73d21c6820bdb82478b4935",
+        "references/evaluation.md": "675ce7ec0a0fdf2b7982d38e6cfdd46bca3f008e",
+        "references/finish.md": "c863249c3cdc24f831163c654d10a8288abef908",
+        "references/interaction.md": "31deaf4c6487380eb08cdeda9e520e8e5da1829b",
+        "references/rendering.md": "59a321425a14aee8c7fb2f7719edd9c323fa8db4",
+        "references/stacks.md": "102af615123a8f69bb0be318499b6072370d0404",
+        "references/text.md": "9aeb4ee6c3aa2d670ca579a8406a348b8a65a3e1",
+        "references/tui-sdk.md": "7b52746b151dea89d5c77673f7f50b44075df84c",
+        "references/verification.md": "705a2a3937381ed3a3da343ed1b5f2bfebffc241",
+        "references/visual-review.md": "0eda9de9d29ec4d5cb8ddcbb5503cc04f18cc152",
+        "scripts/compare.py": "b913d5f0118db912fdde1e8be20b49350eddf1ba",
+        "scripts/matrix.py": "23b327c5be2cba95211092e188121c673d7c01dc",
+        "scripts/preview.py": "905d3472a6cbcec37c8dede8eaf5258bca48f708",
+        "scripts/replay.py": "5fee9a63dc009fbfe7041492de36ccd5e194bc24",
+        "scripts/text_cases.py": "7ab9ff05852eb431a2a2b9bb0046a6df9aff6ebc",
+        "scripts/text_journeys.py": "b2183b4021699f4bba19bc07ddf0db390e526a72"
+      }
+    },
+    "make-vfx": {
+      "current": "make-vfx",
+      "guide": "SKILL.md",
+      "frontmatter": "name: make-vfx\ndescription: \"Create, adapt, repair and review visual effects across web, native, 2D, 3D, games, projection and video compositing. Use for optical, graphic, material, procedural, simulated and invisible effects. Standalone effect artwork fills its frame without presentation chrome. Choose a production tool from the requested deliverable and available stack, keep editable source, and verify actual time and media output.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.15.1\"",
+      "files": {
+        "SKILL.md": "3c4744672339274209e60818439033ff8410afc2",
+        "references/cinematography.md": "5ecad5636f9c9c90e28c527aa68b03d525b56856",
+        "references/compositing.md": "4d609f229a9813ca4c2a5842c40ec14ee9c9c9f0",
+        "references/continuity.md": "2ac96fa3a5bbb4d1bfc20b6b0bb46f0a630aa397",
+        "references/environments.md": "6b553a09e6c32a14e6312fd3dc03aee7e605abf8",
+        "references/event-depth.md": "ce42c054fce333deec54f3f51b2c7596f73746aa",
+        "references/finish.md": "6d2d85a6ea4abfb7becdd5194b70b093f30847cf",
+        "references/graphic-exploration.md": "875e02b98de09a2e8001613e4f6a536e3b6e7aa3",
+        "references/graphic-field.md": "80ee47c8e25a8bb54d6ed4f8deed1a83f34642e8",
+        "references/graphic.md": "deb22087b3557b5ff4382b2acb00ac7283debdcf",
+        "references/light-materials.md": "5a94a94c59b8b10468b5d0b757359c5129dfd187",
+        "references/live.md": "ca04e2c04f7f1cbd5e934ee0e5b70c6293ed0b83",
+        "references/particles-fields.md": "1318881f5a9f67c9dc4d4cfb404005b2060ac0da",
+        "references/phenomena.md": "8b9d7e61fc3b57dfb838268a173772abf33c4678",
+        "references/physical-craft.md": "9dc93008e047aaa8377da3e4f8d5fd11fce5e86b",
+        "references/production-proof.md": "352e7a470c48f4f13a6eb4a1a111128dd64caffe",
+        "references/production-tools.md": "3e779ce819a3d98407debd09484612756802b890",
+        "references/screen.md": "6ae9dd6405116f87daf339c5eb120f30d834f0f2",
+        "references/shared.md": "da1f2d794124c922a44252b5317efcb6d62e9469",
+        "references/showpiece.md": "fdad61da83a65deb150b0079d5d08017ef916bf5",
+        "references/sources.md": "6eb3ec2fee011eb823bb6355975c4db78b5b0fb6",
+        "references/spatial.md": "cf7f1030377a694381249e7dbcf1dea5714e66d9",
+        "references/web-toolbox.md": "5e865469e5923efa9c71f9a731bf86d8587250bf",
+        "scripts/compare_layers.py": "0ab992528469bebfff1620f1fb5fb50336ff9e07",
+        "scripts/export_sequence.py": "a60c23c1690eea4aaefd955028fb35bff32c7739",
+        "scripts/inspect_motion.py": "e0dab7c4171dcbee59e66c8ea86ed60816608f77",
+        "scripts/path_check.py": "ac560eccd5abf6b4cafbae8894d6b55b9c593a9a"
+      }
+    },
+    "material-realism": {
+      "current": "material-realism",
+      "guide": "SKILL.md",
+      "frontmatter": "name: material-realism\ndescription: \"Choose, build or critique believable physical materials for 3D assets, film and games. Use when everything looks like shiny plastic, or for wood grain through cuts, bark, metal and oxide, coatings, stone, concrete, polymers, cloth, glass, water, wear, wetting, density and weight. For shader wiring on a known material use shader-surfaces. For fabric motion use cloth-dynamics.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.3.0\"",
+      "interface": "interface:\n  display_name: \"Material Realism\"\n  short_description: \"Match surface, interior, wear and weight to the material\"\n  default_prompt: \"Use $material-realism to fix the plastic look, preserve the real construction through cuts and wear, and compare under moving light.\"\n",
+      "files": {
+        "SKILL.md": "c64cb2e3f9b0670c58bf2e430697a016acf733e3",
+        "agents/openai.yaml": "c110f107e464e261801662612e68f2bc7c5c9d59",
+        "references/families.md": "166304005ef25f3fc5cd52fc17acdfd77efe5ab7",
+        "references/response.md": "e9f1618d975e53c32f62ef0757ee1f67238404f3",
+        "references/rock-response.md": "44a6e278d84e024e0051df50a019f62c8aa184e5",
+        "scripts/response.wgsl": "69c6244fbf796077387bfaffc4f913774f5165cd"
+      }
+    },
+    "natural-environments": {
+      "current": "natural-environments",
+      "guide": "SKILL.md",
+      "frontmatter": "name: natural-environments\ndescription: \"Build or critique believable 3D landscapes and water, including backgrounds in games and films. Use when terrain looks flat, mountains look like scattered primitives, houses float, rock layers ignore the valley, vegetation feels random or water misses the shore. Covers geology, erosion, drainage, coastal processes, regional habitats, wildlife, succession and signs of use. For coordinate conversion or map import use geospatial-worlds.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.4.0\"",
+      "interface": "interface:\n  display_name: \"Natural Environments\"\n  short_description: \"Shape land, water and habitats from the same history\"\n  default_prompt: \"Use $natural-environments to rebuild the valley around my subject. Follow the rock structure, runoff, shoreline, wildlife and paths through one connected landscape, then check the result from the actual camera.\"\n",
+      "files": {
+        "SKILL.md": "0427faa8e0f9114e17c15fdd98fa3b3f20b4ff32",
+        "agents/openai.yaml": "a5f83ba495d2517dd8d233a6f888a285c12084ab",
+        "references/cliff-transect.md": "f7944c8719fc941ddb3d188e93d06ab1c6bb5c3c",
+        "references/habitats.md": "081e8c03f0f867ce50ba81c56e2545e4e5fc8126",
+        "references/landforms.md": "596ab522206cce29a2e481778f803cb754bb4db2",
+        "references/root-sites.md": "d813a4ca02b4ada077b5e82f3d0b1ed2efd92941",
+        "references/terrain-fields.md": "7870ac90bb1c39aa4bc8ef128810a1a33f02db51",
+        "references/water.md": "d520fbb348227b8f8c70daf214b79c7c681fa052",
+        "scripts/root-sites.mjs": "9db48a4df5e6f18be617c932a478cf40975ee3b4",
+        "scripts/shore-contact.wgsl": "31b42e0d18921c9a0986ec0e8e36d2c6dfc522c6",
+        "scripts/terrain_fields.py": "628d6a8bf246c7f549b105924793e5b54e70f8e8"
+      }
+    },
+    "photoreal-walkthroughs": {
+      "current": "make-games",
+      "guide": "references/photoreal-walkthroughs.md",
+      "frontmatter": "name: photoreal-walkthroughs\ndescription: \"Build, art-direct or review original photorealistic first-person environments, especially browser walkthroughs, architectural exploration and atmospheric game spaces. Use when a place must hold up while walking, looking down and turning back, or the user asks for the Afterlight approach to custom global illumination, wet surfaces, spatial sound and body-camera movement. For an isolated rendering defect, offline asset or gameplay system, use the corresponding specialist.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"1.1.1\"",
+      "interface": "interface:\n  display_name: \"Photoreal Walkthroughs\"\n  short_description: \"Build and test lifelike first-person environments\"\n  default_prompt: \"Use $photoreal-walkthroughs to build a walkable glasshouse after rain and verify its light, reflections and sound on the return trip.\"\n",
+      "lines": "tsJgQEUTVP  2FSXj2TWTK  QzXQ9wMhVz  GkkS_KyaTr  fBjOM82wmB 4H8mRL7aAt m5ZTDCkyOr POHx-3x5Nb ZtMNSv-ZZt heiGi4wUoj  o7BAzjmWPX  XPz1bvSqv5  9YmLfq4IF1  ThWiW0kIYX  9vWPmkVhD8 Y8xrZ7aBJ3 LsoW3hWlip QbWWJjcSHM hcC80YTHo7  JNLia8CRRZ  GtGprTiD5k  1PYR7Y9auK  lMOQBkpuWv  DwRi9PvbDv  SkM7BAcsVe",
+      "edits": {
+        "25": [
+          "the installed skill root to see how an opening changes the light. The example uses `scripts/daylight.mjs`, an optional dependency-free diffuse tracer for sampled points. For C++20 use the [native courtyard study](daylight-native.md)",
+          "this folder to see how an opening changes the light. The example uses `scripts/daylight.mjs`, an optional dependency-free diffuse tracer for sampled points"
+        ],
+        "30": [
+          "For rules or traversal, see [play](play.md) and [locomotion](locomotion.md). Optional companions are `real-time-rendering` for renderer internals",
+          "Optional companions are `real-time-rendering` for renderer internals, `make-games` for rules and traversal"
+        ],
+        "40": [
+          "natural-environments` for rock geometry and",
+          "geological-modeling` for rock geometry and `natural-environments` for"
+        ]
+      },
+      "files": {
+        "SKILL.md": "9355a7e6c13e267ec235e71e29e01af26b951c95",
+        "agents/openai.yaml": "dcf28b8d7474a68b5b3fff3301c899e25b64f6c6",
+        "references/daylight.md": "80341bca503645f31afb88b7677b10687f605f1c",
+        "references/presence.md": "eab98ea3b12cbc6e8d45091af770b9fc7005b711",
+        "references/route.md": "e87ca2294c9b34fa28d28b91b9bed77c0b7dbe3a",
+        "references/surfaces.md": "cbc136f1466f6aff39a4eb30bb638a729ed20dfc",
+        "references/verification.md": "2811746ee732467438322584c1d4d8e1ef639361",
+        "scripts/courtyard.mjs": "d33ffbc3e1f3973b7810500ed708f7d0159b790f",
+        "scripts/daylight.mjs": "f0b8c862413ddf7fac362c944137f77558b03e3b"
+      }
+    },
+    "real-time-rendering": {
+      "current": "real-time-rendering",
+      "guide": "SKILL.md",
+      "frontmatter": "name: real-time-rendering\ndescription: \"Design, implement, profile or debug a real-time 3D renderer in an engine or browser. Use for dynamic skies, day and night, weather transitions, cloud shadows, volumetrics, hybrid GI, lightmaps, probes, planar reflections, HDR, visibility and render diagnostics. For a single material, post effect, viewer control or complete game use the matching specialist.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.7.0\"",
+      "interface": "interface:\n  display_name: \"Real-Time Rendering\"\n  short_description: \"Build and diagnose real-time light, shadows and reflections\"\n  default_prompt: \"Use $real-time-rendering to isolate the lighting failure at the doorway and verify both directions.\"\n",
+      "files": {
+        "SKILL.md": "0f8dfff13e3acb6346fe5a716f0e381c95d99fdf",
+        "agents/openai.yaml": "b7c9fbe838cfd9e153e2a5fa44d60fef4765cfc4",
+        "references/captures.md": "7033cfb7db77c051c27096f5acc1c8f34d0af8b1",
+        "references/lighting.md": "ad1a09cc65d410f58af97b8c907799ba4eb720fd",
+        "references/pipeline.md": "9eae657c550c6e6379b9a73d6343b9eca02bf293",
+        "references/terrain-light.md": "97ea81283f8c43a25c8843156abace0bdaef0c37",
+        "references/weather.md": "68c7caf991d3c2886fdb8dad81ba51a5b5252dee",
+        "scripts/view-pair.mjs": "d4b9f4c7d2f4cb5603fcef576b930d28d0192213"
+      }
+    },
+    "reconstruct-3d": {
+      "current": "reconstruct-3d",
+      "guide": "SKILL.md",
+      "frontmatter": "name: reconstruct-3d\ndescription: \"Turn photos, video frames, depth maps, camera solves or scans into usable 3D geometry, camera rigs or Gaussian splats. Use for image-to-3D, photogrammetry, sparse or dense reconstruction, pose conventions, scale recovery, point clouds, projection errors, mesh cleanup and verification in Blender or Angelo. Distinguish inferred objects from measured scenes. For modeling from a design reference alone use an asset workflow.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.1.1\"",
+      "interface": "interface:\n  display_name: \"Reconstruct 3D\"\n  short_description: \"Recover 3D geometry and check camera alignment\"\n  default_prompt: \"Use $reconstruct-3d to recover an editable asset from these photos and test the cameras against a withheld view.\"\n",
+      "files": {
+        "SKILL.md": "12dceb49cd6e6fc501f76f2648b753dab52d2a7a",
+        "agents/openai.yaml": "ff7f93d08af2ca8e4860274f9f5eb7c3a3d0fc83",
+        "references/capture.md": "c31c9310408b2465235a6b0c5db711582ca7ae1e",
+        "references/objects.md": "1ff948c1840b5ec3edeaa5160c59329095eea36d",
+        "references/representations.md": "80f33dbd7c5025260d1d9752a2bc5822b1074680",
+        "scripts/cameras.py": "4e7623b88782ce1faeb92da5f3d6730937a57b04"
+      }
+    },
+    "render-passes": {
+      "current": "real-time-rendering",
+      "guide": "references/render-passes.md",
+      "frontmatter": "name: render-passes\ndescription: \"Use for real-time image compositing, depth of field, focus pulls, ghosting, temporal history rejection, post-processing, bloom, pass ordering, render targets, incorrect alpha or repeated tone mapping. For offline Cycles lighting studies use make-3d. For light transport and visibility in a live 3D scene use real-time-rendering.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.4.1\"",
+      "interface": "interface:\n  display_name: \"Render Passes\"\n  short_description: \"Compose screen effects and control final color output\"\n  default_prompt: \"Use $render-passes to integrate the effect into the existing renderer and compare the source, isolated contribution and final output.\"\n",
+      "lines": "88ecbo59xG  rnPoRcVpXV  uODRsjDuDv  z8xjHDu0Ml  rxFEQUu__S  6CHpBoNbgN  au0uhvzVQ4  lbDAlhv1Jb  6IXHjyAaUI Xr7_p_I1E2 0UOCamTkaT m52EaVwNUN WZOmExLD4_ KVdrVOJV48 RiJcalENiR MQOJXxEgFd rOPh7BJzSI mY5NspuEaz JqoRpHyZrf 3yw9vXycLQ 9se0UytLCZ 8odl_r1vem zFaDhI0uM2 mEeGUy69oX rrOpFCk2RW hR51fiX02r Ue5d5h_iDf c32xZsea6Y 0Qs2qnSlm8 6YbRqCfTZc 8bkBhHOQsO  9qPm_tEQHF  P2jmycB7t3  zdTB10gMfe  wp5e-M5Kr1  qVyDytiIu-  OrsY6tIJFp  ai2xqpF9VA",
+      "edits": {
+        "5": [
+          "[pass diagnosis](diagnosis.md)",
+          "`references/diagnosis.md`"
+        ],
+        "7": [
+          "[focus and history](focus-history.md)",
+          "`references/focus-history.md`"
+        ],
+        "9": [
+          "the [lighting guide](lighting.md)",
+          "`real-time-rendering` where available"
+        ],
+        "15": [
+          "For a synchronous JavaScript renderer, copy `scripts/composite.mjs`",
+          "Copy `scripts/composite.mjs` for a synchronous host renderer"
+        ],
+        "23": [
+          ", bypass = []",
+          ""
+        ],
+        "29": [
+          "id: \"extract\", group: \"glow\", ",
+          ""
+        ],
+        "30": [
+          "id: \"horizontal\", group: \"glow\", ",
+          ""
+        ],
+        "31": [
+          "id: \"vertical\", group: \"glow\", ",
+          ""
+        ],
+        "32": [
+          "id: \"combine\", group: \"glow\", ",
+          ""
+        ],
+        "33": [
+          ", { bypass }",
+          ""
+        ],
+        "43": [
+          "glow\"]}` as the fourth argument to `draw` for a controlled comparison. Check saved pass traces with `scripts/check.mjs` and the [diagnostic format](diagnosis.md)",
+          "group-id\"]}` as the fourth argument to `draw` for a controlled comparison. Check saved pass traces with `scripts/check.mjs` and the format in `references/diagnosis.md`"
+        ]
+      },
+      "files": {
+        "SKILL.md": "b0e7cd35567239d3f2e2c769b93c75380d44be0e",
+        "agents/openai.yaml": "2a54c371ac731e61f9c89bf1709258339a1a3850",
+        "references/diagnosis.md": "b8d7b060181e208d5c1a138d46537f60c6fb6a8e",
+        "references/focus-history.md": "67a58a616a6e55256cdd3b8297904a9813978ce7",
+        "scripts/check.mjs": "31bb0ab9c7862724e8430b57ff764b727bf3e25d",
+        "scripts/composite.mjs": "84605a500be5f77d51658d1c893fa6d1274f05d8"
+      }
+    },
+    "shader-surfaces": {
+      "current": "real-time-rendering",
+      "guide": "references/shader-surfaces.md",
+      "frontmatter": "name: shader-surfaces\ndescription: \"Use for custom fragment shaders, layered materials, interactive backgrounds, glass and refraction, or matching a GPU texture to a scrolling image, crop or pointer.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.4.2\"",
+      "interface": "interface:\n  display_name: \"Shader Surfaces\"\n  short_description: \"Build responsive materials and image-bound shaders\"\n  default_prompt: \"Use $shader-surfaces to build a material response tied to this subject and keep its image, input and fallback aligned.\"\n",
+      "lines": "oHexCZfyt3  l_mFha4r8Q  gEAO4cZWui  o9kbWNaakx  4Sru3o9Bad  4wMGHqIbfM  zfo-rfNjPk  6IXHjyAaUI BY_DJgHU28 BH4qcOxGxl WV_WcBhMc5 ROB4cTe0VX AsEaS3UV4F sNoKarTVja KVdrVOJV48 ydqYBuvXeu OjbxdRFkm9 jz091KUo_- 8bkBhHOQsO  0yemZftkDQ  go8QsxbG9-  lYbsGlS3Ik  JqkGxl_8Fh  ozTJdOWDa5  _ttIi48PGv  4lhGhXvC4C",
+      "edits": {
+        "5": [
+          "[material diagnostics](material.md). For a wrong reflection view, missing caster or stale lightmap read [lighting](lighting.md)",
+          "`references/material.md`. A wrong reflection view, missing caster or stale lightmap belongs with `real-time-rendering` when installed"
+        ],
+        "9": [
+          "the cloth workflow in `world",
+          "`cloth"
+        ]
+      },
+      "files": {
+        "SKILL.md": "c32fd039b5fda5f7f348ce296928ef9054da9a7e",
+        "agents/openai.yaml": "78ceeea3207a4981a4402a71b84b1de5343c95d3",
+        "references/material.md": "a426cc03a887c3b45cc71f4b5244a0920c5bcbb0",
+        "scripts/regions.mjs": "a9d8eb81fdebafaaf56f4aad9fbc13024bb624da",
+        "scripts/surface.mjs": "0cd94404885b90733cbd118762816a67b3290690"
+      }
+    },
+    "sprite-scenes": {
+      "current": "make-animation",
+      "guide": "references/sprite-scenes.md",
+      "frontmatter": "name: sprite-scenes\ndescription: \"Use for many independently moving 2D elements, atlas animation, particle pools, motion trails or clipped filters in canvas, game and real-time scenes.\"\nlicense: MIT\nmetadata:\n  author: novnski\n  version: \"0.2.1\"",
+      "interface": "interface:\n  display_name: \"Sprite Scenes\"\n  short_description: \"Stage and batch moving sprites with bounded effects\"\n  default_prompt: \"Use $sprite-scenes to stage a readable 2D scene with reproducible motion and inspect its busiest frame.\"\n",
+      "lines": "ocqEByzu4s  e7kZkMq3-2  KKPkb6BOF7  g8iQHeYZr0  w69ZYX_qBR  8_6a0AF5qx  6IXHjyAaUI 9_mCs2w-xw sD1eNXtz59 5-2Z8f3P2L vP64X-F1N7 WpHn63PH-J hcanjYJkma CWDDdJO3Gt c32xZsea6Y 0Qs2qnSlm8 jV5ctYcH3g zb_ZcI0HwE J3BSx0sMRg OqKuEXqDmL 8WOmkzTpRl iRggXIeuxx 0Qs2qnSlm8 8bkBhHOQsO  97dOn6ZUI_  h5tPE62_Ja  M1zTuBM-eR  iLigJurvs4  4-IeQLxYHz  t1gmu_lnFp",
+      "files": {
+        "SKILL.md": "648c0523e9affffe631654b4df623ec7bb3e9b1a",
+        "agents/openai.yaml": "9caae8ca9a46fbf46cc22f84a211da3eb85acc2f",
+        "references/emission.md": "6601f9c740b58ed4855580382f925d91330fe036",
+        "scripts/atlas.mjs": "407fe211d53748015171f591881e4f59e5bc4d52",
+        "scripts/sprites.mjs": "a876e6617a8d7ce4236e9f1de938f8355d693358"
+      }
+    }
+  }
+}

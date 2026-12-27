@@ -41,7 +41,7 @@ Version the exchange between authoring and runtime. Record scene units and axes,
 - **Air.** Evaluate scattering along the visible segment up to opaque depth with proper attenuation and light occlusion. Keep the destination surface legible. Check that neighboring volumes do not add the same path twice or lose a segment as the eye crosses a portal.
 - **Scale.** Reuse source geometry and stable instance identities. Cull by projected size and visibility **per view**. Keep silhouettes that matter for the bake, shadows or reflections even if absent from the main camera. Measure submitted work, bandwidth and timing separately from generated object counts. Release superseded targets, bindings and histories on resize, unload and restart.
 
-Use the [capture procedure](captures.md) to prove each choice. For a focused surface shader, output transform or picking issue, use the installed Shader Surfaces, Render Passes or Interactive 3D guidance only where it changes the diagnosis.
+Use the [capture procedure](captures.md) to prove each choice. If the first fault is in a [surface shader](shader-surfaces.md) or [output pass](render-passes.md), follow that stage. For a misplaced pick, compare the actual hit with a projected landmark using `interactive-3d` when available.
 
 ## Technical references
 

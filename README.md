@@ -1,14 +1,16 @@
 # Skills
 
-Twenty-six creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
+Eighteen creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
 
 [Choose a skill](#available-skills) · [Example prompts](#how-to-use-the-skills) · [Best practices](#best-practices) · [Compare saved work](#compare-saved-work) · [Browse the catalog](https://skills.novnski.chatgpt.site/)
+
+For shared 3D behavior, start with [portable C++20](#portable-3d). The first native example uses Godot GDExtension. The browser example runs the same sampler through WebAssembly and TypeScript. Keep existing editors, sites, games and media tools in their chosen environment. [See the measured replays](benchmarks/portable/README.md) or [find a former skill](benchmarks/catalog/README.md).
 
 For external libraries, see [how to choose a resource](skills/creative-director/references/resource-selection.md), including nine 3D tools, compatible hosts and what to test. Packages remain independently installable.
 
 ## Install the full collection
 
-From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 26 skills for Codex and Antigravity in the current project.
+From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 18 skills for Codex and Antigravity in the current project.
 
 ```sh
 npx skills@latest add novnski/skills --skill '*' --agent codex antigravity --project -y
@@ -36,6 +38,8 @@ npx skills@latest update --project --source novnski/skills
 ```
 
 For a global installation use `list -g` and replace `--project` with `--global` in the update commands. To include newly added skills, repeat the full installation command. If your agent was already open, start a fresh session in the project and check its skill picker. Codex and Antigravity can share the project's `.agents/skills` directory. Seeing a package in the install list confirms it is on disk. To check which skills the agent used for a task, ask for the names and the work each contributed.
+
+For an unpublished local checkout use `npx skills@latest add . --list` and `npx skills@latest add . --skill world-dynamics`. The [migration guide](benchmarks/catalog/README.md) maps ten former package names to their new owners. Install the replacement before removing an older copy. Check for local edits first. Old installation names are not aliases.
 
 ## How to use the skills
 
@@ -76,103 +80,68 @@ The [3D review guide](skills/creative-director/references/3d-review.md) adapts [
 | Package | What it does | Explore |
 | --- | --- | --- |
 | [`creative-director`](skills/creative-director) | Develops and selects creative concepts, then coordinates the specialists needed to deliver them. | [Choosing a direction](skills/creative-director/references/selection.md) · [Working across disciplines](skills/creative-director/references/coordination.md) |
+| [`portable-3d`](skills/portable-3d) | Builds one C++20 evaluator with a C boundary and separate native and web adapters. | [Core contract](skills/portable-3d/references/contract.md) · [Godot](skills/portable-3d/references/godot.md) · [Wasm](skills/portable-3d/references/wasm.md) |
+| [`make-3d`](skills/make-3d) | Models, lights and verifies editable props, characters and environments. | [World building](skills/make-3d/references/worlds.md) · [Example briefs](skills/make-3d/references/prompts.md) |
+| [`reconstruct-3d`](skills/reconstruct-3d) | Recovers usable cameras, geometry or view-dependent scenes from images and depth. | [Camera checks](skills/reconstruct-3d/references/capture.md) · [Mesh and splat delivery](skills/reconstruct-3d/references/representations.md) |
+| [`natural-environments`](skills/natural-environments) | Builds terrain, mapped districts, cliffs, water margins, habitats and settlements. | [Terrain and roots](skills/natural-environments/references/portable-terrain.md) · [Geography](skills/natural-environments/references/geospatial-worlds.md) · [Geology](skills/natural-environments/references/geological-modeling.md) |
+| [`world-dynamics`](skills/world-dynamics) | Samples wind and rain, updates fabric, transports dye and propagates shallow waves. | [Weather](skills/world-dynamics/references/weather.md) · [Cloth](skills/world-dynamics/references/cloth-runtime.md) · [Water](skills/world-dynamics/references/water-runtime.md) |
+| [`material-realism`](skills/material-realism) | Matches interiors, cut edges, optical response, physical weight, weathering and use. | [Material families](skills/material-realism/references/families.md) · [Light response](skills/material-realism/references/response.md) |
+| [`make-characters`](skills/make-characters) | Creates bodies, clothing and rigs, retargets motion and tests support and hand contacts. | [Bind](skills/make-characters/references/rig.md) · [Motion](skills/make-characters/references/character-motion.md) · [Contact](skills/make-characters/references/measure.md) |
+| [`make-games`](skills/make-games) | Builds playable loops and first-person walkthroughs with explicit movement and interaction rules. | [Actions](skills/make-games/references/actions.md) · [Navigation](skills/make-games/references/navigation.md) · [Walkthroughs](skills/make-games/references/photoreal-walkthroughs.md) |
+| [`interactive-3d`](skills/interactive-3d) | Fits cameras, maps pointers, checks selection and hands control back to the viewer. | [Portable math](skills/interactive-3d/references/viewer.md) · [Registration](skills/interactive-3d/references/registration.md) |
+| [`real-time-rendering`](skills/real-time-rendering) | Designs live lighting, materials, visibility, compositing and render passes. | [Optics](skills/real-time-rendering/references/optics.md) · [Surfaces](skills/real-time-rendering/references/shader-surfaces.md) · [Passes](skills/real-time-rendering/references/render-passes.md) |
+| [`make-animation`](skills/make-animation) | Directs and builds 2D, 3D, interactive and filmed motion, including timing, performance, camera and delivery. | [Skill guide](https://make-animation-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-animation-skill.novnski.chatgpt.site/) |
+| [`make-vfx`](skills/make-vfx) | Creates and integrates visual effects, from interactive shaders and particles to simulations, invisible repairs and compositing. | [Skill guide](https://make-vfx-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-vfx-skill.novnski.chatgpt.site/) |
+| [`make-sound`](skills/make-sound) | Designs instruments, Foley and mixes with explicit timing, playback and silence checks. | [Cue data](skills/make-sound/references/native.md) · [Browser audio](skills/make-sound/references/interaction.md) · [Mix](skills/make-sound/references/mix.md) |
 | [`better-design`](skills/better-design) | Designs and reviews websites, desktop and mobile apps, dashboards, navigation, Liquid Glass and interactive 3D. | [Skill guide](https://better-design-skill.novnski.chatgpt.site/) · [Example gallery](https://better-design-skill.novnski.chatgpt.site/examples/) |
-| [`make-sound`](skills/make-sound) | Designs interactive sound, Foley and mixes, then checks cues and silence. | [Browser audio](skills/make-sound/references/interaction.md) · [Film delivery](skills/make-sound/references/mix.md) |
-| [`icon-systems`](skills/icon-systems) | Extends icon families and checks exports in the real controls. | [Drawing guide](skills/icon-systems/references/construction.md) · [Host checks](skills/icon-systems/references/host.md) |
+| [`component-systems`](skills/component-systems) | Builds reusable controls, icon families and themes across web and native applications. | [Control checks](skills/component-systems/references/verification.md) · [Icons](skills/component-systems/references/icon-systems.md) |
 | [`data-graphics`](skills/data-graphics) | Builds explanatory figures and verifies the values in each representation. | [Choosing marks](skills/data-graphics/references/encoding.md) · [Data checks](skills/data-graphics/references/evidence.md) |
 | [`make-tui`](skills/make-tui) | Builds standalone CLIs and interactive terminal apps, including tools for existing websites, APIs and projects. | [Skill guide](https://make-tui-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-tui-skill.novnski.chatgpt.site/) |
-| [`make-animation`](skills/make-animation) | Directs and builds 2D, 3D, interactive and filmed motion, including timing, performance, camera and delivery. | [Skill guide](https://make-animation-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-animation-skill.novnski.chatgpt.site/) |
-| [`reconstruct-3d`](skills/reconstruct-3d) | Recovers usable cameras, geometry or view-dependent scenes from images and depth. | [Camera checks](skills/reconstruct-3d/references/capture.md) · [Mesh and splat delivery](skills/reconstruct-3d/references/representations.md) |
-| [`geospatial-worlds`](skills/geospatial-worlds) | Builds anchored districts, terrain, procedural ecosystems and aligned skies. | [Map import](skills/geospatial-worlds/references/map.md) · [Seeded populations](skills/geospatial-worlds/references/population.md) |
-| [`geological-modeling`](skills/geological-modeling) | Builds fractured cliffs, overhangs and rockfall from sections, scanned meshes or procedural solids. | [Whole mountain](skills/geological-modeling/references/range.md) · [Shape review](skills/geological-modeling/references/sections.md) · [Get scans and integrate GeoloJS](skills/geological-modeling/references/integration.md) |
-| [`natural-environments`](skills/natural-environments) | Shapes terrain, water, habitats and human use from a common history. | [Landforms](skills/natural-environments/references/landforms.md) · [Water](skills/natural-environments/references/water.md) · [Habitats](skills/natural-environments/references/habitats.md) |
-| [`make-3d`](skills/make-3d) | Models, lights and verifies editable props, characters and environments. | [World building](skills/make-3d/references/worlds.md) · [Example briefs](skills/make-3d/references/prompts.md) |
-| [`material-realism`](skills/material-realism) | Matches interiors, cut edges, optical response, physical weight, weathering and use. | [Material families](skills/material-realism/references/families.md) · [Light response](skills/material-realism/references/response.md) |
-| [`cloth-dynamics`](skills/cloth-dynamics) | Fits and animates fabric, garments and sails under load. | [Fabric and fit](skills/cloth-dynamics/references/fabric.md) · [Sails](skills/cloth-dynamics/references/wind.md) · [Panel replay](skills/cloth-dynamics/references/panel.md) |
-| [`make-characters`](skills/make-characters) | Builds editable bodies, faces, rigs, clothing and hair for exchange. | [Rig checks](skills/make-characters/references/rig.md) · [Wardrobe and groom](skills/make-characters/references/wardrobe.md) |
-| [`character-motion`](skills/character-motion) | Fits movement to a rig and checks feet, grips, props and release. | [Retargeting](skills/character-motion/references/retarget.md) · [Hand interactions](skills/character-motion/references/hands.md) |
-| [`real-time-rendering`](skills/real-time-rendering) | Selects and diagnoses live lighting, reflections and renderer architecture. | [Lighting paths](skills/real-time-rendering/references/lighting.md) · [Paired captures](skills/real-time-rendering/references/captures.md) |
-| [`photoreal-walkthroughs`](skills/photoreal-walkthroughs) | Builds first-person places that hold up at arm’s length and on the walk back. | [First playable room](skills/photoreal-walkthroughs/references/route.md) · [Daylight study](skills/photoreal-walkthroughs/references/daylight.md) · [Replay checks](skills/photoreal-walkthroughs/references/verification.md) |
-| [`make-games`](skills/make-games) | Builds and tests playable loops, levels, movement and real-time art. | [Locomotion](skills/make-games/references/locomotion.md) · [Example briefs](skills/make-games/references/prompts.md) |
-| [`make-vfx`](skills/make-vfx) | Creates and integrates visual effects, from interactive shaders and particles to simulations, invisible repairs and compositing. | [Skill guide](https://make-vfx-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-vfx-skill.novnski.chatgpt.site/) |
-| [`component-systems`](skills/component-systems) | Builds reusable controls with shared theme values and keyboard behavior. | [Token resolver](skills/component-systems/scripts/tokens.mjs) · [Tabs](skills/component-systems/scripts/tabs.mjs) |
-| [`interactive-3d`](skills/interactive-3d) | Frames 3D subjects and connects camera movement, picking and redraws. | [Viewport helpers](skills/interactive-3d/scripts/viewport.mjs) |
-| [`sprite-scenes`](skills/sprite-scenes) | Animates many 2D elements with stable layering and reproducible motion. | [Sprite pool and bounds](skills/sprite-scenes/scripts/sprites.mjs) |
-| [`shader-surfaces`](skills/shader-surfaces) | Attaches responsive materials to an image or surface. | [WebGL image plane](skills/shader-surfaces/scripts/surface.mjs) |
-| [`fluid-motion`](skills/fluid-motion) | Carries gesture motion through a field and controls how long it persists. | [Flow solver](skills/fluid-motion/scripts/flow.mjs) |
-| [`render-passes`](skills/render-passes) | Composes real-time effects while retaining the original scene. | [Compositor and filter helpers](skills/render-passes/scripts/composite.mjs) |
 
 ## Creative Director
 
-[Creative Director](skills/creative-director/SKILL.md) handles concept selection itself. For production work, **any of the twenty-five specialists can lead**. It chooses by the deliverable or the specific failure, reads that skill first and brings in another only for an unresolved decision. The [selection guide](skills/creative-director/references/selection.md) covers fair comparisons. The [coordination guide](skills/creative-director/references/coordination.md) covers overlapping tasks and what to verify across them.
+[Creative Director](skills/creative-director/SKILL.md) handles concept selection itself. For production work, **any of the seventeen specialists can lead**. It chooses by the deliverable or the specific failure, reads that skill first and brings in another only for an unresolved decision. The [selection guide](skills/creative-director/references/selection.md) covers fair comparisons. The [coordination guide](skills/creative-director/references/coordination.md) covers overlapping tasks and what to verify across them.
 
 | Request | Lead | Reason |
 | --- | --- | --- |
+| Share a prop animation across native and browser builds | Portable 3D | Host bindings should agree on the position of the same socket. |
 | Build a product page with a selectable model | Better Design | The page owns the visitor journey. Interactive 3D can handle selection. |
 | Fix a model whose selected part moves away from the pointer | Interactive 3D | The repair concerns camera and input coordinates. |
 | Recover the ferry terminal cameras from a photo set | Reconstruct 3D | A held-out landmark tests registration. |
-| Place the terminal, roads and water on a surveyed site | Geospatial Worlds | A common origin and height datum keep the shoreline aligned. |
-| Break up a smooth cliff behind a moving subject | Geological Modeling | A ledge reveals its underside as the camera moves, with an exposed scar and supported rubble below. |
+| Place the terminal, roads and water on a surveyed site | Natural Environments | A common origin and height datum keep the shoreline aligned. |
+| Break up a smooth cliff behind a moving subject | Natural Environments | A ledge reveals its underside as the camera moves, with an exposed scar and supported rubble below. |
 | Give the inlet a believable coast and a lived-in landing | Natural Environments | The valley shape, wave exposure, plants and routes explain where people could land. |
 | Build a ferry terminal kit with working doors | Make 3D | The geometry, pivots and reusable parts must survive export. |
 | Separate varnished timber, worn brass and red paint | Material Realism | Move one broad light over all three and inspect a cut or chipped edge. |
-| Refill the sail after a turn | Cloth Dynamics | The yard stays attached while the belly changes sides and the loose edge settles. |
+| Refill the sail after a turn | World Dynamics | The yard stays attached while the belly changes sides and the loose edge settles. |
 | Fit the keeper's jacket and preserve the animated blink | Make Characters | The bound asset and expressions must survive a new import. |
-| Retarget the keeper's hand to the moving rail | Character Motion | The contact must hold through the weight transfer. |
-| Build a photorealistic first-person tour of the ferry terminal after rain | Photoreal Walkthroughs | The wet deck, shaded cabin and engine sound must agree as the visitor walks back. |
+| Retarget the keeper's hand to the moving rail | Make Characters | The contact must hold through the weight transfer. |
+| Build a photorealistic first-person tour of the ferry terminal after rain | Make Games | The wet deck, shaded cabin and engine sound must agree as the visitor walks back. |
 | Fix the reflected pier disappearing at the cabin door | Real-Time Rendering | The main and mirrored cameras have different visibility. |
 | Fix a character getting stuck boarding the ferry | Make Games | The collision, motion and recovery must work during play. |
-| Make an ink wake continue after the finger lifts | Fluid Motion | The field must carry the gesture over time. |
+| Make an ink wake continue after the finger lifts | World Dynamics | The field must carry the gesture over time. |
 | Sync footfalls with the approved cut | Make Sound | The contact events are known. The timing and sound still need work. |
-| Complete the missing toolbar symbols | Icon Systems | The new drawings need to match existing glyphs in use. |
+| Complete the missing toolbar symbols | Component Systems | The new drawings need to match existing glyphs in use. |
 | Explain why a rate changes after filtering | Data Graphics | The population, denominator and visible marks have to agree. |
-| Find a halo introduced by a blur pass | Render Passes | Compare the image and alpha before and after the pass. |
+| Find a halo introduced by a blur pass | Real-Time Rendering | Compare the image and alpha before and after the pass. |
 
 A single agent can use these skills in one session. Calling Creative Director does not install the other packages or start additional agents.
 
 For a difficult choice, use the [decision guide](skills/creative-director/references/decisions.md). Show the moment that makes each contender distinctive, the condition that could reverse the choice and what the winning direction contributes. If someone reports a problem, revisit the exact point in the experience. Check a neighboring state after the change. Store any comparison history outside a fresh build.
 
-## Reconstruct 3D
+## Portable 3D
 
-Use [Reconstruct 3D](skills/reconstruct-3d/SKILL.md) for a [single photographed object](skills/reconstruct-3d/references/objects.md), a calibrated scene, scan repair or splat handoff. The optional [camera importer](skills/reconstruct-3d/scripts/cameras.py) uses Blender or Angelo's bundled Python to check a supplied solve. Running inference requires the selected solver and its own compatible hardware and model rights.
-
-```sh
-npx skills@latest add novnski/skills --skill reconstruct-3d
-```
-
-> Recover the workshop from these overlapping photographs. Keep a doorway measurement for scale and reserve a different measurement for verification. Show which parts of the back wall are inferred.
-
-## Geospatial Worlds
-
-Use [Geospatial Worlds](skills/geospatial-worlds/SKILL.md) for mapped places, reproducible natural environments and [sky alignment](skills/geospatial-worlds/references/atmosphere.md). Its [small-area importer](skills/geospatial-worlds/scripts/local_map.py) reads a documented GeoJSON subset in Blender or Angelo with no downloads. Supply a known origin and elevations. Full GIS datasets and procedural generators need their own compatible tools.
+Use [Portable 3D](skills/portable-3d/SKILL.md) for a reusable interactive library or a migration from a single engine. [The C++20 example](skills/portable-3d/references/contract.md) needs only a C++20 compiler. It evaluates glTF-style transforms behind a C API. The host loads the actual file, binds nodes and owns the clock, input, rendering, physics, sound and scene lifetime. The [integration replay](benchmarks/portable/README.md) adds optional engine tooling.
 
 ```sh
-npx skills@latest add novnski/skills --skill geospatial-worlds
+npx skills@latest add novnski/skills --skill portable-3d
 ```
 
-> Build two adjacent riverfront blocks from this extract. Keep mapped buildings separate from planted trees. Check the bridge elevation, a known distance and the shadow of a north-facing wall.
-
-## Geological Modeling
-
-Use [Geological Modeling](skills/geological-modeling/SKILL.md) when a cliff needs believable volume. Establish the entire divide and its drainage first, then carry the structure through the upper wall, broken slopes and submerged foot. Test one section from two angles and inspect the full range in motion. For distant mountains use the [relief grid and ridge guide](skills/geological-modeling/references/distant-ridges.md). The [offline wall workflow](skills/geological-modeling/references/wall-workflow.md) includes a runnable Node.js example, OBJ export, Three.js integration and triangle-level shoreline queries. The [integration guide](skills/geological-modeling/references/integration.md) covers a manual workflow, an optional Node.js 22+ Poly Haven asset helper and a pinned Three.js example. Downloads require network access. No external package is needed for the manual workflow.
-
-```sh
-npx skills@latest add novnski/skills --skill geological-modeling
-```
-
-> Preserve the camera and the river. Model one undercut where the wall turns, trace a broken slab downhill and check the opening in clay before restoring the wet stone and fog.
-
-## Natural Environments
-
-Use [Natural Environments](skills/natural-environments/SKILL.md) for a believable landscape or a setting that feels unfinished behind a strong subject. Start with the processes that formed the place. Follow water and debris downhill, choose regionally plausible vegetation and wildlife, and show how people adapted to the ground. Use [rooted vegetation](skills/natural-environments/references/root-sites.md) for area-weighted placement and wind. The optional [WGSL shoreline helper](skills/natural-environments/scripts/shore-contact.wgsl) handles directional impact masks and fading coverage inside a host shader. The optional [terrain check](skills/natural-environments/references/terrain-fields.md) takes a north-up metric ASCII elevation grid and needs Python 3.9+ with no extra packages.
-
-```sh
-npx skills@latest add novnski/skills --skill natural-environments
-```
-
-> Keep my boat and camera. Give the pass a glacial history and a sheltered landing. Show how the valley continues below the water, where loose rock accumulates and what changes when the tide drops. Review the background once without the boat.
+> Use $portable-3d to keep my working editor and move one animated assembly to a shared C++ core. Load the GLB in Godot first and the browser through Wasm. Verify the last child and its socket after a reverse seek, moving the parent and reloading the file.
 
 ## Make 3D
+
+The [portable geometry checks](skills/make-3d/references/geometry.md) measure the evaluated result once the host supplies its mesh and transforms.
 
 Use [Make 3D](skills/make-3d/SKILL.md) for an editable prop, modular world or still. It covers [modeling and UVs](skills/make-3d/references/modeling.md), [supporting figures](skills/make-3d/references/characters.md), [lighting and camera](skills/make-3d/references/look.md) and [asset exchange](skills/make-3d/references/delivery.md). Use the project's authoring tools and intended importer. The contact check runs inside Blender or a compatible Angelo build. The optional [surface and light study](skills/make-3d/references/surface-study.md) uses the Blender 5.3 compositor API to isolate diffuse indirect light in Cycles.
 
@@ -186,7 +155,65 @@ npx skills@latest add novnski/skills --skill make-3d
 
 > Use $make-3d to make a folding market sign. Keep the width editable. Show the hinge halfway open and prove the feet still touch after changing the width. Reopen the exported model and measure it.
 
+## Reconstruct 3D
+
+Use the [C++ camera replay](skills/reconstruct-3d/references/calibration.md) for reprojection and scale checks without a DCC installation.
+
+Use [Reconstruct 3D](skills/reconstruct-3d/SKILL.md) for a [single photographed object](skills/reconstruct-3d/references/objects.md), a calibrated scene, scan repair or splat handoff. The optional [camera importer](skills/reconstruct-3d/scripts/cameras.py) uses Blender or Angelo's bundled Python to check a supplied solve. Running inference requires the selected solver and its own compatible hardware and model rights.
+
+```sh
+npx skills@latest add novnski/skills --skill reconstruct-3d
+```
+
+> Recover the workshop from these overlapping photographs. Keep a doorway measurement for scale and reserve a different measurement for verification. Show which parts of the back wall are inferred.
+
+## Natural Environments
+
+For a reusable world, start with [C++ terrain and population](skills/natural-environments/references/portable-terrain.md). Keep the terrain seed and planting sites independent of the renderer.
+
+Use [Natural Environments](skills/natural-environments/SKILL.md) for a believable landscape or a setting that feels unfinished behind a strong subject. Start with the processes that formed the place. Follow water and debris downhill, choose regionally plausible vegetation and wildlife, and show how people adapted to the ground. Use [rooted vegetation](skills/natural-environments/references/root-sites.md) for area-weighted placement and wind. The optional [WGSL shoreline helper](skills/natural-environments/scripts/shore-contact.wgsl) handles directional impact masks and fading coverage inside a host shader. The optional [terrain check](skills/natural-environments/references/terrain-fields.md) takes a north-up metric ASCII elevation grid and needs Python 3.9+ with no extra packages.
+
+```sh
+npx skills@latest add novnski/skills --skill natural-environments
+```
+
+> Keep my boat and camera. Give the pass a glacial history and a sheltered landing. Show how the valley continues below the water, where loose rock accumulates and what changes when the tide drops. Review the background once without the boat.
+
+### Geospatial Worlds
+
+Use [Geospatial Worlds](skills/natural-environments/references/geospatial-worlds.md) for mapped places, reproducible natural environments and [sky alignment](skills/natural-environments/references/atmosphere.md). Its [small-area importer](skills/natural-environments/scripts/local_map.py) reads a documented GeoJSON subset in Blender or Angelo with no downloads. Supply a known origin and elevations. Full GIS datasets and procedural generators need their own compatible tools.
+
+> Build two adjacent riverfront blocks from this extract. Keep mapped buildings separate from planted trees. Check the bridge elevation, a known distance and the shadow of a north-facing wall.
+
+### Geological Modeling
+
+Use [Geological Modeling](skills/natural-environments/references/geological-modeling.md) when a cliff needs believable volume. Establish the entire divide and its drainage first, then carry the structure through the upper wall, broken slopes and submerged foot. Test one section from two angles and inspect the full range in motion. For distant mountains use the [relief grid and ridge guide](skills/natural-environments/references/distant-ridges.md). The [offline wall workflow](skills/natural-environments/references/wall-workflow.md) includes a runnable Node.js example, OBJ export, Three.js integration and triangle-level shoreline queries. The [integration guide](skills/natural-environments/references/integration.md) covers a manual workflow, an optional Node.js 22+ Poly Haven asset helper and a pinned Three.js example. Downloads require network access. No external package is needed for the manual workflow.
+
+> Preserve the camera and the river. Model one undercut where the wall turns, trace a broken slab downhill and check the opening in clay before restoring the wet stone and fog.
+
+## World Dynamics
+
+Use [World Dynamics](skills/world-dynamics/SKILL.md) to connect one spatial weather field to moving fabric, retained flow and water. The [wind and rainfall sampler](skills/world-dynamics/references/weather.md), [panel solver](skills/world-dynamics/references/cloth-runtime.md) and [water queries](skills/world-dynamics/references/water-runtime.md) use C++20. The [pier replay](benchmarks/portable/pier.md) combines exposed and sheltered fabric, water, vegetation and material response.
+
+```sh
+npx skills@latest add novnski/skills --skill world-dynamics
+```
+
+> Send a gust across the pier. Check when the exposed flag moves, why the covered cloth barely stirs, where the first wave arrives and what stays dark after the rain stops.
+
+### Cloth Dynamics
+
+Use [Cloth Dynamics](skills/world-dynamics/references/cloth-dynamics.md) for clothing, sails, flags, drapes and fabric contact. Use the production solver where available or try the optional [small JavaScript proxy](skills/world-dynamics/scripts/panel.mjs) with a triangulated rest mesh, constraint links and anchors. It has no package dependencies. Verify the detailed surface in motion after transferring the deformation.
+
+> Keep my existing rig. Let the jacket lag behind a turn, bunch at the elbow and settle after the hand returns. Check inside the sleeve at the fastest frame.
+
+### Fluid Motion
+
+Use [Fluid Motion](skills/world-dynamics/references/fluid-motion.md) when an action should leave a wake. The dye solver returns velocity and dye arrays. The separate [shore-wave module](skills/world-dynamics/references/shore-waves.md) propagates surface motion across a fixed bed and transports foam. Run `node skills/world-dynamics/scripts/wave-report.mjs` to check its behavior. Supply a fixed tick and a way to display or sample the field. The guide also covers moving a larger field to GPU textures. A [stroke fixture](skills/world-dynamics/examples/stroke.json) and [replay helpers](skills/world-dynamics/scripts/replay.mjs) compare direction, decay and wall behavior in physical units.
+
 ## Material Realism
+
+Use the [native material response](skills/material-realism/references/portable.md) to check how a cut, coating or water film changes under a moving light.
 
 Use [Material Realism](skills/material-realism/SKILL.md) when different objects all look like glossy plastic. Follow the stock through its thickness, distinguish surface treatments from damage and check the object after changing light and viewpoint. The optional [WGSL helpers](skills/material-realism/scripts/response.wgsl) provide a reference for direct lighting, soft woven response and timber coordinates in a custom WebGPU renderer.
 
@@ -196,17 +223,9 @@ npx skills@latest add novnski/skills --skill material-realism
 
 > Keep this boat's silhouette. Make the planks, sawn ends, joints, worn finish, braid and metal fittings read as different materials at the same exposure. Show what gets wet and what stays protected.
 
-## Cloth Dynamics
-
-Use [Cloth Dynamics](skills/cloth-dynamics/SKILL.md) for clothing, sails, flags, drapes and fabric contact. Use the production solver where available or try the optional [small JavaScript proxy](skills/cloth-dynamics/scripts/panel.mjs) with a triangulated rest mesh, constraint links and anchors. It has no package dependencies. Verify the detailed surface in motion after transferring the deformation.
-
-```sh
-npx skills@latest add novnski/skills --skill cloth-dynamics
-```
-
-> Keep my existing rig. Let the jacket lag behind a turn, bunch at the elbow and settle after the hand returns. Check inside the sleeve at the fastest frame.
-
 ## Make Characters
+
+Test the [portable contact measurements](skills/make-characters/references/measure.md) against a moving support before diagnosing the render mesh.
 
 Use [Make Characters](skills/make-characters/SKILL.md) for the editable body, deformation, wardrobe, groom and skeletal export. Work in the existing authoring tool and the actual destination. Its optional [skin and morph checker](skills/make-characters/scripts/check_skin.py) runs in Blender or compatible Angelo. The [tool guide](skills/make-characters/references/tools.md) distinguishes generator code, asset rights, platform limits and small integration checks. No character generator is required.
 
@@ -216,39 +235,15 @@ npx skills@latest add novnski/skills --skill make-characters
 
 > Use $make-characters to fit this coat to my keeper. Preserve the existing skeleton, reach overhead and show that the blink still plays after reimport.
 
-## Character Motion
+### Character Motion
 
-Use [Character Motion](skills/character-motion/SKILL.md) for movement on a rig, gait, hand layers, IK and prop transfer. Supply the rig and an authorized performance or intended action. The optional [contact measurement](skills/character-motion/references/measure.md) reads marked origins in Blender or Angelo. Check live game response separately.
+Use [Character Motion](skills/make-characters/references/character-motion.md) for movement on a rig, gait, hand layers, IK and prop transfer. Supply the rig and an authorized performance or intended action. The optional [contact measurement](skills/make-characters/references/measure.md) reads marked origins in Blender or Angelo. Check live game response separately.
 
-```sh
-npx skills@latest add novnski/skills --skill character-motion
-```
-
-> Use $character-motion to keep the courier's hand on a moving rail. Preserve the arm reach, test two grips and show the worst fingertip drift before release.
-
-## Real-Time Rendering
-
-Use [Real-Time Rendering](skills/real-time-rendering/SKILL.md) for a renderer or a visible lighting failure in a native or browser project. Start with the [host pipeline](skills/real-time-rendering/references/pipeline.md). The optional [view comparator](skills/real-time-rendering/scripts/view-pair.mjs) accepts captured RGBA buffers in a browser or Node.js with no extra packages. Live profiling requires the intended build and device.
-
-Use the [weather guide](skills/real-time-rendering/references/weather.md) to follow one storm through the sky, cloud shadows, wet surfaces, reflections and sound. Measure the transition as well as the settled scene.
-
-```sh
-npx skills@latest add novnski/skills --skill real-time-rendering
-```
-
-> Use $real-time-rendering to reproduce the flash as I back through this doorway. Compare direct light, bounce and reflections at a locked exposure and recheck the repaired crossing in both directions.
-
-## Photoreal Walkthroughs
-
-Use [Photoreal Walkthroughs](skills/photoreal-walkthroughs/SKILL.md) when the experience is exploring a place on foot. It turns the techniques in the [Afterlight article](https://developers.openai.com/blog/building-afterlight-with-astra) into an original [walkthrough brief](skills/photoreal-walkthroughs/references/route.md), then connects [materials and water](skills/photoreal-walkthroughs/references/surfaces.md) with [movement and spatial sound](skills/photoreal-walkthroughs/references/presence.md). Use the target engine and device for live checks. The optional [courtyard lighting example](skills/photoreal-walkthroughs/references/daylight.md#run-a-courtyard-study) runs with Node.js and no extra packages.
-
-```sh
-npx skills@latest add novnski/skills --skill photoreal-walkthroughs
-```
-
-> Use $photoreal-walkthroughs to build a glasshouse after rain in the browser. Give me a playable room early. Show how green light reaches the shelf, then follow a roof bar across a puddle and check the return trip with sound.
+> Use $make-characters to keep the courier's hand on a moving rail. Preserve the arm reach, test two grips and show the worst fingertip drift before release.
 
 ## Make Games
+
+The native guides cover [interaction approval and cancellation](skills/make-games/references/actions.md), [navigation](skills/make-games/references/navigation.md), [footfalls](skills/make-games/references/footfalls.md) and a [daylight study](skills/make-games/references/daylight-native.md).
 
 Use [Make Games](skills/make-games/SKILL.md) for an original playable build or a repair to [gameplay](skills/make-games/references/play.md), movement, [asset integration](skills/make-games/references/integration.md) or [real-time rendering](skills/make-games/references/rendering.md). Supply the project toolchain and a runnable target. The optional [route checker](skills/make-games/references/evidence.md) reads recorded events, frame intervals and contacts with Node.js 18 or later. The checker runs locally without an engine, asset downloads or a paid service.
 
@@ -260,7 +255,45 @@ npx skills@latest add novnski/skills --skill make-games
 
 The [replay kit](benchmarks/3d-games) covers a small Blender scene, a keyboard puzzle, [character contact](benchmarks/3d-games/characters.md) and [light through a doorway](benchmarks/3d-games/lighting.md). The [source map](benchmarks/3d-games/sources.md) traces the production methods and their limits. For photographic targets follow the [visual benchmark](benchmarks/3d-games/realism.md), [reference-led art workflow](skills/make-3d/references/realism.md) and [native game checks](skills/make-games/references/fidelity.md). Report visual quality, playability and performance separately.
 
+### Photoreal Walkthroughs
+
+Use [Photoreal Walkthroughs](skills/make-games/references/photoreal-walkthroughs.md) when the experience is exploring a place on foot. It turns the techniques in the [Afterlight article](https://developers.openai.com/blog/building-afterlight-with-astra) into an original [walkthrough brief](skills/make-games/references/route.md), then connects [materials and water](skills/make-games/references/surfaces.md) with [movement and spatial sound](skills/make-games/references/presence.md). Use the target engine and device for live checks. The optional [courtyard lighting example](skills/make-games/references/daylight.md#run-a-courtyard-study) runs with Node.js and no extra packages.
+
+> Use $make-games to build a glasshouse after rain in the browser. Give me a playable room early. Show how green light reaches the shelf, then follow a roof bar across a puddle and check the return trip with sound.
+
+## Interactive 3D
+
+Start with the [C++20 camera and ray helper](skills/interactive-3d/references/viewer.md) for a shared viewer. Feed it the active viewport and actual camera transform. Recheck the selected landmark at different aspect ratios.
+
+Use [Interactive 3D](skills/interactive-3d/SKILL.md) to frame a moving object, map pointer hits and hand control between a camera move and the user. Supply the scene bounds, camera and renderer. The optional browser clock uses animation frames and page visibility. For scroll-driven camera changes, see [scene handoffs](skills/interactive-3d/references/scroll-scenes.md). The [registration guide](skills/interactive-3d/references/registration.md) covers matching actual hit locations with projected landmarks, occlusion and idle redraws.
+
+## Real-Time Rendering
+
+Begin with the [portable numerical probes](skills/real-time-rendering/references/optics.md) when a surface or pass must match across backends.
+
+Use [Real-Time Rendering](skills/real-time-rendering/SKILL.md) for a renderer or a visible lighting failure in a native or browser project. Start with the [host pipeline](skills/real-time-rendering/references/pipeline.md). The optional [view comparator](skills/real-time-rendering/scripts/view-pair.mjs) accepts captured RGBA buffers in a browser or Node.js with no extra packages. Live profiling requires the intended build and device.
+
+Use the [weather guide](skills/real-time-rendering/references/weather.md) to follow one storm through the sky, cloud shadows, wet surfaces, reflections and sound. Measure the transition as well as the settled scene.
+
+```sh
+npx skills@latest add novnski/skills --skill real-time-rendering
+```
+
+> Use $real-time-rendering to reproduce the flash as I back through this doorway. Compare direct light, bounce and reflections at a locked exposure and recheck the repaired crossing in both directions.
+
+### Shader Surfaces
+
+Use [Shader Surfaces](skills/real-time-rendering/references/shader-surfaces.md) to keep a texture and its material response registered to an image. The supplied image plane needs a WebGL 2 canvas and a decoded image permitted for texture upload. The host controls timing and fallback visibility. Use [material diagnostics](skills/real-time-rendering/references/material.md) to inspect layers and compare named regions under fixed lighting.
+
+### Render Passes
+
+Use [Render Passes](skills/real-time-rendering/references/render-passes.md) when a finish needs several samples or intermediate images. Supply a renderer that can allocate two targets, draw fullscreen passes and present a texture. The module coordinates their lifetimes and includes blur weights and a highlight function. The [pass checks](skills/real-time-rendering/references/diagnosis.md) cover buffer ownership, history resets, the output transform and composited edges.
+
+For a focus pull or a trail behind a moving edge, use [focus and history checks](skills/real-time-rendering/references/focus-history.md) with the optional GLSL helpers for signed blur radius and previous-view depth.
+
 ## Make Sound
+
+For a shared runtime use [portable cues and signal checks](skills/make-sound/references/native.md) and leave playback with the host.
 
 Use [Make Sound](skills/make-sound/SKILL.md) for interactive audio, Foley, cue timing and film mixes. Its [Web Audio helpers](skills/make-sound/scripts/audio.mjs) and [event verifier](skills/make-sound/scripts/cues.mjs) work without a sound service. The [mix analyzer](skills/make-sound/scripts/mix.py) uses Python 3.9+ for ordinary integer PCM WAV files. Install FFmpeg and ffprobe only for the optional encoded-media and picture checks. A level meter cannot judge whether a mix feels right.
 
@@ -268,49 +301,21 @@ When a project needs new clips, Make Sound recommends the optional **@Sound** pl
 
 > Use $make-sound to make the four switches in this exhibit sound distinct but related. Keep the mute control. Check rapid repeats, interrupted input and the sound after leaving the page.
 
-## Icon Systems
+## Component Systems
 
-Use [Icon Systems](skills/icon-systems/SKILL.md) to draw an original missing glyph or reconcile a whole family. [Inventory SVGs](skills/icon-systems/scripts/inventory.py) with Python 3.9+, compare a calibration specimen at shipping sizes, then [check the actual controls](skills/icon-systems/scripts/control.mjs) with the project's E2E tools.
+Use [Component Systems](skills/component-systems/SKILL.md) to make a control work across parents and appearances. The [verification guide](skills/component-systems/references/verification.md) covers optical alignment, geometry, focus, loading, native adapters and replaying interactions. The token resolver works in a modern JavaScript runtime. The keyboard adapter requires a labelled browser tablist, button tabs and panels. Native projects can use the same state and token model with platform controls. Use the [inventory checker](skills/component-systems/scripts/inventory.mjs) to compare state coverage and changes under a matched scope.
 
-> Use $icon-systems to add a pin and unpin pair to the existing toolbar. Show them beside the current icons at 16 and 24 pixels and verify keyboard activation and names in both states.
+### Icon Systems
+
+Use [Icon Systems](skills/component-systems/references/icon-systems.md) to draw an original missing glyph or reconcile a whole family. [Inventory SVGs](skills/component-systems/scripts/inventory.py) with Python 3.9+, compare a calibration specimen at shipping sizes, then [check the actual controls](skills/component-systems/scripts/control.mjs) with the project's E2E tools.
+
+> Use $component-systems to add a pin and unpin pair to the existing toolbar. Show them beside the current icons at 16 and 24 pixels and verify keyboard activation and names in both states.
 
 ## Data Graphics
 
 Use [Data Graphics](skills/data-graphics/SKILL.md) to design a chart, report or figure. A [series helper](skills/data-graphics/scripts/series.mjs) preserves gaps, isolated points and stable keys. [Verify source rows](skills/data-graphics/scripts/verify.py) using Python 3.9+ and independent observations from marks, tables and exports. The [browser reader](skills/data-graphics/scripts/marks.mjs) handles calibrated SVG circles. Adapt the observation step for native or custom drawing. The calculation and visual review remain separate.
 
 > Use $data-graphics to compare the monthly attendance rates for these venues. Show missing months as gaps. Filter one venue out, restore it and check that the chart, table and exported totals still agree.
-
-## Implementation skills
-
-Each of these six packages works on its own. Start with the problem you have or let Creative Director select a skill once the concept is clear. Each one includes original ES modules, integration examples and checks for the finished work. The modules require no third-party packages. Use the relevant pieces in your project, where they can be maintained with the host code.
-
-To install one from a local checkout, run `npx skills@latest add . --skill fluid-motion` with the package name you need.
-
-### Component Systems
-
-Use [Component Systems](skills/component-systems/SKILL.md) to make a control work across parents and appearances. The [verification guide](skills/component-systems/references/verification.md) covers optical alignment, geometry, focus, loading, native adapters and replaying interactions. The token resolver works in a modern JavaScript runtime. The keyboard adapter requires a labelled browser tablist, button tabs and panels. Native projects can use the same state and token model with platform controls. Use the [inventory checker](skills/component-systems/scripts/inventory.mjs) to compare state coverage and changes under a matched scope.
-
-### Interactive 3D
-
-Use [Interactive 3D](skills/interactive-3d/SKILL.md) to frame a moving object, map pointer hits and hand control between a camera move and the user. Supply the scene bounds, camera and renderer. The optional browser clock uses animation frames and page visibility. For scroll-driven camera changes, see [scene handoffs](skills/interactive-3d/references/scroll-scenes.md). The [registration guide](skills/interactive-3d/references/registration.md) covers matching actual hit locations with projected landmarks, occlusion and idle redraws.
-
-### Sprite Scenes
-
-Use [Sprite Scenes](skills/sprite-scenes/SKILL.md) for animated marks, atlas sprites and bursts. Supply a ticker and drawing functions. The pool, seed and bounds calculations work in plain JavaScript without a canvas or GPU. The [atlas and lifetime checks](skills/sprite-scenes/scripts/atlas.mjs) cover trimmed pivots, edge extrusion and the draw order of recycled objects.
-
-### Shader Surfaces
-
-Use [Shader Surfaces](skills/shader-surfaces/SKILL.md) to keep a texture and its material response registered to an image. The supplied image plane needs a WebGL 2 canvas and a decoded image permitted for texture upload. The host controls timing and fallback visibility. Use [material diagnostics](skills/shader-surfaces/references/material.md) to inspect layers and compare named regions under fixed lighting.
-
-### Fluid Motion
-
-Use [Fluid Motion](skills/fluid-motion/SKILL.md) when an action should leave a wake. The dye solver returns velocity and dye arrays. The separate [shore-wave module](skills/fluid-motion/references/shore-waves.md) propagates surface motion across a fixed bed and transports foam. Run `node skills/fluid-motion/scripts/wave-report.mjs` to check its behavior. Supply a fixed tick and a way to display or sample the field. The guide also covers moving a larger field to GPU textures. A [stroke fixture](skills/fluid-motion/examples/stroke.json) and [replay helpers](skills/fluid-motion/scripts/replay.mjs) compare direction, decay and wall behavior in physical units.
-
-### Render Passes
-
-Use [Render Passes](skills/render-passes/SKILL.md) when a finish needs several samples or intermediate images. Supply a renderer that can allocate two targets, draw fullscreen passes and present a texture. The module coordinates their lifetimes and includes blur weights and a highlight function. The [pass checks](skills/render-passes/references/diagnosis.md) cover buffer ownership, history resets, the output transform and composited edges.
-
-For a focus pull or a trail behind a moving edge, use [focus and history checks](skills/render-passes/references/focus-history.md) with the optional GLSL helpers for signed blur radius and previous-view depth.
 
 ## Better Design
 
@@ -447,6 +452,8 @@ Use the [terminal evidence guide](skills/make-tui/references/verification.md#com
 
 ## Make Animation
 
+Use the [C++ sprite pool](skills/make-animation/scripts/sprites.hpp) to keep lifetime, pivot and draw order stable across hosts.
+
 [Explore the films and interactive work](https://make-animation-skill.novnski.chatgpt.site/) · [Read the skill](skills/make-animation/SKILL.md) · [See the benchmarks](benchmarks/make-animation)
 
 ```sh
@@ -465,7 +472,13 @@ Make Animation also offers an optional [full-rate scan](skills/make-animation/re
 
 For screen recordings and product films, the [editorial guide](skills/make-animation/references/editorial.md) covers frame budgets, crop trials, visual continuity, captions and audio cues. For interactive pieces, the [web production guide](skills/make-animation/references/production-web.md) covers renderer choice and event timing.
 
+### Sprite Scenes
+
+Use [Sprite Scenes](skills/make-animation/references/sprite-scenes.md) for animated marks, atlas sprites and bursts. Supply a ticker and drawing functions. The pool, seed and bounds calculations work in plain JavaScript without a canvas or GPU. The [atlas and lifetime checks](skills/make-animation/scripts/atlas.mjs) cover trimmed pivots, edge extrusion and the draw order of recycled objects.
+
 ## Make VFX
+
+The [C++ effects sampler](skills/make-vfx/scripts/effects.hpp) separates timing and source response from the host render passes.
 
 [Explore the effects](https://make-vfx-skill.novnski.chatgpt.site/) · [Read the skill](skills/make-vfx/SKILL.md) · [See the benchmarks](benchmarks/make-vfx)
 

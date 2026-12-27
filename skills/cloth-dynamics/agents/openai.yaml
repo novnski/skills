@@ -1,4 +1,0 @@
-interface:
-  display_name: "Cloth Dynamics"
-  short_description: "Fit and animate garments, sails and fabric under load"
-  default_prompt: "Use $cloth-dynamics to match the textile to the construction and test its attachments, folds, collisions and recovery through a full movement."

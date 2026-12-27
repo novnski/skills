@@ -17,3 +17,12 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/validate.mjs
+      - run: node scripts/catalog-audit.mjs
+      - name: Build portable C++20 examples without a host SDK
+        run: |
+          cmake -S benchmarks/portable -B "$RUNNER_TEMP/portable" -DCMAKE_BUILD_TYPE=Release
+          cmake --build "$RUNNER_TEMP/portable" --parallel 2
+      - name: Replay the native examples and check repeatability
+        run: |
+          ctest --test-dir "$RUNNER_TEMP/portable" --output-on-failure
+          node benchmarks/portable/replay.mjs "$RUNNER_TEMP/portable" "$RUNNER_TEMP/native.json"

@@ -1,4 +1,4 @@
 interface:
   display_name: "Natural Environments"
-  short_description: "Shape land, water and habitats from the same history"
-  default_prompt: "Use $natural-environments to rebuild the valley around my subject. Follow the rock structure, runoff, shoreline, wildlife and paths through one connected landscape, then check the result from the actual camera."
+  short_description: "Map districts, shape cliffs and connect land, water and life"
+  default_prompt: "Use $natural-environments to build a harbor from map data. Check scale, seams and sun direction, then trace the valley from cliff overhangs and rockfall to runoff, shore, wildlife and paths. Inspect both cameras."

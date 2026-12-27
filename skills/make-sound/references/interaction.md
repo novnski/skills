@@ -1,13 +1,13 @@
 # Interactive sound
 
-Agree on the event and its owner. Use a separate ID per press, even when repeating a pitch. Schedule audio against the audio context clock and use the same event to change the visual state. Capture the input timestamp, voice scheduling, visual change, release and voice completion on a single reporting clock. Record IDs and numeric observations only.
+Agree on the event and its owner. Use a separate ID per press, even when repeating a pitch. Schedule against the host audio clock and use the same event to change the visual state. Capture the input timestamp, voice scheduling, visual change, release and voice completion on a single reporting clock. Keep traces to IDs, event kinds, route states and numeric observations. See [the native guide](native.md) for portable cues, spatial gain and complete audio blocks.
 
 ## Wire a small instrument
 
 Use the existing bus. In a new browser instrument, create or resume the context on an intentional user gesture. Insert the recorder only for a local test. The voice bank connects to a supplied bus without changing the destination. Customize the envelope, sound source and voice limit to the instrument.
 
 ```js
-import { listenToBus, voiceBank } from "./audio.mjs";
+import { listenToBus, voiceBank } from "./scripts/audio.mjs";
 
 // Inside the host's audio enable action
 await context.resume();
@@ -41,6 +41,8 @@ Save a JSON sheet derived from the intended behavior. This particular example ex
 ```
 
 Run `node scripts/cues.mjs sheet.json trace.json` from this skill. Code 0 means the stated checks matched, 1 means a mismatch, and 2 means invalid or incomplete evidence. The independent trace contains `events` with `id`, `kind`, `t` and optional `hz`, and `levels` with `t` and `peak` or a suspended `state`. Times are milliseconds. Each cue uses its input event unless the sheet supplies `atMs`. Use `leadMs` for an intentional anticipation. Include `visualMs` for a measured visual event and `tailMs` for a voice that requires release and completion.
+
+For an external trace, validate the tap before scoring. Keep every inactive timestamp and its state, omitting the peak as the bundled probe does. The verifier treats any numeric peak as live. A row like `{"t":610,"state":"suspended","peak":0}` can falsely pass a quiet check. An unconnected analyser can also return zeros while the context runs. Establish a known signal on the same route before and after the rest, record mute separately and report missing coverage as unverified. During a mute test confirm that a signal still reaches the mute control. Polling can miss short transients between samples.
 
 Probe a quiet bus per cue or isolate the relevant voice. A mixed signal cannot prove which source produced it. The observed onset is approximate and includes analysis-window and polling uncertainty. A scheduled frequency alone does not establish perceived pitch. Analyser output can cancel during downmix. Inspect stereo channels and decoded output separately. For overlapping music, use per-stem captures and compare the full mix by ear.
 

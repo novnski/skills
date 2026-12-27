@@ -1,4 +1,0 @@
-interface:
-  display_name: "Photoreal Walkthroughs"
-  short_description: "Build and test lifelike first-person environments"
-  default_prompt: "Use $photoreal-walkthroughs to build a walkable glasshouse after rain and verify its light, reflections and sound on the return trip."

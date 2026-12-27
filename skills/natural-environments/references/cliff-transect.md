@@ -19,7 +19,7 @@ For the [Worldfold gorge reference](https://x.com/Ben__Springer/status/213694610
 
 ## Register the final contact
 
-For a steep bank use a section along the valley and a local elevation. With the optional Geological Modeling module, `sampleWall(wall, z, y)` interpolates the indexed face directly in that frame. Sample zero, low and high tide. Transform each hit to the shared scene frame. A null sample is an absent section. Never silently snap an absent hit to the nearest endpoint.
+For a steep bank use a section along the valley and a local elevation. In the [wall workflow](wall-workflow.md), `sampleWall(wall, z, y)` interpolates the indexed face directly in that frame. Sample zero, low and high tide. Transform each hit to the shared scene frame. A null sample is an absent section. Never silently snap an absent hit to the nearest endpoint.
 
 - At constant tide, walk the exposed edge including narrow coves and protruding boulders. Reconstruct the boundary from the selected water level, reconcile loose geometry and flood only the connected wet region. Store the height or volume used, distance sign and resolution alongside the mesh revision. A nearest point on the old apron is a poor substitute below a shelf.
 - At fixed rock geometry, compare a rising crest, peak, withdrawal and a later repeat. The source can vanish before the foam and the surface film. Check a sheltered pocket at the same distance from water. An exposed wall and a protected inlet should react differently. For redirected flow and a moving bed, use a solver that represents those processes.

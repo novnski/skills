@@ -1,6 +1,6 @@
 # Check a character in an assembled scene
 
-Use this for a figure supporting a 3D composition. When the deliverable is the character itself, use the installed `make-characters` skill if available. For retargeting or a grip on an existing rig, use `character-motion`. An asset-only request needs no controller or film.
+Use this for a figure supporting a 3D composition. Use `make-characters` if available when the deliverable is the character itself, a retargeted motion or a grip on an existing rig. An asset-only request needs no controller or film.
 
 ## Establish the role and scale
 

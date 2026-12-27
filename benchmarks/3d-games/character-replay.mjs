@@ -10,7 +10,7 @@ const src=fileURLToPath(new URL(".",import.meta.url));
 const dest=resolve(process.argv[2],"character-checks");
 const installed=resolve(process.argv[2],".agents/skills");
 const skin=join(installed,"make-characters/scripts/check_skin.py");
-const contact=join(installed,"character-motion/scripts/contact_track.py");
+const contact=join(installed,"make-characters/scripts/contact_track.py");
 const path=name=>join(dest,name);
 const read=name=>JSON.parse(readFileSync(path(name+".json"),"utf8"));
 assert(existsSync(skin) && existsSync(contact),"Install both character skills first");

@@ -1,10 +1,10 @@
 ---
 name: make-3d
-description: "Model, texture, light or review editable 3D assets and worlds. Use for Blender or Angelo scenes and stills, isolating direct and indirect light in Cycles, photorealism, AAA environment art, Geometry Nodes, procedural modifiers, topology, UVs, PBR materials, seeded MapSynth (formerly Matsynth) bakes and asset exchange. For a character or skin bind use make-characters. For playable builds use make-games."
+description: "Model, texture, light or review editable 3D assets and worlds. Use for Blender or Angelo scenes and stills, isolating direct and indirect light in Cycles, photorealism, AAA environment art, Geometry Nodes, procedural modifiers, topology, UVs, PBR materials, seeded MapSynth (formerly Matsynth) bakes, glTF asset exchange, C++20 geometry checks, LOD selection and native reimport. For a character or skin bind use make-characters. For playable builds use make-games."
 license: MIT
 metadata:
   author: novnski
-  version: "0.9.0"
+  version: "0.10.0"
 ---
 
 # Make 3D
@@ -21,28 +21,29 @@ Turn the brief into a short description of what the viewer should notice, what m
 
 For a substantial build from one brief, settle reversible choices within the given direction. Study the real construction or intended style. Test a rough assembly all the way through the promised edit or export. Time a demanding final-quality view early. Reserve time for the final render and reopen, then spend most of the creative time inspecting and correcting the work.
 
-For a smooth mountain wall, geological scan or exposed mesh seam read [fit a scan](references/fit-scan.md). Verify the underside and silhouette on a cross-section, then import the delivered mesh into the actual receiver. Use `geological-modeling` where available for fractured volumes and a procedural gorge.
+For a smooth mountain wall, geological scan or exposed mesh seam read [fit a scan](references/fit-scan.md). Verify the underside and silhouette on a cross-section, then import the delivered mesh into the actual receiver. Use the rock workflow in `natural-environments` where available for fractured volumes and a procedural gorge.
 
 ## Build only the relevant stages
 
-- For materials that look alike, cuts, finishes or use marks, use `material-realism` if available. For flexible panels, garments and sails use `cloth-dynamics` if installed. Confirm the target consumes the authored material and deformation.
+- For materials that look alike, cuts, finishes or use marks, use `material-realism` if available. For the motion of flexible panels, garments and sails use `world-dynamics` if installed. Confirm the target consumes the authored material and deformation.
 - When terrain or water carries the setting, use `natural-environments` if available. Hide the hero and inspect the skyline, cliff bases, drainage and settlement grades before dressing even a distant backdrop.
 - For choosing the host, background execution, an existing MCP bridge or interchange between Blender and Angelo read `references/hosts.md`. Use `scripts/scene_report.py` on a saved copy to measure evaluated mesh bounds and topology.
 - For Geometry Nodes, an editable modifier, a simulation cache or extension compatibility, read `references/procedural.md`. Check the evaluated result after a saved parameter change.
-- For a photo or depth solve use `reconstruct-3d` if installed. For map imports, terrain anchors and large procedural populations use `geospatial-worlds` if available. Keep ordinary modeling and art direction here.
+- For a photo or depth solve use `reconstruct-3d` if installed. For map imports, terrain anchors and large procedural populations use `natural-environments` if available. Keep ordinary modeling and art direction here.
 
 - For a prop, hard surface, organic mesh, retopology, UV or bake read `references/modeling.md`. Define dimensions, joins and movable parts before detailing. Verify silhouette and assembly in plain shading.
+- For transformed mesh bounds, triangle quality or LOD selection read [geometry checks](references/geometry.md). Use the standalone C++20 helper `scripts/geometry.hpp` for repeatable numeric comparisons. Inspect the actual silhouette and motion in the destination.
 - For a district, interior, landscape or reconstruction read `references/worlds.md`. Finish one representative span and a seam into its neighbor before multiplying it.
-- For a supporting figure in the scene read `references/characters.md`. For a character deliverable, skin bind, facial shapes or groom use `make-characters` if installed. For motion on a working rig use `character-motion`.
+- For a supporting figure in the scene read `references/characters.md`. For a character deliverable, skin bind, facial shapes, groom or motion on a working rig use `make-characters` if installed.
 - For materials, lighting, camera, critique, render budgets or a reusable shot read `references/look.md`. Separate layout, surface response and final rendering. Judge the result at its actual viewing size and a smaller size.
 - For Dream Textures, Poly Haven, a generated or scanned surface, a painted-looking reflection or a disputed lighting change read `references/surface-study.md`. Test one sample under a moving light and a moving camera. The optional `scripts/light_study.py` isolates diffuse bounce from one Cycles render.
 - For MapSynth, legacy Matsynth or masonry masks read `references/matsynth.md`. Use `scripts/seed_preset.py` to change the seed in a new copy. Compare one tile to a licensed reference at the intended distance. Derive smaller levels from the approved master.
-- For contact measurements, dependencies, export and destination checks read `references/delivery.md`. The optional Blender script `scripts/contact.py` measures one marked point against an evaluated mesh across specified frames.
+- For contact measurements, dependencies, export metadata, native bindings and reimport checks read `references/delivery.md`. The optional Blender script `scripts/contact.py` measures one marked point against an evaluated mesh across specified frames.
 - For an under-specified brief, comparison or repair, adapt the closest outcome in `references/prompts.md`. Keep the user's subject and limits.
 
 For a complete environment inspect the upper third, middle slope and contact line in clay from every major camera. Reject disconnected scan edges and smooth enclosing walls behind detailed foothills. For round silhouettes estimate projected chord error and add geometry where individual straight segments remain visible. Split normals at actual breaks and preserve smooth curvature on rolled or polished parts. Inspect both the saved source and the receiving renderer.
 
-A steep cliff that remains a melted slope in clay needs a different surface layout. For jointed rock use the optional `geological-modeling` bank generator or build a face indexed by distance along the wall and elevation. Preserve the crown boundary and sample the actual air under a lip. Inspect separate geometry, relief and dressing passes as described in [fit a scan](references/fit-scan.md).
+A steep cliff that remains a melted slope in clay needs a different surface layout. For jointed rock use the optional bank generator in `natural-environments` or build a face indexed by distance along the wall and elevation. Preserve the crown boundary and sample the actual air under a lip. Inspect separate geometry, relief and dressing passes as described in [fit a scan](references/fit-scan.md).
 
 ## Decide what survives
 

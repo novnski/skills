@@ -1,4 +1,4 @@
 interface:
   display_name: "Interactive 3D"
-  short_description: "Frame a 3D subject and connect picking and camera motion"
-  default_prompt: "Use $interactive-3d to frame the subject on wide and narrow screens and keep the selected part under control throughout the interaction."
+  short_description: "Frame 3D subjects and verify portable C++20 picking math"
+  default_prompt: "Use $interactive-3d to keep the same part selectable through camera handoff, resize and return. Share C++20 math where useful and test the actual Godot GDExtension, browser or existing viewer."

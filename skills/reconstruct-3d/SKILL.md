@@ -1,10 +1,10 @@
 ---
 name: reconstruct-3d
-description: "Turn photos, video frames, depth maps, camera solves or scans into usable 3D geometry, camera rigs or Gaussian splats. Use for image-to-3D, photogrammetry, sparse or dense reconstruction, pose conventions, scale recovery, point clouds, projection errors, mesh cleanup and verification in Blender or Angelo. Distinguish inferred objects from measured scenes. For modeling from a design reference alone use an asset workflow."
+description: "Turn photos, video frames, depth maps, camera solves or scans into usable 3D geometry, camera rigs or Gaussian splats. Use for image-to-3D, photogrammetry, sparse or dense reconstruction, pose conventions, scale recovery, point clouds, portable C++20 pinhole projection and unprojection, mesh cleanup and verification in Blender or Angelo. Distinguish inferred objects from measured scenes. For modeling from a design reference alone use an asset workflow."
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.1"
+  version: "0.2.0"
 ---
 
 # Reconstruct 3D
@@ -15,6 +15,7 @@ Identify what must survive the conversion. A recognizable object, a measurement,
 
 - **One object, few views.** For inferred geometry and appearance, read [references/objects.md](references/objects.md). Preserve visible features and label invented backs and undersides. For dimensions or hidden interfaces, use measured constraints or additional photographs.
 - **Several overlapping views or known cameras.** For camera solves, depth, scale and reprojection, read [references/capture.md](references/capture.md). Use `scripts/cameras.py` for a sparse camera and landmark check in either Blender or Angelo. It consumes a solve and independent observations.
+- **Reuse a calibrated view across hosts.** Read [portable calibration](references/calibration.md) for the standalone C++20 helper `scripts/calibration.hpp`. Compare a metric point, an off-centre lens and a held-out view before adapting either camera to a renderer.
 - **Point clouds, Gaussian splats, panoramas or a mesh requiring repair.** Read [references/representations.md](references/representations.md) before choosing an interchange format, removing points or filling holes. Preserve the original representation and its attributes.
 
 Use tooling available for the requested target. Prefer a compatible local Angelo host for new authoring and keep existing Blender work on its intended version. Check the actual plug-ins, Python, graphics backend and checkpoint requirements. Run specialist solvers in their supported environment. Bring a small export into the destination before committing to full inference. Keep private captures local unless external processing is authorized. Check licences for code, weights, preprocessors and source media separately.

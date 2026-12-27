@@ -23,8 +23,8 @@ repo="$PWD"
 out="$(mktemp -d)"
 suite="$repo/benchmarks/3d-games"
 npx skills@latest add . --list
-(cd "$out" && npx skills@latest add "$repo" --skill make-3d make-games creative-director make-characters character-motion real-time-rendering --agent codex --project -y && npx skills@latest list --project)
-for skill in make-3d make-games creative-director make-characters character-motion real-time-rendering; do
+(cd "$out" && npx skills@latest add "$repo" --skill make-3d make-games creative-director make-characters real-time-rendering --agent codex --project -y && npx skills@latest list --project)
+for skill in make-3d make-games creative-director make-characters real-time-rendering; do
   diff -r "$repo/skills/$skill" "$out/.agents/skills/$skill" || exit 1
 done
 node "$suite/replay.mjs" "$out" art
@@ -52,7 +52,7 @@ See the [20-repository analysis](repository-study.md) for the source paths and c
 ```sh
 repo="$PWD"
 out="$(mktemp -d)"
-(cd "$out" && npx skills@latest add "$repo" --skill make-3d reconstruct-3d geospatial-worlds --agent codex --project -y)
+(cd "$out" && npx skills@latest add "$repo" --skill make-3d reconstruct-3d natural-environments --agent codex --project -y)
 packages="$out/.agents/skills"
 # Set BLENDER and ANGELO to the respective application binaries first.
 DCC="$BLENDER" node benchmarks/3d-games/world-replay.mjs "$packages" "$out/blender"
