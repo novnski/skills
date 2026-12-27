@@ -1,13 +1,15 @@
 ---
 name: better-design
-description: "Use to design, implement or review websites, apps, dashboards, navigation and UI components on web or native platforms. Develop original art direction from research and the brief. Verify rendered work, interaction and component geometry, including SwiftUI, Android and desktop UI."
+description: "Use to design, implement or review websites, apps, dashboards, navigation and UI components on web or native platforms. Develop original art direction from research and the brief. Verify rendered work, interaction and component geometry, including SwiftUI, Android and desktop UI. Includes game websites and launchers. For an in-game HUD, menu or map use make-game-ui."
 license: MIT
 metadata:
   author: novnski
-  version: "1.25.0"
+  version: "1.26.0"
 ---
 
 # Better Design
+
+Use this workflow for websites, native and web applications, dashboards, launchers and studio tools. For the interface inside a playable game use `make-game-ui` when installed. In a browser game, separate the surrounding page from the controls, overlays and menus the player actually uses in play.
 
 Honor the brief and the host product. For **original design with open direction**, use `references/briefs.md` before choosing a shared layout. Render at least two alternatives based on different ideas. Reuse qualifying studies from `creative-director`. For a supplied design or focused change, preserve what works.
 

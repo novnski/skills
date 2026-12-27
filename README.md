@@ -1,6 +1,6 @@
 # Skills
 
-Eighteen creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
+Nineteen creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
 
 [Choose a skill](#available-skills) · [Example prompts](#how-to-use-the-skills) · [Best practices](#best-practices) · [Compare saved work](#compare-saved-work) · [Browse the catalog](https://skills.novnski.chatgpt.site/)
 
@@ -10,7 +10,7 @@ For external libraries, see [how to choose a resource](skills/creative-director/
 
 ## Install the full collection
 
-From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 18 skills for Codex and Antigravity in the current project.
+From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 19 skills for Codex and Antigravity in the current project.
 
 ```sh
 npx skills@latest add novnski/skills --skill '*' --agent codex antigravity --project -y
@@ -87,6 +87,7 @@ The [3D review guide](skills/creative-director/references/3d-review.md) adapts [
 | [`world-dynamics`](skills/world-dynamics) | Samples wind and rain, updates fabric, transports dye and propagates shallow waves. | [Weather](skills/world-dynamics/references/weather.md) · [Cloth](skills/world-dynamics/references/cloth-runtime.md) · [Water](skills/world-dynamics/references/water-runtime.md) |
 | [`material-realism`](skills/material-realism) | Matches interiors, cut edges, optical response, physical weight, weathering and use. | [Material families](skills/material-realism/references/families.md) · [Light response](skills/material-realism/references/response.md) |
 | [`make-characters`](skills/make-characters) | Creates bodies, clothing and rigs, retargets motion and tests support and hand contacts. | [Bind](skills/make-characters/references/rig.md) · [Motion](skills/make-characters/references/character-motion.md) · [Contact](skills/make-characters/references/measure.md) |
+| [`make-game-ui`](skills/make-game-ui) | Art-directs and tests HUDs, menus, maps and controller navigation inside a game. | [Screen atlas](skills/make-game-ui/references/atlas.md) · [Red Dead Redemption 2 study](skills/make-game-ui/references/red-dead.md) |
 | [`make-games`](skills/make-games) | Builds playable loops and first-person walkthroughs with explicit movement and interaction rules. | [Actions](skills/make-games/references/actions.md) · [Navigation](skills/make-games/references/navigation.md) · [Walkthroughs](skills/make-games/references/photoreal-walkthroughs.md) |
 | [`interactive-3d`](skills/interactive-3d) | Fits cameras, maps pointers, checks selection and hands control back to the viewer. | [Portable math](skills/interactive-3d/references/viewer.md) · [Registration](skills/interactive-3d/references/registration.md) |
 | [`real-time-rendering`](skills/real-time-rendering) | Designs live lighting, materials, visibility, compositing and render passes. | [Optics](skills/real-time-rendering/references/optics.md) · [Surfaces](skills/real-time-rendering/references/shader-surfaces.md) · [Passes](skills/real-time-rendering/references/render-passes.md) |
@@ -100,7 +101,7 @@ The [3D review guide](skills/creative-director/references/3d-review.md) adapts [
 
 ## Creative Director
 
-[Creative Director](skills/creative-director/SKILL.md) handles concept selection itself. For production work, **any of the seventeen specialists can lead**. It chooses by the deliverable or the specific failure, reads that skill first and brings in another only for an unresolved decision. The [selection guide](skills/creative-director/references/selection.md) covers fair comparisons. The [coordination guide](skills/creative-director/references/coordination.md) covers overlapping tasks and what to verify across them.
+[Creative Director](skills/creative-director/SKILL.md) handles concept selection itself. For production work, **any of the eighteen specialists can lead**. It chooses by the deliverable or the specific failure, reads that skill first and brings in another only for an unresolved decision. The [selection guide](skills/creative-director/references/selection.md) covers fair comparisons. The [coordination guide](skills/creative-director/references/coordination.md) covers overlapping tasks and what to verify across them.
 
 | Request | Lead | Reason |
 | --- | --- | --- |
@@ -118,6 +119,7 @@ The [3D review guide](skills/creative-director/references/3d-review.md) adapts [
 | Retarget the keeper's hand to the moving rail | Make Characters | The contact must hold through the weight transfer. |
 | Build a photorealistic first-person tour of the ferry terminal after rain | Make Games | The wet deck, shaded cabin and engine sound must agree as the visitor walks back. |
 | Fix the reflected pier disappearing at the cabin door | Real-Time Rendering | The main and mirrored cameras have different visibility. |
+| Choose a berth on the in-game chart and return to steering | Make Game UI | Chart, focus and feedback must agree with the ship’s actual clearance. |
 | Fix a character getting stuck boarding the ferry | Make Games | The collision, motion and recovery must work during play. |
 | Make an ink wake continue after the finger lifts | World Dynamics | The field must carry the gesture over time. |
 | Sync footfalls with the approved cut | Make Sound | The contact events are known. The timing and sound still need work. |
@@ -260,6 +262,18 @@ The [replay kit](benchmarks/3d-games) covers a small Blender scene, a keyboard p
 Use [Photoreal Walkthroughs](skills/make-games/references/photoreal-walkthroughs.md) when the experience is exploring a place on foot. It turns the techniques in the [Afterlight article](https://developers.openai.com/blog/building-afterlight-with-astra) into an original [walkthrough brief](skills/make-games/references/route.md), then connects [materials and water](skills/make-games/references/surfaces.md) with [movement and spatial sound](skills/make-games/references/presence.md). Use the target engine and device for live checks. The optional [courtyard lighting example](skills/make-games/references/daylight.md#run-a-courtyard-study) runs with Node.js and no extra packages.
 
 > Use $make-games to build a glasshouse after rain in the browser. Give me a playable room early. Show how green light reaches the shelf, then follow a roof bar across a puddle and check the return trip with sound.
+
+## Make Game UI
+
+Use [Make Game UI](skills/make-game-ui/SKILL.md) for the interface a player operates inside the game. It covers [art direction](skills/make-game-ui/references/art-direction.md), [live HUDs](skills/make-game-ui/references/hud.md), [menu flows](skills/make-game-ui/references/screens.md), [input](skills/make-game-ui/references/controls.md) and [reading under pressure](skills/make-game-ui/references/readability.md). Keep Better Design for websites, apps, launchers and dashboards. Make Games owns the playable loop.
+
+The [atlas](skills/make-game-ui/references/atlas.md) contains 172 annotated frames across 162 games. Use the linked images for study. No game art is distributed with the skill. From the installed folder, run `node scripts/atlas.mjs --task map` with Node 18+ to search the notes offline. See the [comparison of eleven existing skills](benchmarks/game-ui/comparison.md) and [acceptance cases](benchmarks/game-ui/acceptance.md).
+
+```sh
+npx skills@latest add novnski/skills --skill make-game-ui
+```
+
+> Use $make-game-ui to repair the inventory and pause flow of my exploration game. Keep its sober atmosphere. Compare an object-led approach with a compact list using the same items. Try the controller, an occupied slot, larger text, a subtitle and a return to play. Show the strongest decision and the weakest remaining moment.
 
 ## Interactive 3D
 

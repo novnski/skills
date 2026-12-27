@@ -2,6 +2,8 @@
 
 ## Resolve overlapping requests
 
+- **Game screen or product surface.** Make Game UI owns the player’s HUD, menu stack, inventory and control hints even when a game runs in a browser. Make Games owns the rules, input consequences and simulation. Better Design owns a website, launcher or editor around the game. Component Systems can supply a reusable control or icon. Verify the boundary by opening a choice during play, rejecting an invalid request, resuming and taking the next action.
+
 For a material or fabric failure, separate what the part is made of from how it moves. Material Realism owns the interior, finish, weight and aging. World Dynamics owns the panel, supports and load response. Make Characters owns the body and its bind. Real-Time Rendering owns shader implementation and coordinates. Check one marked seam under movement and a moving light before accepting any layer.
 
 For a moving asset that must survive an engine change, use Portable 3D for the reusable data and evaluation boundary. Choose the domain specialist for the actual motion, mesh or shading fault. World Dynamics supplies shared weather, cloth deformation or water samples. Natural Environments owns shoreline geometry and plant sites. Real-Time Rendering translates those samples to the image. Test the same instant and location across these systems.

@@ -1,10 +1,10 @@
 ---
 name: make-games
-description: "Build, improve or playtest original games, vertical slices and photorealistic first-person walkthroughs. Use for native or browser game loops, levels, navigation, controls, collision, traversal, movement, game assets, AAA art passes or frame pacing. Also use for architectural exploration, atmospheric places and the Afterlight approach to custom global illumination, wet reflections, spatial sound and body-camera movement. Covers portable C++20 interaction timelines, footfall timing and diffuse lighting. Use an asset workflow for an isolated mesh, a rendering workflow for an isolated shader defect or a motion workflow for a film."
+description: "Build, improve or playtest original games, vertical slices and photorealistic first-person walkthroughs. Use for native or browser game loops, levels, navigation, controls, collision, traversal, movement, game assets, AAA art passes or frame pacing. Also use for architectural exploration, atmospheric places and the Afterlight approach to custom global illumination, wet reflections, spatial sound and body-camera movement. Covers portable C++20 interaction timelines, footfall timing and diffuse lighting. Use an asset workflow for an isolated mesh, a rendering workflow for an isolated shader defect or a motion workflow for a film. For an isolated HUD, inventory or menu use make-game-ui."
 license: MIT
 metadata:
   author: novnski
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # Make Games
@@ -30,6 +30,10 @@ For a substantial 3D game from one brief, study real examples of the action and 
 1. Find the normal launch path, engine and build profile, target devices, controls, camera and save behavior. Check the existing level and relevant code. Capture the current failure or baseline from spawn. Keep a rollback point and protect real saves.
 2. For a new game choose one defining interaction, a readable place to learn it and a harder situation that rewards learning. Pick a feasible stack from the project and delivery surface. Use an original world, character, rules, art and sound. Draw on familiar mechanics and reference qualities. Keep a ledger for external assets, code, motion, audio, permissions and notices. Use original or appropriately licensed music.
 3. Establish a repeatable route with a choice, an interruption or failure, recovery and a second attempt. Pin the build, input timeline, seed, spawn, resolution, device and frame budget. For an art pass lock movement, level layout, camera and collision. For tuning, change one system at a time.
+
+## Player interface
+
+For a game HUD, inventory, map, title, settings or pause flow, use `make-game-ui` when available. Give the interface real state and test an actual decision with the gameplay camera. Keep the default art direction in the world of this game. Avoid stock website panels, inflated cartoon controls and decorative rewards unless the brief calls for them. Check visible focus, denial, cancel, the busy frame and the first action after returning to play. Keep game state authoritative.
 
 ## Gameplay and integration decisions
 

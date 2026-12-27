@@ -18,6 +18,7 @@ jobs:
           node-version: 22
       - run: node scripts/validate.mjs
       - run: node scripts/catalog-audit.mjs
+      - run: node benchmarks/game-ui/atlas-replay.mjs
       - name: Build portable C++20 examples without a host SDK
         run: |
           cmake -S benchmarks/portable -B "$RUNNER_TEMP/portable" -DCMAKE_BUILD_TYPE=Release

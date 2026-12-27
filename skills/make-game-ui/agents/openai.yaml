@@ -1,0 +1,4 @@
+interface:
+  display_name: "Make Game UI"
+  short_description: "Art-direct and test in-game HUDs, menus and overlays"
+  default_prompt: "Use $make-game-ui to give this game a distinctive HUD and pause flow. Study comparable screens, build the interaction in the existing engine, and verify play, interruption and return."

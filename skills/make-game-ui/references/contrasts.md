@@ -1,0 +1,24 @@
+# Contrast two ways of making the same decision
+
+Use [the atlas](atlas.md) to open the corresponding frames. Diagnose what the player attends to, where the information comes from and how the next action changes it. These are proposed exercises inspired by the examples. They do not assert that each game shipped every behavior below.
+
+| Decision | A useful contrast | Build both with the same facts and test |
+| --- | --- | --- |
+| Which way now? | Firewatch pairs a physical chart and compass. Elden Ring offers an indexed illustrated map. Journey lets a high point structure the whole frame. | Start a player facing away from the route. Compare reacquiring the landmark, searching a known place and returning to the last turn. |
+| What can I carry? | Resident Evil 4 turns footprint into scarcity. Death Stranding puts the load on the body. The Witcher 3 separates stored and worn equipment. | Give all versions the same pack, odd-shaped item and penalty. See whether the player predicts what must be left behind. |
+| Can I survive another hit? | Doom uses a metal strip with prominent digits. Bloodborne couples thin spans to inventory. Dead Space places state on a body. | Put a damaging event in front of the strongest light. Measure which information stays legible while turning or backing up. |
+| Who is speaking and what will I say? | Metal Gear Solid gives the channel its own screen. Disco Elysium keeps the surroundings visible beside long text. Mass Effect 2 compresses reply intent below the actors. | Use a short exchange, a long translated objection and one irreversible response. Check whether tone and target survive condensation. |
+| Which unit goes next? | Into the Breach places consequences on cells. XCOM 2 can reframe the risk with the acting character. Baldur’s Gate 3 keeps the turn order in view. | Show an ally in danger and two possible targets. Test the last reversible moment and the return from an invalid target. |
+| How do I pause without losing the place? | Red Dead Redemption 2 changes the overall composition. Persona 5 makes the command stack a piece of graphic performance. GoldenEye puts the mode inside an instrument. | Preserve the same functions. Compare the first command, a deep setting, an interrupted transition and resumption. See which one still fits after the title is removed. |
+| How do I understand a new power? | Hades pairs three options with contextual definitions. Sifu frames a physical demonstration. Final Fantasy X shows a longer path. | Compare exact immediate cost, what the ability does and how it changes the next choice. Show the weakest missing answer. |
+| How do I know who needs help? | Left 4 Dead 2 keeps a compact roster and promotes a rescue. World of Warcraft player layouts can expose many simultaneous readings. Overwatch 2 shows an active relationship in the scene. | Let two people call for help at once. Test which player, range, urgency and current commitment are understood. |
+| What can I do without opening a menu? | Minecraft and Fortnite use ordered belts. Dishonored and Apex Legends use direction and centre text. | Put the same eight actions on both surfaces. Interrupt with a device change while the most costly action is under focus. |
+| Where should a diagnostic live? | Frostpunk changes the whole terrain to answer a thermal question. NieR:Automata uses a precise subsystem view. Metro Exodus brings a wrist instrument into the sightline. | Compare scanning for the worst region with checking the value at one point. Keep an immediate route back. |
+| What should stay visible at speed? | Gran Turismo 7 can center the next shift. DiRT Rally 2.0 puts the upcoming instruction above the road. A broadcast football scoreboard can remain distant. | Introduce a record notification during a high-cost maneuver. If it competes with the cue for the next action, move or defer it. |
+| Where is the text allowed to live? | What Remains of Edith Finch can set words against the scene itself. Kentucky Route Zero makes a controlled text plane. The Last of Us Part II offers subtitle options. | Compare a composed shot, a player-controlled pan, a speaker change and enlarged text. Optional narrative placement and required captions can use different channels. |
+
+## Review the reference itself
+
+A beautiful reference can have tiny text, weak contrast, awkward motion or a specialized production budget. Identify the part that actually helps the new game. A crowded raid layout is evidence for information density in a role. A mobile reward screen is evidence for emphasis in a particular market. Neither supplies a universal default.
+
+Try one negative control. Mute the repeated highlight animation, remove the expensive frame or replace the illustration with neutral silhouettes. The player's choice should still make sense. Then restore the distinctive intervention and explain what specific information or feeling it adds.

@@ -1,10 +1,10 @@
 ---
 name: creative-director
-description: "Choose an art direction, compare concepts or coordinate creative skills for a deliverable. Use for mixed work across design, controls, icons, data graphics, terminal interfaces, sound, animation, 3D art, portable C++ libraries, reconstruction, geographic worlds, weather and physical motion, character creation and motion, games, real-time rendering, shaders and compositing. Includes planning critique and revision across a complete 3D production. A focused task can go directly to its specialist."
+description: "Choose an art direction, compare concepts or coordinate creative skills for a deliverable. Use for mixed work across design, controls, icons, data graphics, terminal interfaces, sound, animation, 3D art, portable C++ libraries, reconstruction, geographic worlds, weather and physical motion, character creation and motion, games, in-game interfaces, real-time rendering, shaders and compositing. Includes planning critique and revision across a complete 3D production. A focused task can go directly to its specialist."
 license: MIT
 metadata:
   author: novnski
-  version: "0.12.0"
+  version: "0.13.0"
 ---
 
 # Creative Director
@@ -28,6 +28,7 @@ For direction alone, own the decision here. Otherwise choose the row that descri
 | `world-dynamics` | Shared wind and rain, drying, fabric, water, wake or retained flow | Compare an exposed and a protected point, reverse the load and replay the release |
 | `material-realism` | Construction, substance, cut faces, weathering, optical response or physical weight | Compare surfaces under one moving light and inspect a cut |
 | `make-characters` | A body, deform rig, wardrobe, hair, retarget, planted step or grip | Check the bent mesh after import and measure support through release and recovery |
+| `make-game-ui` | A game’s HUD, GUI, pause flow, equipment, map, dialogue, subtitles or controller focus | Read a decisive frame, test the wrong move and recover the same state on return |
 | `make-games` | A playable game, first-person walkthrough, controller, interaction or navigation | Play with real input, interrupt and return through the difficult state |
 | `interactive-3d` | Camera fit, object inspection, orbit handoff or picking | Select the same part after camera motion and resize |
 | `real-time-rendering` | Live lighting, reflected visibility, surface shaders, render passes, output or frame cost | Isolate a contribution, bypass a pass and replay the most revealing change |

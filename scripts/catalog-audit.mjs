@@ -1,7 +1,7 @@
 // Audit the 26-package migration without Git history or network access.
 // node scripts/catalog-audit.mjs [--skills /project/.agents/skills] [--changes]
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -50,7 +50,12 @@ function audit(directory, details) {
   requireThat(createHash("sha256").update(snapshot).digest("hex") === sourceDigest,
     "Historical paths, content IDs or original metadata changed. Check the pinned inventory.");
 
-  const active = new Set(["portable-3d", ...Object.values(skills).map(entry => entry.current)]);
+  const migrated = new Set(["portable-3d", ...Object.values(skills).map(entry => entry.current)]);
+  // Newly published packages count toward the live distribution. An installation
+  // may also contain unrelated packages, so use the repository as the manifest.
+  const active = new Set(readdirSync(join(root, "skills"), {withFileTypes:true})
+    .filter(e => e.isDirectory() && !e.name.startsWith(".")).map(e => e.name));
+  for (const name of migrated) requireThat(active.has(name), "Missing migration owner: " + name);
   const entries = new Map();
   const seen = new Set(), changed = [];
   const totals = { files: 0, scripts: 0, fixtures: 0, images: 0, retiredEntries: 0, retiredPrompts: 0 };
@@ -103,8 +108,8 @@ function audit(directory, details) {
       }
     }
   }
-  requireThat(active.size === 18 && totals.retiredEntries === 10 && totals.retiredPrompts === 10,
-    "Expected 18 current packages and 10 migrated workflows and prompts");
+  requireThat(migrated.size === 18 && totals.retiredEntries === 10 && totals.retiredPrompts === 10,
+    "Expected 18 migration packages and 10 migrated workflows and prompts");
   return { revision, previous: original.length, current: active.size, ...totals,
     changedText: changed.length, ...(details && { review: changed }) };
 }

@@ -2,7 +2,7 @@
 
 See the [full catalog review](alignment.md) for the decision behind each move, new C++ workflows, remaining gaps and the checks that qualify a host.
 
-The collection changed from 26 packages to 18. Sixteen kept their names, ten became guides in the packages below, and two packages are new. [Portable 3D](../../skills/portable-3d/SKILL.md) covers shared C++ evaluation and host integration. [World Dynamics](../../skills/world-dynamics/SKILL.md) brings cloth and fluid work together with weather and wind.
+The original consolidation changed 26 packages to 18. This inventory covers that migration. The later [Make Game UI](../../skills/make-game-ui/SKILL.md) addition brings the live catalog to 19. Sixteen kept their names, ten became guides in the packages below, and two packages are new. [Portable 3D](../../skills/portable-3d/SKILL.md) covers shared C++ evaluation and host integration. [World Dynamics](../../skills/world-dynamics/SKILL.md) brings cloth and fluid work together with weather and wind.
 
 **The ten old package names no longer install or activate a skill.** Replace the name in installation commands and saved prompts with the current name. Mention the task or the linked guide to choose the specific workflow.
 
