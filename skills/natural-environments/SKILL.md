@@ -4,7 +4,7 @@ description: "Build or critique believable 3D landscapes and water, including ba
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Natural Environments
@@ -23,6 +23,10 @@ Give the setting a history that is still visible from the audience's viewpoint. 
 2. **Moving and standing water.** Read [water](references/water.md) for streams, lakes, estuaries, ocean waves, foam, wakes and wetting. Shape the bed first. Use the optional [terrain analysis](references/terrain-fields.md) and `scripts/terrain_fields.py` on a metric height grid to inspect slope, contributing area, drainage endpoints and ocean connectivity.
 3. **Life and use.** Read [habitats and occupation](references/habitats.md) for tree, grass, flower and animal choices, growth, disturbance, routes, settlements and maintenance. Place by local opportunity and exclusion. Leave some eligible ground empty.
 4. **Integration.** Keep a shared origin, water datum and clock. Reuse terrain and water fields across geometry, shaders, collisions, effects and sound. In Angelo or Blender expose editable source layers and preserve manual corrections. In a live renderer check simulation, draw and collision resolutions independently. Use `geospatial-worlds` when available for map registration, `real-time-rendering` for lighting and reflection passes, or `fluid-motion` for a local interactive wake.
+
+For a cliff, gorge or steep shoreline, follow [the cliff transect](references/cliff-transect.md) from bedrock through debris, plants and water. Use `geological-modeling` if available when the wall itself lacks shape. A single ground height loses the habitat beneath a projecting shelf. Recheck supports on the final triangles before placing vegetation.
+
+For breaking waves against rock, follow the contact procedure in [water](references/water.md). Optional `scripts/shore-contact.wgsl` uses local approach direction, signed distance, exposure and water connectivity to seed impacts, then controls decay. Test the exposed and lee side with an incoming crest and retreat. Check the whole divide, shoulder and submerged bed again after a local repair.
 
 ## Inspect through a change
 

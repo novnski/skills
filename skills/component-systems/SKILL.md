@@ -4,7 +4,7 @@ description: "Use when creating or adapting reusable UI primitives, theming a co
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Component Systems
@@ -38,3 +38,5 @@ For repeated controls and state drift use `scripts/inventory.mjs` with the obser
 ## Review in context
 
 Use two instances on one screen. Change one by pointer, then operate the other by keyboard. Check reverse navigation, disabled items, return focus after dismissal, long translated text, large type and both appearances. Confirm the accessible name, selected value and visible panel agree. If a common rule breaks a parent, narrow the rule before creating a variant.
+
+For keyboard tabs, use the [ARIA tabs examples](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) to select manual or automatic activation. In a plain DOM project import bindTabs from the bundled `scripts/tabs.mjs` and bind the rendered tablist with `{ manual: true }` for a slow panel. Test arrows, activation and focus after remount. Use the existing component library's handlers when it already owns the control.

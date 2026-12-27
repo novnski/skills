@@ -4,7 +4,7 @@ description: "Use when motion needs memory, such as ink dragged by a gesture, an
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Fluid Motion
@@ -43,3 +43,5 @@ For a fixed stroke and comparisons in physical units use `scripts/replay.mjs` wi
 ## Judge the motion
 
 Compare the velocity field, dye and final image for a tap, a slow arc, a fast reversal and a stroke along a wall. Check direction, leakage to the opposite edge, decay and recovery after suspension. If detail disappears, inspect grid scale and distance travelled per step before adding turbulence. For reduced motion keep the same information or response available without a drifting field.
+
+For a GPU port compare with [NVIDIA's grid fluid chapter](https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-38-fast-fluid-dynamics-simulation-gpu). Import flow from the bundled `scripts/flow.mjs` as a CPU reference. Replay one fixed stroke. Match grid spacing, boundary conditions and time step, then compare divergence and wake travel before increasing resolution. Use separate read and write targets in the host backend.

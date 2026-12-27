@@ -4,7 +4,7 @@ description: "Design, build, improve or review command-line tools (CLIs) and int
 license: MIT
 metadata:
   author: novnski
-  version: "0.7.0"
+  version: "0.7.1"
 ---
 
 # Make TUI
@@ -49,3 +49,5 @@ Run the real entry point from outside the source directory when intended for ins
 Only when external examples are allowed and useful, `references/comparison.png` is optional calibration after your own exploration. Skip it for independent work.
 
 For requested skill comparisons or a jury see `references/evaluation.md`. Deliver launch examples, relevant controls, what actually worked, a repeatable artifact and material limits.
+
+For terminal width errors, use the [Unicode grapheme rules](https://www.unicode.org/reports/tr29/) with the host's segmenter. Run `python3 scripts/text_cases.py` to produce local inputs. Replay a combining sequence and joined emoji through the editor, delete one cluster, resize and verify exact returned bytes. Calibrate displayed cell widths on the actual terminal.

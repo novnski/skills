@@ -25,6 +25,8 @@ Study the subject in a comparable state, including how it moves. Pair a wide ref
 
 Record the reference cue, actual result, exact location and a change that might disprove the suspected cause. Match framing, scale, light, clock and input as far as the comparison allows. Use real project observations in the handoff.
 
+For a landscape, review one unobstructed wide frame per major camera setup. Track a ridge into a buttress, debris fan and submerged foot. Inspect projected curves for polygon corners and real fractures for unintended smoothing. Review the water through crest, impact and retreat. A lower-wall detail study leaves the whole landscape open.
+
 ## Inspect a complete draft
 
 1. **Experience it once.** Watch at normal speed or use the ordinary controls before stopping for screenshots. Note the first point at which attention leaves the intended subject and one strength worth preserving. A game needs actual interaction. Try a refusal, early turn, interrupted action or return the expected camera path misses.

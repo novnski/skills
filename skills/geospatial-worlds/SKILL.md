@@ -4,7 +4,7 @@ description: "Build or debug geographically anchored 3D worlds and procedural te
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Geospatial Worlds
@@ -31,3 +31,5 @@ For new authoring, prefer an available compatible Angelo installation. Honor an 
 ## Deliver
 
 Reopen the saved scene and inspect an editable building and its neighbors. Report the origin, axes, units, measured error, data gaps, procedural assumptions and the route to inspect. For a live world include the worst transition, cost and fallback. Preserve the attribution and replay inputs with the output.
+
+For an elevation crop use [GDAL gdalwarp](https://gdal.org/en/stable/programs/gdalwarp.html) if already available. Inspect gdalinfo and the vertical datum first. Set the local projected target with -t_srs, metre spacing with -tr and aligned pixels with -tap. Check two control points against the source. Keep datum and NoData metadata. For a projecting cliff register a separate mesh in that frame and use `geological-modeling` if installed.

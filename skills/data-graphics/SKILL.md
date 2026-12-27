@@ -4,7 +4,7 @@ description: "Design or audit charts, data illustrations, scientific figures and
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Data Graphics
@@ -20,3 +20,5 @@ Read `references/encoding.md` to choose marks, layout, annotation, interaction, 
 Use `references/evidence.md` to map project data into the verifier. From this skill directory run `python3 scripts/verify.py plan.json source.csv readings.json` with Python 3.9+. The helper recomputes sums, means or ratios and compares each required observation by state, view, entity and period. Supply observations from the actual deliverable. For calibrated SVG circle plots, `scripts/marks.mjs` reads positions in a host browser test. For other shapes, native charts and canvas, use the host renderer or a calibrated capture. Check real mark visibility separately from data bindings.
 
 Trace a normal record, an extreme and a missing or isolated point. Reorder, filter, restore and enter the same detail via keyboard or touch. Compare the mark, label, accessible table and exported values. Verify units and effective scale again after a size or theme change. Report the intended reading, evidence and any unverified view. Never claim that a numeric match proves the visual tells the right story.
+
+For a numeric axis in a JavaScript host, reuse the installed chart scale or add [d3-scale](https://d3js.org/d3-scale/linear) with its package manager. Build scaleLinear with an explicit domain and pixel range. Check invert(scale(value)) on a source row, reversed ranges, a zero and a missing value before drawing or animating. Use an explicit affine transform if no library is needed.

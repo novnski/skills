@@ -4,7 +4,7 @@ description: "Choose, build or critique believable physical materials for 3D ass
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Material Realism
@@ -18,6 +18,10 @@ Identify what the object is made of, how it was made, which layer faces the view
 3. **Build the object through its thickness.** Carry a common material frame through the original stock. Preserve grain, layers and inclusions on a cut. Put a coating on exposed faces, a repair where work happened and a different substrate beneath a chip. Distinguish seams from cracks and deliberate joints from gaps. Dense geometry and expensive texture sets are optional.
 4. **Choose the optical model per interface.** Read [light response](references/response.md) for the plastic-look diagnosis, map conventions, reference renders and transfer. Optional `scripts/response.wgsl` supplies direct illumination for ordinary rough materials and thin fabric, plus coordinates for cut timber. Prefer a calibrated host material where it already meets the brief.
 5. **Make change local.** Drive deformation, wetness, soil, polish or damage from the cause. Keep physical properties, sound and appearance consistent with the same state. For moving cloth use `cloth-dynamics` if present. For shoreline exposure use `natural-environments` where available.
+
+For rock, exposed strata or a wet cliff read [stone in section](references/rock-response.md). Test the edge in clay first. If the underside disappears, use real geometry or `geological-modeling` where available. Preserve material coordinates on detachment and recompute local exposure at rest.
+
+Treat the full cross-section as a material test. Check the skyline, high exposures, recessed faces, loose deposit and wet toe at shot scale. Compare a weathered plane, a fresh split and a rounded abrasion surface with the same neutral lighting. A material map cannot correct an angular silhouette on a smooth part or a continuous rounded contour where a fracture should open.
 
 ## Acceptance
 

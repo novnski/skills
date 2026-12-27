@@ -4,7 +4,7 @@ description: "Use for custom fragment shaders, layered materials, interactive ba
 license: MIT
 metadata:
   author: novnski
-  version: "0.4.1"
+  version: "0.4.2"
 ---
 
 # Shader Surfaces
@@ -43,3 +43,7 @@ For a procedural solid, layered ground or height-based self-shadow, use the coor
 The example bends a moving ridge under a pointer. Replace `heightAt` with a field derived from the subject. Use a periodic phase in turns for a loop. Input coordinates start at the top left. Strength zero is the unmodified crop. Keep color grading separate. For animated backgrounds, independently tune the resting field and the gesture response. In a mesh material, displace two tangent neighbors by the same rule as the center, then recompute the surface normal from their cross product before lighting.
 
 Inspect the unmodified image, field alone, distortion alone and shaded result. Check a known corner or landmark in both crops, a fast reverse, scrolling, a long pause, and the loop boundary. Inspect transparent edges on light and dark. Suspend idle frames offscreen and release listeners, observers and GPU resources on exit.
+
+## Optional Three.js material extension
+
+For an existing WebGL shader, inspect [Custom Shader Material](https://github.com/FarazzShaikh/THREE-CustomShaderMaterial) and its peer requirements. Add `three-custom-shader-material@6.4.0` with the host manager. Import the default from `three-custom-shader-material/vanilla` for plain JS. Start with MeshStandardMaterial as baseMaterial. Set csm_DiffuseColor in the fragment hook to retain lighting, or csm_Position in the vertex hook for local displacement. Test an unchanged baseline and a moving light. Repeat displacement in depth and shadow materials and adjust bounds. For Three.js WebGPU use [TSL](https://threejs.org/docs/pages/TSL.html) or host WGSL. Verify the actual backend before promising compatibility.

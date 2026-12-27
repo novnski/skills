@@ -4,7 +4,7 @@ description: "Use for real-time image compositing, depth of field, focus pulls, 
 license: MIT
 metadata:
   author: novnski
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Render Passes
@@ -58,3 +58,5 @@ Fuse neighboring pointwise color operations when order is preserved. Keep a new 
 In a framework, register one render callback after transforms. If it takes over presentation, suppress the default second draw. Apply resize in drawing-buffer units. On teardown unregister first, restore host state and release only owned targets.
 
 Compare all-off, the isolated contribution and the completed frame. Inspect a highlight, a near-black edge, transparent detail and a fast move. Repeat after resize, disable and remount. Keep a pass only when its contribution justifies the cost and survives the weakest supported device.
+
+For an existing Three.js WebGPU host, inspect [RenderPipeline](https://threejs.org/docs/pages/RenderPipeline.html) at the installed revision. Connect a scene pass to one output first. Add a diagnostic depth or normal branch, then bypass it to check output transform and alpha. Keep a custom pass graph if one already owns the targets. A displaced cliff must also update the depth, mirror and shadow inputs.

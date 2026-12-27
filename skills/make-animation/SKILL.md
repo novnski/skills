@@ -4,7 +4,7 @@ description: "Create, direct, edit or review animation for interfaces, games, dr
 license: MIT
 metadata:
   author: novnski
-  version: "0.15.2"
+  version: "0.15.3"
 ---
 
 # Make Animation
@@ -49,3 +49,7 @@ Treat the first complete 3D cut as a draft. Watch once for the performance, then
 Choose the host's tools or the requested software. For alternatives see `references/platforms.md`. Check actual versions and consult `references/sources.md` when research is needed. Honor dimensions, rational frame rate, duration, codec, container, color, alpha, sound and editable handoff. For a new film or sequence read `references/export.md`. Use `scripts/export_sequence.py` for supported sequence encodes and `scripts/cut_check.py` to compare with an approved edit.
 
 Follow `references/verification.md`. Watch the decoded result or operate the final interaction, inspect intermediate states and the ending, correct the weakest concrete issue and repeat the affected journey. For an elusive pop use `scripts/inspect_motion.py` with `--scan` to find candidate intervals, then `--frame` and `--crop` for native pixels. State any stand-ins and unverified conditions.
+
+## Optional speech rehearsal
+
+For a browser talking character see [TalkingHead](https://github.com/met4citizen/TalkingHead). Check `npm view @met4citizen/talkinghead@1.8.2 dependencies` first. Its Three ^0.186 dependency favors a separate WebGL preview when production uses a different revision. Install that scoped version with the preview's package manager. Import the named TalkingHead class, supply a visible container and use showAvatar with a permitted local GLB carrying the expected visemes. After a user gesture, use speakAudio with an authorized AudioBuffer and the documented timing fields. Check a lip closure, silence, interrupt and resume against the source waveform. Keep external speech services off unless requested. A clip on an existing face rig can use its own morph curves instead.

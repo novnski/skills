@@ -4,7 +4,7 @@ description: "Create, adapt, repair and review visual effects across web, native
 license: MIT
 metadata:
   author: novnski
-  version: "0.15.0"
+  version: "0.15.1"
 ---
 
 # Make VFX
@@ -34,3 +34,5 @@ For mixed work agree on clock, coordinates, camera, scale, seed, color and outpu
 Use `references/production-tools.md` when choosing tools or preparing the editable source and media contract. Use `scripts/export_sequence.py` for supported image sequences. Check installed versions and consult `references/sources.md` for primary documentation when needed.
 
 Before delivery follow `references/finish.md`. Operate the result, reopen the source where relevant and watch the actual decoded file. Use `scripts/inspect_motion.py` to locate suspect timing and `--crop` to track a small edge at native size. For a substantial 3D effect review the first complete composite as a draft. If tweaking the emitter leaves the water still at impact, revisit the receiver. Recheck the whole shot after correcting the strongest mismatch. Report exactly what was verified.
+
+For a shoreline effect use the host's signed water distance and depth. With Three.js see [DepthTexture](https://threejs.org/docs/pages/DepthTexture.html). Attach it to the opaque target, reconstruct both surfaces into the same view space and suppress foam behind foreground rocks. Check a mirrored view and an exposed dry edge. Without readable depth use authored contact geometry registered to the final shore.

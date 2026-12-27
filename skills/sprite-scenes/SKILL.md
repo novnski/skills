@@ -4,7 +4,7 @@ description: "Use for many independently moving 2D elements, atlas animation, pa
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Sprite Scenes
@@ -47,3 +47,5 @@ For a trimmed atlas, scaled render or recycled sprite, use `scripts/atlas.mjs` t
 Union the visible bounds per filtered layer. Allow for travel *during exposure*, sprite extent, blur and displacement before clipping to the viewport. Convert to physical pixels once. Filter a group together only if its members should affect each other.
 
 Replay the same strike with filters off and on. Inspect first contact, peak overlap and the last live slot over light and dark backdrops. Check camera edges, trimmed pivots, reversed travel, a saturated pool and a second visit. Measure uploads and frame time before increasing capacity.
+
+For a project already using [PixiJS spritesheets](https://pixijs.com/8.x/guides/components/assets), load the atlas JSON through Assets.load, then use its named textures and animation frames. Resolve the image relative to the JSON. Check the pivot on a trimmed frame with trimmedOffset in `scripts/atlas.mjs`, then test the smallest mip for bleed. Keep the host atlas loader for other engines.

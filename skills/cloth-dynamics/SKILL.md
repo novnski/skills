@@ -4,7 +4,7 @@ description: "Author, animate and diagnose fabric on bodies and structures. Use 
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Cloth Dynamics
@@ -26,3 +26,5 @@ Choose what the textile does. A sail transmits load to a rig, a shirt slides ove
 - Check at two playback rates using the same simulation clock. Reopen the exported asset or cache, seek both ways and compare a middle frame with a sequential replay. Confirm the target reproduces deformation, correct normals and attachment under changed camera and light. State whether the result uses dynamics, an offline cache or an authored deformation.
 
 When a broader task leads, resolve just the textile problem and return its attachment, deformation, material and verification evidence to the shot or gameplay workflow.
+
+For an external collision comparison read [ThreadFit's AC03 example](https://github.com/ycwdjb599-hub/ThreadFit/blob/ac950bb2507a61a7285b34988dc88287b870fdaa/examples/ac03/README.en.md) at the pinned commit. Inspect the sample's separate terms first. Transfer panel topology, wind and collision proxies into a supported host, or reuse createPanel from `scripts/panel.mjs` for a local single-layer study. Compare the same gust reversal with pins fixed. A Unity performance number cannot predict the target frame time.

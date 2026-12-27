@@ -4,7 +4,7 @@ description: "Turn photos, video frames, depth maps, camera solves or scans into
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Reconstruct 3D
@@ -27,3 +27,5 @@ Use tooling available for the requested target. Prefer a compatible local Angelo
 4. Reopen the delivered asset in the requested host. Check scale, up axis, pivots, normals, materials, camera framing and actual use. A playback test cannot certify metric accuracy. A plausible view through a splat field cannot establish collision.
 
 Return the editable source or requested interchange, source-to-world transform, missing or inferred regions, measurement and viewing limits, and a repeatable comparison. Identify whether the job used a real solve, a supplied solve, a generative approximation or a manual reconstruction.
+
+For overlapping photographs use [COLMAP's tutorial](https://colmap.github.io/tutorial.html) with a supported local build. Start with a small, separated image set. Run feature extraction, matching and sparse mapping in its own workspace. Check registered cameras, metric scale from a known span and a withheld view before densifying. Mask moving grass and water. Keep inferred cliff backs separate from measured surfaces. For already reconstructed meshes skip the solve.

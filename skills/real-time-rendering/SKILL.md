@@ -4,7 +4,7 @@ description: "Design, implement, profile or debug a real-time 3D renderer in an 
 license: MIT
 metadata:
   author: novnski
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Real-Time Rendering
@@ -17,6 +17,10 @@ Start with a visible relationship and the intended platform. What must respond w
 - For static versus dynamic transport, shadows, probes, reflection views and moving light, read `references/lighting.md`. Name what is stored and what invalidates it before committing to a bake.
 - For Filament and glTF resource loading, a new rendering subsystem, a browser or native engine handoff, procedural materials versus baked maps, performance or HDR output, read `references/pipeline.md`. Reuse working engine infrastructure. Decide the smallest capability that needs custom code.
 - For a visual defect, missing reflection or lighting pop, read `references/captures.md`. Save a camera bookmark and reproduce the movement before accepting the proposed cause. The optional dependency-free `scripts/view-pair.mjs` measures regions from captured RGBA buffers and rejects mismatched controls.
+
+For washed-out ridges, a shaded cliff, a mirrored shoreline, missing contact under ledges or a path-traced comparison, follow [terrain lighting](references/terrain-light.md). Trace actual surface IDs and geometry through every receiving pass. Use `geological-modeling` for a missing overhang in depth.
+
+For mountainous shots sample the skyline, upper and middle flanks, base and moving shore in each principal view. Toggle material, fog and detail levels independently. Verify that a round silhouette stays curved and a broken edge stays broken in depth, shadow and reflection. For wave contact inspect incidence, retained foam and wetness separately using natural-environments when available.
 
 ## Prove a connected slice
 

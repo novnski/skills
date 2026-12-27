@@ -4,7 +4,7 @@ description: "Build, dress, rig, repair or export an editable 3D character. Use 
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # Make Characters
@@ -33,3 +33,7 @@ If a bend fails in a manually posed source, repair the mesh or bind here. If it 
 Reopen the editable master and exercise an intended edit on a copy. Import the delivered asset into its actual destination when available. Verify the changed reimport on an existing instance, including expression playback, garments, materials, hair and LODs. Report actual scale, deformation checks, target losses, file roles, paths and untested cases.
 
 > Build an original harbor surveyor. Preserve the broad shoulder silhouette when the arm reaches above the head. Prove a bend and blink on the base, then fit the raincoat and windblown hair. Show the weakest pose from the side after reimport.
+
+## Optional VRM export check
+
+For a licensed VRM in an existing compatible Three.js project use [pixiv three-vrm](https://github.com/pixiv/three-vrm). Check the avatar's own usage terms. Add `@pixiv/three-vrm@3.7.0` with the host package manager. Register `loader.register(parser => new VRMLoaderPlugin(parser))` on the host's GLTFLoader before loading. Read gltf.userData.vrm, attach vrm.scene and call vrm.update(deltaSeconds) once after animation. For WebGPU, configure MToonMaterialLoaderPlugin with MToonNodeMaterial from `@pixiv/three-vrm/nodes` and pass it as mtoonMaterialPlugin to VRMLoaderPlugin. Inspect rest axes, blink and spring motion after a turn. If the rig is ordinary glTF, use the host loader without the VRM extension.

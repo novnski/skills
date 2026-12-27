@@ -4,7 +4,7 @@ description: "Build, art-direct or review original photorealistic first-person e
 license: MIT
 metadata:
   author: novnski
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Photoreal Walkthroughs
@@ -45,3 +45,5 @@ For a build, provide the runnable location or launch command, controls and a sho
 ## Study the reference
 
 The [original post](https://x.com/Dimillian/status/2136888376188170682) points to the [Afterlight article and paired images](https://developers.openai.com/blog/building-afterlight-with-astra). For an optional visual study, open the [playable demo](https://afterlight-piscine-des-ormes.openai.chatgpt.site/). In the drained hall, face the shaded wall under the windows. Compare **Bounced light** in the display options. Then strafe beside a puddle and use **F** to sweep the flashlight across colored surfaces. Identify what changes with the viewpoint, the source and the light path. Apply those relationships to an original layout, material palette and soundscape.
+
+For an outdoor route inspect [Poly Haven's model library](https://polyhaven.com/models) and its asset terms, or reuse permissioned project scans. Import one small glTF section at real scale, keep its outside face and build separate walkable collision. Walk under the nearest lip, look back at the hidden edge and inspect the same view after a detail transition. Use `geological-modeling` for rock geometry and `natural-environments` for the surrounding habitat when available.

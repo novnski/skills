@@ -4,7 +4,7 @@ description: "Use to frame an interactive 3D object, direct a scroll-driven came
 license: MIT
 metadata:
   author: novnski
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Interactive 3D
@@ -16,6 +16,8 @@ Decide what depth lets someone discover or manipulate. Choose a useful first ang
 For scroll-linked 3D, scene-library integration or a journey across scales read `references/scroll-scenes.md`. Keep an operable static path through the same information. For a failure in light transport or reflected visibility use `real-time-rendering` if available.
 
 For an exploded assembly, a captured product move or a Gaussian splat viewer with Spark, read `references/delivery.md`. Check the transition back to ordinary interaction.
+
+For Three.js, a Svelte or Vue integration, or a standalone glTF preview read [Three.js hosts](references/three-hosts.md). Choose the binding that fits the existing host. Test one scene lifecycle before bringing in the complete asset.
 
 ## Frame and pick
 

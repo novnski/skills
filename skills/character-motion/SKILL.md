@@ -4,7 +4,7 @@ description: "Create, retarget or troubleshoot skeletal performances on an exist
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Character Motion
@@ -27,3 +27,7 @@ Inspect approach, first support, peak load, release and recovery at normal speed
 Deliver the motion, rig mapping, event times and edits, source and destination evidence, measured worst frame and unresolved defects. A fitted view alone cannot establish depth. A playable controller needs independent input, collision and recovery checks. A delivered shot needs review through the final camera and edit.
 
 > Adapt the supplied walk to the shorter keeper without changing the host's speed. Turn on a sloping pier, reach for a moving rail and release early. Show the heel and thumb error at the worst frame, include the rejected reach and replay the export from a second angle.
+
+## Optional avatar runtime
+
+[VerseEngine three-avatar](https://github.com/VerseEngine/three-avatar) provides an avatar controller. Inspect `npm view @verseengine/three-avatar@1.0.2 dependencies`. This release depends on Three ^0.153.0 and VRM 2. Keep it in a compatible legacy app or a scratch project with `npm install --save-exact @verseengine/three-avatar@1.0.2 three@0.153.0 @pixiv/three-vrm@2.0.1`. The broad VRM 2 range also admits 2.1.3, which expects Three ^0.164.1. Verify a single version with `npm ls three`. Import preLoadAnimationData and createAvatar from the scoped package. Supply a licensed idle and walk clip map, await preload, pass the avatar bytes, renderer, first-person flag, container and collision options to createAvatar as documented. Attach avatar.object3D and call avatar.tick once per frame in seconds. Check scale, floor contact and the transition to idle. Avoid downgrading a newer host. Retarget the clips onto the existing rig instead.

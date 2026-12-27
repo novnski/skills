@@ -1,12 +1,14 @@
 # Skills
 
-Twenty-five creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
+Twenty-six creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
 
 [Choose a skill](#available-skills) · [Example prompts](#how-to-use-the-skills) · [Best practices](#best-practices) · [Compare saved work](#compare-saved-work) · [Browse the catalog](https://skills.novnski.chatgpt.site/)
 
+For external libraries, see [how to choose a resource](skills/creative-director/references/resource-selection.md), including nine 3D tools, compatible hosts and what to test. Packages remain independently installable.
+
 ## Install the full collection
 
-From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 25 skills for Codex and Antigravity in the current project.
+From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 26 skills for Codex and Antigravity in the current project.
 
 ```sh
 npx skills@latest add novnski/skills --skill '*' --agent codex antigravity --project -y
@@ -82,6 +84,7 @@ The [3D review guide](skills/creative-director/references/3d-review.md) adapts [
 | [`make-animation`](skills/make-animation) | Directs and builds 2D, 3D, interactive and filmed motion, including timing, performance, camera and delivery. | [Skill guide](https://make-animation-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-animation-skill.novnski.chatgpt.site/) |
 | [`reconstruct-3d`](skills/reconstruct-3d) | Recovers usable cameras, geometry or view-dependent scenes from images and depth. | [Camera checks](skills/reconstruct-3d/references/capture.md) · [Mesh and splat delivery](skills/reconstruct-3d/references/representations.md) |
 | [`geospatial-worlds`](skills/geospatial-worlds) | Builds anchored districts, terrain, procedural ecosystems and aligned skies. | [Map import](skills/geospatial-worlds/references/map.md) · [Seeded populations](skills/geospatial-worlds/references/population.md) |
+| [`geological-modeling`](skills/geological-modeling) | Builds fractured cliffs, overhangs and rockfall from sections, scanned meshes or procedural solids. | [Whole mountain](skills/geological-modeling/references/range.md) · [Shape review](skills/geological-modeling/references/sections.md) · [Get scans and integrate GeoloJS](skills/geological-modeling/references/integration.md) |
 | [`natural-environments`](skills/natural-environments) | Shapes terrain, water, habitats and human use from a common history. | [Landforms](skills/natural-environments/references/landforms.md) · [Water](skills/natural-environments/references/water.md) · [Habitats](skills/natural-environments/references/habitats.md) |
 | [`make-3d`](skills/make-3d) | Models, lights and verifies editable props, characters and environments. | [World building](skills/make-3d/references/worlds.md) · [Example briefs](skills/make-3d/references/prompts.md) |
 | [`material-realism`](skills/material-realism) | Matches interiors, cut edges, optical response, physical weight, weathering and use. | [Material families](skills/material-realism/references/families.md) · [Light response](skills/material-realism/references/response.md) |
@@ -101,7 +104,7 @@ The [3D review guide](skills/creative-director/references/3d-review.md) adapts [
 
 ## Creative Director
 
-[Creative Director](skills/creative-director/SKILL.md) handles concept selection itself. For production work, **any of the twenty-one specialists can lead**. It chooses by the deliverable or the specific failure, reads that skill first and brings in another only for an unresolved decision. The [selection guide](skills/creative-director/references/selection.md) covers fair comparisons. The [coordination guide](skills/creative-director/references/coordination.md) covers overlapping tasks and what to verify across them.
+[Creative Director](skills/creative-director/SKILL.md) handles concept selection itself. For production work, **any of the twenty-five specialists can lead**. It chooses by the deliverable or the specific failure, reads that skill first and brings in another only for an unresolved decision. The [selection guide](skills/creative-director/references/selection.md) covers fair comparisons. The [coordination guide](skills/creative-director/references/coordination.md) covers overlapping tasks and what to verify across them.
 
 | Request | Lead | Reason |
 | --- | --- | --- |
@@ -109,6 +112,7 @@ The [3D review guide](skills/creative-director/references/3d-review.md) adapts [
 | Fix a model whose selected part moves away from the pointer | Interactive 3D | The repair concerns camera and input coordinates. |
 | Recover the ferry terminal cameras from a photo set | Reconstruct 3D | A held-out landmark tests registration. |
 | Place the terminal, roads and water on a surveyed site | Geospatial Worlds | A common origin and height datum keep the shoreline aligned. |
+| Break up a smooth cliff behind a moving subject | Geological Modeling | A ledge reveals its underside as the camera moves, with an exposed scar and supported rubble below. |
 | Give the inlet a believable coast and a lived-in landing | Natural Environments | The valley shape, wave exposure, plants and routes explain where people could land. |
 | Build a ferry terminal kit with working doors | Make 3D | The geometry, pivots and reusable parts must survive export. |
 | Separate varnished timber, worn brass and red paint | Material Realism | Move one broad light over all three and inspect a cut or chipped edge. |
@@ -148,9 +152,19 @@ npx skills@latest add novnski/skills --skill geospatial-worlds
 
 > Build two adjacent riverfront blocks from this extract. Keep mapped buildings separate from planted trees. Check the bridge elevation, a known distance and the shadow of a north-facing wall.
 
+## Geological Modeling
+
+Use [Geological Modeling](skills/geological-modeling/SKILL.md) when a cliff needs believable volume. Establish the entire divide and its drainage first, then carry the structure through the upper wall, broken slopes and submerged foot. Test one section from two angles and inspect the full range in motion. The [integration guide](skills/geological-modeling/references/integration.md) covers a manual workflow, an optional Node.js 22+ Poly Haven asset helper and a pinned Three.js example. Downloads require network access. No external package is needed for the manual workflow.
+
+```sh
+npx skills@latest add novnski/skills --skill geological-modeling
+```
+
+> Preserve the camera and the river. Model one undercut where the wall turns, trace a broken slab downhill and check the opening in clay before restoring the wet stone and fog.
+
 ## Natural Environments
 
-Use [Natural Environments](skills/natural-environments/SKILL.md) for a believable landscape or a setting that feels unfinished behind a strong subject. Start with the processes that formed the place. Follow water and debris downhill, choose regionally plausible vegetation and wildlife, and show how people adapted to the ground. The optional [terrain check](skills/natural-environments/references/terrain-fields.md) takes a north-up metric ASCII elevation grid and needs Python 3.9+ with no extra packages.
+Use [Natural Environments](skills/natural-environments/SKILL.md) for a believable landscape or a setting that feels unfinished behind a strong subject. Start with the processes that formed the place. Follow water and debris downhill, choose regionally plausible vegetation and wildlife, and show how people adapted to the ground. The optional [WGSL shoreline helper](skills/natural-environments/scripts/shore-contact.wgsl) handles directional impact masks and fading coverage inside a host shader. The optional [terrain check](skills/natural-environments/references/terrain-fields.md) takes a north-up metric ASCII elevation grid and needs Python 3.9+ with no extra packages.
 
 ```sh
 npx skills@latest add novnski/skills --skill natural-environments

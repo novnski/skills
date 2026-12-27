@@ -1,0 +1,24 @@
+# A section from crown to toe
+
+## Read the reference in layers
+
+Use the actual brief. For a dark, humid gorge, [Springer's Worldfold image](https://x.com/Ben__Springer/status/2136946100019888199/photo/1) gives a useful visual test. His [photo reference advice](https://x.com/Ben__Springer/status/2136955935067398414) and [shape comments](https://x.com/Ben__Springer/status/2136949893734281727) describe iteration. The image alone cannot establish a rock species, scan source, algorithm or frame rate. If unavailable, use an accessible field photograph or a user reference with a similar scale and landform. Keep third-party imagery external unless reuse is permitted.
+
+| Read in the image | Build and inspect | Reject and revise |
+| --- | --- | --- |
+| A tall right wall interrupted by vertical cuts and shorter sloping lips | Trace the broad mass and several discontinuous planes. Sample a near shelf against its recessed neighbor in section. Move sideways until the underside opens. | Continuous rounded corrugation, dark painted stripes, evenly spaced masonry |
+| Hard steps across quieter faces | Choose which joints penetrate multiple beds and which terminate. Leave long stretches intact. Round only exposed corners according to age and material. | Uniform bevels, grooves or high-frequency noise of constant strength |
+| Broken left toe and softer right apron | Match a fallen block to its socket, tilt it to a stable rest. Place chips down the chute, partly buried fines and then grass pockets. | Identical rotated stones or a ledge hovering over the slope |
+| A small interrupted water thread in the throat | Follow the bed to the outlet. Seat drops on hard thresholds. Put scour below and damp margins in sheltered pockets. | Painted vertical streak, disconnected splash or a channel ending uphill |
+| Detailed near edges, hazy distant summit | Separate near, middle and far silhouettes in neutral light. Then increase atmospheric path length. | Identical contrast at every distance or a uniform blur hiding the near lip |
+
+## Build the missing middle scale
+
+1. Work in metres with local along-wall, up and outward axes. Mark an actual camera and another view across the normal. A first estimate of metres per pixel on a front-facing plane is `2 * viewDepth * tan(verticalFovRadians / 2) / imageHeightPixels`. At 48 m, 50.5 degrees and 1620 pixels vertically, a 30 cm break spans about 11 pixels. Reproject both endpoints for an oblique view and check the smallest delivery. Spend geometry on parallax, contact and contour. Filter finer grain into roughness and normals.
+2. Keep a coarse elevation surface for the distant catchment. Sketch the wall as an irregular strip with a buried skirt, a standing face, a recessed support, an outward ledge and a top transition. To construct it, walk **up** from the toe through a recess, outward across the underside, up the lip and inward across the top. Vary this section along the ridge. Connect corresponding edges with consistent winding. End the shelf at a break. Avoid folding adjacent sections through each other on a tight bend.
+3. For bedded rock define one common plane family in rest space. Assign irregular bed thickness and resistance. Offset a group across a fault, widen only selected joints, remove weaker material below resistant slabs and split wedges at joint intersections. For massive rock instead follow the observed joint sets, exfoliation or abrasion. Align neighboring faces and carry structure through exposed cuts. Separate geometric breaks from smoothing groups and UV seams.
+4. Save the pre-break volume. Detach one wedge, expose the matching scar and preserve paired grain coordinates. Test gravity, support, clearance and downstream sorting. A posed detachment is an illustration. For simulated failure check motion and mass separately. Intersect the skirt and returns into retained terrain, remove hidden overlaps where they obstruct the undercut and keep runoff and actor routes clear.
+5. Ray-test a profile through the lip. At a horizontal location below the projection, verify a lower receiver, an air gap and the visible underside above it. Exclude hidden hull backs, duplicate faces, unrelated loose stones and the water plane. Verify from the side in clay. Recheck after simplification. A vertical stack of closed solids can produce multiple hits without a visible recess.
+6. Carry lithology, local rest position, stable IDs, age, exposure and surface class through the bake. Recompute drainage, ambient shelter, collisions, water distance and root placement where the final surface moved. Check both sides of tile seams, tangent orientation, mip changes, casts and reflected silhouettes.
+
+Keep a matched comparison with the subject hidden, then restore it. Record what the image supports, what was invented, and what still fails. A beautiful sunset cannot clear a failed shape check.

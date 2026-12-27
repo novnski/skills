@@ -4,7 +4,7 @@ description: "Model, texture, light or review editable 3D assets and worlds. Use
 license: MIT
 metadata:
   author: novnski
-  version: "0.7.2"
+  version: "0.8.0"
 ---
 
 # Make 3D
@@ -20,6 +20,8 @@ Read the existing project, units, tool versions, asset terms and requested outpu
 Turn the brief into a short description of what the viewer should notice, what must stay fixed and how to check it. Name one scale reference, a hero view, an unforgiving second view and a failure worth catching. Save the baseline. If the subject is open, compare two rough constructions that differ in shape or use. For a narrow repair go straight to the failing part.
 
 For a substantial build from one brief, settle reversible choices within the given direction. Study the real construction or intended style. Test a rough assembly all the way through the promised edit or export. Time a demanding final-quality view early. Reserve time for the final render and reopen, then spend most of the creative time inspecting and correcting the work.
+
+For a smooth mountain wall, geological scan or exposed mesh seam read [fit a scan](references/fit-scan.md). Verify the underside and silhouette on a cross-section, then import the delivered mesh into the actual receiver. Use `geological-modeling` where available for fractured volumes and a procedural gorge.
 
 ## Build only the relevant stages
 
@@ -37,6 +39,8 @@ For a substantial build from one brief, settle reversible choices within the giv
 - For MapSynth, legacy Matsynth or masonry masks read `references/matsynth.md`. Use `scripts/seed_preset.py` to change the seed in a new copy. Compare one tile to a licensed reference at the intended distance. Derive smaller levels from the approved master.
 - For contact measurements, dependencies, export and destination checks read `references/delivery.md`. The optional Blender script `scripts/contact.py` measures one marked point against an evaluated mesh across specified frames.
 - For an under-specified brief, comparison or repair, adapt the closest outcome in `references/prompts.md`. Keep the user's subject and limits.
+
+For a complete environment inspect the upper third, middle slope and contact line in clay from every major camera. Reject disconnected scan edges and smooth enclosing walls behind detailed foothills. For round silhouettes estimate projected chord error and add geometry where individual straight segments remain visible. Split normals at actual breaks and preserve smooth curvature on rolled or polished parts. Inspect both the saved source and the receiving renderer.
 
 ## Decide what survives
 

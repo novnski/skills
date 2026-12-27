@@ -4,12 +4,14 @@ description: "Choose an art direction, compare concepts or coordinate creative s
 license: MIT
 metadata:
   author: novnski
-  version: "0.10.2"
+  version: "0.11.0"
 ---
 
 # Creative Director
 
 Start with the audience, medium, intended outcome and defining constraint. Keep the user's decisions intact. Advice ends with a recommendation. Concept work ends with concepts. For a build, implement and verify. Respect limits on generation, testing and publication. Use the skills yourself. Selecting a skill grants no permission to start agents, paid jobs or external actions.
+
+For a new dependency, demo, reference repository or asset library use [resource selection](references/resource-selection.md). Choose by host and failure mode. Validate a small integration before changing the production stack.
 
 ## Choose a lead
 
@@ -26,6 +28,7 @@ For direction alone, own the decision here. Otherwise choose the row that descri
 | `make-animation` | A performance, camera move, transition, edit or film | Inspect the critical pose, timing, sound cues and ending |
 | `reconstruct-3d` | Recover a 3D object, scan, camera rig or splat scene from photographs or depth | Check independent observations and separate measured features from inferred geometry |
 | `geospatial-worlds` | A georeferenced site, terrain data, procedural population system or sky alignment | Verify the origin, distances, elevation and a crossing between cells |
+| `geological-modeling` | Cliff geometry, overhangs, rock scans, fractured outcrops or rockfall | Inspect the underside in clay, matched scar and deposit, then traverse the finished wall |
 | `natural-environments` | Landscape formation, ecological placement, settlements, erosion or water meeting land | Hide the hero and inspect a connected ridge, drainage route and shoreline from a second angle |
 | `make-3d` | An editable prop, environment, still, offline lighting study or general asset exchange | Inspect a second angle and reopen the source or target import |
 | `material-realism` | Choose construction, substance, optical response, weight, cut faces and wear | Compare at the same exposure under a moving light and inspect the interior of a cut |

@@ -4,7 +4,7 @@ description: "Design or repair interactive audio, instruments, interface sounds,
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Make Sound
@@ -27,3 +27,5 @@ Use the host engine, timeline or DAW. Keep time units, source permissions, gain 
 ## Verify the response
 
 Check the first action, rapid repeats, release, cancellation and a return from silence. Hear the result with and without the new layer. Listen for masking, abrupt stops, harsh repetition, timing, missing tails and unintended noise. On a screen provide an equally legible silent state. For a delivered file inspect the decoded mix and the unchanged picture where required. Separate signal measurements from listening, physical device latency and audience preference. State what was actually heard and which checks were unavailable.
+
+For local film loudness use the [FFmpeg ebur128 filter](https://ffmpeg.org/ffmpeg-filters.html#ebur128) when installed. Run `ffmpeg -hide_banner -nostats -i mix.wav -af ebur128=peak=true -f null -` and inspect the final integrated reading and peak units. Check the exported mix again after encoding and listen across the edit. Use the bundled PCM check for onset and silence. Peak amplitude alone cannot establish perceived loudness.

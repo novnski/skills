@@ -4,7 +4,7 @@ description: "Use to design, implement or review websites, apps, dashboards, nav
 license: MIT
 metadata:
   author: novnski
-  version: "1.24.0"
+  version: "1.24.1"
 ---
 
 # Better Design
@@ -23,5 +23,7 @@ Read `references/shared.md` and only the route you need. For mixed projects choo
 For a reported issue, bind feedback to the state, gesture or frame that exposes it. Read `references/interaction-proof.md` for interruptions, motion cost, contrast through a change or repeated repairs. Use `scripts/behavior.mjs` and `scripts/interaction.mjs` with the host test. Use `scripts/changes.mjs` on saved captures.
 
 Keep the host task and layout in charge. For a mixed experience, reuse the selected study. Open only the needed specialist if available. Use `make-animation` for choreography, `make-vfx` for effects direction, `interactive-3d` for a working model or `shader-surfaces` for a material. For a missing glyph use `icon-systems`, for a chart use `data-graphics` and for audible feedback use `make-sound`. Keep the interface usable if an enhancement fails.
+
+For a repeatable web comparison, reuse the host's [Playwright snapshot runner](https://playwright.dev/docs/test-snapshots) if present. Wait for the intended data and fonts, use a fixed viewport and `expect(page).toHaveScreenshot()`, then run the return action at a narrower width. Review differences before replacing any baseline. For two existing captures use `node scripts/compare.mjs reference.png build.png --out pair.html` from this skill.
 
 Before handoff follow `references/self-review.md`. Inspect the final render, exercise the main action and return, fix the weakest concrete issue and recheck. Use `references/component-checks.md` for measurements and `references/patterns.md` for repeated layouts. Without peers, consult `references/repetition.png` only after drafting your own alternatives. Run tools directly to keep their source out of context.

@@ -4,7 +4,7 @@ description: "Build, improve or playtest original games and vertical slices. Use
 license: MIT
 metadata:
   author: novnski
-  version: "0.5.2"
+  version: "0.5.3"
 ---
 
 # Make Games
@@ -39,3 +39,5 @@ Treat the first complete 3D build as a draft. Capture a normal run and an awkwar
 Play from the entry point, leave the planned route, reverse, fail, resume and replay where relevant. Check input at the weakest supported size or quality tier. Recheck the exact defect and one nearby state on the final build. Keep the smallest change that improves the intended experience without breaking the other requirements. If a tradeoff remains, show the evidence.
 
 Deliver the build or runnable source as requested, launch steps, controls, known limits, matched captures and the route to reproduce them. Separate scripted showcase, automated interaction, human play, hardware measurements and untested claims. Record missing devices, counters or independent review explicitly.
+
+For an existing browser physics build, check [Rapier's JS setup](https://rapier.rs/docs/user_guides/javascript/getting_started_js/) before adding a second solver. In a compatible fresh prototype add `@dimforge/rapier3d-compat`, await RAPIER.init(), create a World with the host up axis and advance on the fixed tick. Bake static cliff collision as a simplified triangle mesh where a heightfield blocks an underpass. Sweep the actual player and camera through both directions. Prefer the existing engine's collision tools when available.
