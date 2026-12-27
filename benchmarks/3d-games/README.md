@@ -16,7 +16,7 @@ For seeded surfaces, use the [Matsynth comparison](matsynth.md) to check exporte
 
 ## Repeat locally
 
-Run from this checkout. Use an empty absolute output directory outside the repository. `DCC` is the path to a compatible Blender or Angelo background executable. The separate light study uses the Blender 5.3 compositor API. The browser exercise needs an **existing** Playwright or playwright-core module with its matching Chromium. Set `PLAYWRIGHT` to its absolute entry file if it is outside module resolution. No downloads, live scene access or project configuration changes are required.
+Run from this checkout. Use an empty absolute output directory outside the repository. `DCC` is the path to a compatible Blender or Angelo background executable. The separate light study uses the Blender 5.3 compositor API. The browser exercise needs an **existing** Playwright or playwright-core module with its matching Chromium. Set `PLAYWRIGHT` to its absolute entry file if it is outside module resolution. Set `CHROMIUM` to a compatible headless executable to override the browser location. No downloads, live scene access or project configuration changes are required.
 
 ```sh
 repo="$PWD"

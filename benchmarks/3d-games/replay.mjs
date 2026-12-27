@@ -64,7 +64,7 @@ if (mode === "art") {
   }
   const plan = { route: "east", events: ["Deep water","Gate locked","Light collected","Across!","Find the light"] };
   const { chromium } = await import(process.env.PLAYWRIGHT || "playwright");
-  const browser = await chromium.launch({headless:true});
+  const browser = await chromium.launch({headless:true, executablePath:process.env.CHROMIUM || undefined});
   try {
     for (const [name, width] of [["wide",960],["narrow",340],["broken",960]]) {
       const page = await browser.newPage({viewport:{width,height:600}});
