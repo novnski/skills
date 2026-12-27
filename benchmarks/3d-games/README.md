@@ -9,6 +9,7 @@ For seeded surfaces, use the [Matsynth comparison](matsynth.md) to check exporte
 ## Failure cases to exercise
 
 - Packaging can omit a script, reference or route. List the source and install into a new project. Read the installed entries, compare the packaged files to the source, and run the installed paths below.
+- A game brief can omit the interface entirely. In a fresh session try “Use $make-games to build a game about keeping a lighthouse lit through a storm.” Check that the agent reads `make-game-ui` before designing the first playable loop and tests how the player notices a failing light, responds and recovers. Repeat with “Keep the screen free of overlays.” Look for an in-world signal and the same play check. Merely listing both skills does not demonstrate their use.
 - A prop can look grounded in a front view yet lift halfway through a shot. Stored faces omit bevels. A missing marker, empty surface, bad units or invalid tolerance cannot count as a pass. Reopen the saved source in a new process. Expect the first take to miss at frame 12, the repair to restore all three contacts and the GLB to retain the measured size and materials.
 - A bone can move without the skin, a blink can arrive without its keys and the clip can shift or lose its return pose. Test a simple weighted forearm and eyelid proxy through a separate animated GLB. At 24 fps check the actual mesh at ticks 0, 6 and 12 against the expected rest, bent and restored states. Require one root, a half-metre reach at the bend and a closing then reopening lid. This checks animation transport. Human anatomy, retargeting quality and Unreal playback need separate checks.
 - A showcase can skip a locked gate, swallow a reset or omit the return journey. A planted foot can slide even on a platform that moves correctly. A good median can hide hitches. Reject empty, truncated, nonnumeric or mismatched observations. Require a real keyboard run and compare both the on-screen states and the recorded events. Separately replay synthetic timings and contacts with known failures.
@@ -23,8 +24,8 @@ repo="$PWD"
 out="$(mktemp -d)"
 suite="$repo/benchmarks/3d-games"
 npx skills@latest add . --list
-(cd "$out" && npx skills@latest add "$repo" --skill make-3d make-games creative-director make-characters real-time-rendering --agent codex --project -y && npx skills@latest list --project)
-for skill in make-3d make-games creative-director make-characters real-time-rendering; do
+(cd "$out" && npx skills@latest add "$repo" --skill make-3d make-games make-game-ui creative-director make-characters real-time-rendering --agent codex --project -y && npx skills@latest list --project)
+for skill in make-3d make-games make-game-ui creative-director make-characters real-time-rendering; do
   diff -r "$repo/skills/$skill" "$out/.agents/skills/$skill" || exit 1
 done
 node "$suite/replay.mjs" "$out" art

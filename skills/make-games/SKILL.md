@@ -1,13 +1,15 @@
 ---
 name: make-games
-description: "Build, improve or playtest original games, vertical slices and photorealistic first-person walkthroughs. Use for native or browser game loops, levels, navigation, controls, collision, traversal, movement, game assets, AAA art passes or frame pacing. Also use for architectural exploration, atmospheric places and the Afterlight approach to custom global illumination, wet reflections, spatial sound and body-camera movement. Covers portable C++20 interaction timelines, footfall timing and diffuse lighting. Use an asset workflow for an isolated mesh, a rendering workflow for an isolated shader defect or a motion workflow for a film. For an isolated HUD, inventory or menu use make-game-ui."
+description: "Build, improve or playtest original games, vertical slices and photorealistic first-person walkthroughs. Automatically use make-game-ui alongside this skill on every game build, even when the brief omits UI. Use for native or browser game loops, levels, navigation, controls, collision, traversal, movement, game assets, AAA art passes or frame pacing. Also use for architectural exploration, atmospheric places and the Afterlight approach to custom global illumination, wet reflections, spatial sound and body-camera movement. Covers portable C++20 interaction timelines, footfall timing and diffuse lighting. Use an asset workflow for an isolated mesh, a rendering workflow for an isolated shader defect or a motion workflow for a film. For an isolated HUD, inventory or menu use make-game-ui."
 license: MIT
 metadata:
   author: novnski
-  version: "0.7.0"
+  version: "0.8.0"
 ---
 
 # Make Games
+
+**Always use `make-game-ui` when building or changing a game.** Before planning or implementation, read and apply [Make Game UI](../make-game-ui/SKILL.md) automatically, even when the brief says nothing about UI. This includes prototypes, vertical slices, updates and repairs. Use the registered skill path if it lives elsewhere. If already loaded, continue with it in the same workflow.
 
 **For AAA visuals, photorealism or a realistic reference**, read `references/fidelity.md` before selecting the engine, art direction or prototype. Keep the requested target and visual standard locked. Never substitute a quick browser demo for native play or toy proportions and flat materials for realism. Honor an explicit web target or stylized art direction. Track the quality of the images, playability and measured runtime separately.
 
@@ -33,7 +35,11 @@ For a substantial 3D game from one brief, study real examples of the action and 
 
 ## Player interface
 
-For a game HUD, inventory, map, title, settings or pause flow, use `make-game-ui` when available. Give the interface real state and test an actual decision with the gameplay camera. Keep the default art direction in the world of this game. Avoid stock website panels, inflated cartoon controls and decorative rewards unless the brief calls for them. Check visible focus, denial, cancel, the busy frame and the first action after returning to play. Keep game state authoritative.
+Design the first player decision together with its cue, input and consequence. Keep game state authoritative. Use `make-game-ui` for how the player reads and acts on that state, from the first playable build through the final playtest. For a HUD-free game, make the cue legible in the world. A focused change should preserve unrelated screens.
+
+Test the decision with the gameplay camera at rest and under pressure. For HUDs, inventories, maps, titles, settings and pause flows, check visible focus, denial, cancel and the first action after returning to play. Match the game's art direction. Avoid stock website panels, inflated cartoon controls and decorative rewards unless the brief calls for them.
+
+If the companion is missing from both the skill catalog and the sibling folder, apply the checks above directly and disclose the missing skill. Keep the game build moving.
 
 ## Gameplay and integration decisions
 

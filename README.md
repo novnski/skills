@@ -245,12 +245,14 @@ Use [Character Motion](skills/make-characters/references/character-motion.md) fo
 
 ## Make Games
 
+Install both skills once, then ask for a game with `$make-games` alone. It automatically uses [Make Game UI](skills/make-game-ui/SKILL.md) from the first player decision through playtesting, even if the brief never mentions an interface. A HUD-free game can communicate through the world itself.
+
 The native guides cover [interaction approval and cancellation](skills/make-games/references/actions.md), [navigation](skills/make-games/references/navigation.md), [footfalls](skills/make-games/references/footfalls.md) and a [daylight study](skills/make-games/references/daylight-native.md).
 
 Use [Make Games](skills/make-games/SKILL.md) for an original playable build or a repair to [gameplay](skills/make-games/references/play.md), movement, [asset integration](skills/make-games/references/integration.md) or [real-time rendering](skills/make-games/references/rendering.md). Supply the project toolchain and a runnable target. The optional [route checker](skills/make-games/references/evidence.md) reads recorded events, frame intervals and contacts with Node.js 18 or later. The checker runs locally without an engine, asset downloads or a paid service.
 
 ```sh
-npx skills@latest add novnski/skills --skill make-games
+npx skills@latest add novnski/skills --skill make-games make-game-ui
 ```
 
 > Use $make-games to build a short game about keeping a lighthouse lit as the tide rises. Let me risk a shortcut, miss it, recover and try again. Verify the controls and compare frame times on the return trip.

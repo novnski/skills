@@ -1,10 +1,10 @@
 ---
 name: make-game-ui
-description: "Art-direct, implement or critique a game's actual player interface. Use for game UI, GUI or UX, HUDs, aiming, quick wheels, pause and title screens, inventory, maps, quests, dialogue, shops, loadouts, skill trees, settings, touch and controller navigation. Especially useful when the interface looks generic, cartoonish, like a website or out of place in the world. Works in native engines and browser games. For a game website, launcher or dashboard use a product design workflow."
+description: "Art-direct, implement or critique a game's actual player interface. Use alongside make-games on every game build, including prototypes and HUD-free games, even when the brief omits UI. Use for game UI, GUI or UX, HUDs, aiming, quick wheels, pause and title screens, inventory, maps, quests, dialogue, shops, loadouts, skill trees, settings, touch and controller navigation. Especially useful when the interface looks generic, cartoonish, like a website or out of place in the world. Works in native engines and browser games. For a game website, launcher or dashboard use a product design workflow."
 license: MIT
 metadata:
   author: novnski
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Make Game UI
@@ -37,7 +37,9 @@ For a grounded game, start with the world, one legible intervention and space to
 
 Keep an intentional cartoon, arcade, pixel or graphic style when requested. Find its specific mark, motion and construction rules. Check that turning off the finish still leaves the action legible. Then restore the single strongest piece of character.
 
-If installed, `make-games` can supply the gameplay loop, `component-systems` the reusable control or icon, `make-sound` the feedback and `portable-3d` a shared C++ boundary. Keep layout, focus and drawing in the host. Do not require another skill, a new renderer or a web overlay to do this work.
+When working with `make-games`, use its existing gameplay loop and playtest route. Design and verify the cues and controls in that same pass. Respect a HUD-free brief with world, sound or haptic feedback appropriate to the game. For a UI-only task, work directly in the existing game.
+
+If installed, `component-systems` can supply a reusable control or icon, `make-sound` the feedback and `portable-3d` a shared C++ boundary. Keep layout, focus and drawing in the host. Do not require another skill, a new renderer or a web overlay to do this work.
 
 ## Deliver
 
