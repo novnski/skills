@@ -17,6 +17,15 @@ Before implementing the game, reject these paths.
 4. During piloting a wrong course advances a leg, an active warning hides the solution or the game cannot return to the selected call. Reject the first wrong course. Steer to each bearing, reach the rescue, return by the promised action and inspect the original focus.
 5. A different aspect ratio, large text, long station name, device glyphs or a closed-route reason collides with a command. Save the same decision on both surfaces at full and constrained size, plus a warning and a return. Check the actual input regions alongside the pixels.
 
+## Text against a changing world
+
+Plan this check before turning a screenshot into a number. A global palette can hide a single breaking wave behind a heading. A crop can land on its neighbor. Font edges and a mask at a different scale can corrupt the result. A missing mask can even yield an apparent pass with zero observations.
+
+- Exercise the installed CLI from another directory. Send a legible exposure, one bright patch, a threshold change and a mask without any solid glyph interiors. Check the reported location and the failure exit status.
+- Reject mismatched sizes, invalid coverage data, out-of-bounds regions, damaged files, unsupported pixel formats and invalid contrast thresholds. Keep the fixture independent of the reader.
+- Replay the actual engine with the same state and geometry. Capture the final composite, the surface behind the foreground and a separate mask with identical glyph positions. Use short named regions. Inspect the poorest region in the original frame and a second size. A mask or crop can be wrong even if the inputs decode successfully.
+- Compare a deliberately harsh exposure and the normal shot. Measure again after a fix. Distinguish reading contrast from shape, control size, phrasing and the player's ability to read under time pressure.
+
 ## Interpretation
 
 Check in three passes. The first records the player’s first read and actual decision. The second checks input and state transitions against an independent expectation. The last inspects the rendered revision after the worst problem has been repaired. Separate subjective judgement, numerical observations and actual physical device tests. A reference or a successful tool run cannot certify the art.

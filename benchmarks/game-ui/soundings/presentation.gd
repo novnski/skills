@@ -67,8 +67,11 @@ func text(font: Font, label: String, x: float, y: float, px: float, c: Color,
 	var p := Vector2(x - width*anchor,y).round()
 	if halo.a > 0:
 		g.draw_string_outline(font,p,label,HORIZONTAL_ALIGNMENT_LEFT,-1,n,5,halo)
-	g.draw_string(font,p,label,HORIZONTAL_ALIGNMENT_LEFT,-1,n,c)
+	if name.is_empty() or g.proof == "final":
+		g.draw_string(font,p,label,HORIZONTAL_ALIGNMENT_LEFT,-1,n,c)
 	if not name.is_empty():
+		if g.proof == "mask":
+			g.glyphs.append([font,p,label,n])
 		var b := Rect2(p.x,p.y - font.get_ascent(n),width,font.get_height(n))
 		if b.position.x < -0.5 or b.position.y < -0.5 or b.end.x > w + .5 or b.end.y > h + .5:
 			g.layout_issues.append("Outside viewport: " + label)
@@ -76,10 +79,15 @@ func text(font: Font, label: String, x: float, y: float, px: float, c: Color,
 	return width
 
 # Use measured spacing for short engraved labels in this Latin-only sample.
-func legend(label: String, x: float, y: float, px: float, spacing: float, c: Color) -> float:
+func legend(label: String, x: float, y: float, px: float, spacing: float, c: Color, name := "") -> float:
 	var at := x
 	for ch in label:
-		at += text(SIGNAL,ch,at,y,px,c) + spacing
+		at += text(SIGNAL,ch,at,y,px,c,0,name) + spacing
+	if not name.is_empty():
+		var b: Array = g.text_bounds[name]
+		b[0] = label
+		b[1] = x*s
+		b[3] = (at-spacing-x)*s
 	return at - spacing
 
 func shade(rect: Rect2, a: Color, b: Color, vertical: bool) -> void:
@@ -90,12 +98,15 @@ func shade(rect: Rect2, a: Color, b: Color, vertical: bool) -> void:
 func sea() -> void:
 	var k := maxf(w / COAST.get_width(), h / COAST.get_height())
 	var extent := COAST.get_size() * k
-	g.draw_texture_rect(COAST,Rect2((Vector2(w,h)-extent)*Vector2(.72,.43),extent),false)
-	var break_at := left + (570 if g.large else 453)
-	shade(Rect2(0,0,break_at,h),Color("071315df"),Color("071315be"),false)
-	shade(Rect2(break_at,0,456,h),Color("071315be"),Color("07131500"),false)
-	shade(Rect2(0,h-259,w,259),Color("08141a00"),Color("061115f5"),true)
-	shade(Rect2(0,h-108,w,108),Color("050e1100"),Color("071112ad"),true)
+	if g.whitewater:
+		box(0,0,w,h,Color.WHITE)
+	else:
+		g.draw_texture_rect(COAST,Rect2((Vector2(w,h)-extent)*Vector2(.72,.43),extent),false)
+	var break_at := left + (746 if g.large else 658)
+	shade(Rect2(0,0,break_at,h),Color("071315df"),Color("071315c5"),false)
+	shade(Rect2(break_at,0,320,h),Color("071315c5"),Color("07131500"),false)
+	shade(Rect2(0,h-259,w,259),Color("08141a00"),Color("060f11ff"),true)
+	shade(Rect2(0,h-108,w,108),Color("050e1100"),Color("071112d2"),true)
 
 func depth_phrase() -> String:
 	var delta: float = g.clearance(g.current)
@@ -131,7 +142,7 @@ func instruments() -> void:
 	var labels := ["RANGE", "AT 20 KN", "KEEL"]
 	for i in 3:
 		var x: float = left + [665,910,1155][i]
-		legend(labels[i],x,base-18,20*zoom,3,MIST)
+		legend(labels[i],x,base-18,20*zoom,3,MIST,"label%d" % i)
 		text(FIGURE,values[i],x,base+39*zoom,33*zoom,AMBER if i == 2 else IVORY,0,"fact%d" % i)
 
 func mast(caption: String) -> void:
@@ -140,7 +151,7 @@ func mast(caption: String) -> void:
 	for i in 2:
 		for angle in [0.0, PI]:
 			g.draw_arc(pos,12+i*8,angle-.85,angle+.85,19,AMBER,2.7,true)
-	legend(caption,left+58,99,22*zoom,3.5,AMBER)
+	legend(caption,left+58,99,22*zoom,3.5,AMBER,"station")
 
 func radio() -> void:
 	mast("COAST RADIO   /   CH 16")
@@ -161,10 +172,10 @@ func radio() -> void:
 		text(FIGURE,g.CALLS[i].clock,left+34,y+9,24*zoom,AMBER if selected else MIST,0,"clock%d" % i)
 		var x := left + 157*zoom
 		var title: String = g.location(i)
-		var font_size := minf(48.0 * zoom,(width - 164*zoom - (89*zoom if closed else 5)) * 48 / measure(SIGNAL,title,48))
+		var font_size := minf(48.0 * zoom,(width - 164*zoom - (101*zoom if closed else 5)) * 48 / measure(SIGNAL,title,48))
 		text(SIGNAL,title,x,y+font_size*.34,font_size,col,0,"name%d" % i)
 		if closed:
-			text(SIGNAL,"CLOSED",left+width,y+9,23*zoom,MIST,1,"closed")
+			text(SIGNAL,"CLOSED",left+width,y+9,26*zoom,MIST,1,"closed")
 		rule(left,y+pitch*.5,width)
 		if g.phase == "browse":
 			var desc := "%s, %s, %s" % [title,g.CALLS[i].vessel,g.CALLS[i].issue]
@@ -190,7 +201,7 @@ func helm() -> void:
 	var course: int = g.target()
 	var diff := posmod(course-g.helm+180,360) - 180
 	var loc: String = g.location(g.current)
-	legend("LEG  %02d  /  %02d" % [g.leg+1,g.CALLS[g.current].points.size()-1],x,94,22*zoom,3,AMBER)
+	legend("LEG  %02d  /  %02d" % [g.leg+1,g.CALLS[g.current].points.size()-1],x,94,22*zoom,3,AMBER,"leg")
 	text(ROMAN,loc,x,175,minf(56*zoom,630*56/measure(ROMAN,loc,56)),IVORY,0,"location")
 	text(FIGURE,"%.1f NM    /    COURSE %03d°" % [g.remaining(g.current,g.leg),course],
 		x,235,25*zoom,MIST,0,"range")
@@ -236,8 +247,11 @@ func prompt(id: String, x: float, y: float, key: String, label: String, last := 
 	var arrow := key in ["UP","DOWN","LEFT","RIGHT"]
 	var pad: bool = g.input_kind == "pad"
 	var color := AMBER if last or g.hover_id == id else IVORY
-	var key_w := maxf(37*zoom,measure(SIGNAL,key,21*zoom)+22*zoom) if not (arrow or pad) else 38*zoom
-	var key_h := 34*zoom
+	var small := s < .72
+	var size_px := (32 if small else 27) if pad else (29 if small else 22)
+	var tile := (46 if small else 39)*zoom
+	var key_w := maxf(tile,measure(SIGNAL,key,size_px*zoom)+21*zoom) if not (arrow or pad) else tile
+	var key_h := (40 if small else 34)*zoom
 	var word := 14*zoom + measure(SIGNAL,label,28*zoom) if not label.is_empty() else 0.0
 	var extent := word + key_w
 	if last:
@@ -256,7 +270,7 @@ func prompt(id: String, x: float, y: float, key: String, label: String, last := 
 		for side in [-1,1]:
 			line(a,a-unit*7*zoom+unit.orthogonal()*7*zoom*side,color,2.4)
 	else:
-		text(SIGNAL,key,mid.x,y+7.5*zoom,22*zoom,color,.5,"key"+id)
+		text(SIGNAL,key,mid.x,y+size_px*.35*zoom,size_px*zoom,color,.5,"key"+id)
 	if word:
 		text(SIGNAL,label,x+key_w+14*zoom,y+10*zoom,28*zoom,color,0,"prompt"+id)
 	var accessible := label

@@ -4,7 +4,7 @@ description: "Art-direct, implement or critique a game's actual player interface
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Make Game UI
@@ -28,6 +28,7 @@ For a critique, reproduce the reported state and give specific locations, causes
 - For gamepad focus, stick selection, mouse, touch, input switching or host implementation use [controls and ownership](references/controls.md). Preserve input capture and return focus in the actual engine.
 - For shared viewport math, protected label placement, focus restoration or a radial selector read [the C++20 walkthrough](references/runtime.md) and use [game_ui.hpp](scripts/game_ui.hpp) if it fits the host.
 - For scale, typography, subtitles, localization, contrast, low vision, remapping and motion tolerance use [reading under load](references/readability.md). Check rendered glyphs and moving backgrounds on the intended display.
+- When the renderer can isolate text, follow [the measurement guide](references/measurement.md) and run [contrast.mjs](scripts/contrast.mjs) on matched final, backing and mask captures to find the exact weak region.
 - For style comparisons and concrete fixes use [contrasting approaches](references/contrasts.md). For completion use [review and replay](references/review.md) with a short artifact the user can inspect.
 
 ## Reject the habitual first draft

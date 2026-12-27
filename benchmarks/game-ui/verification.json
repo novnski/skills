@@ -1,0 +1,378 @@
+{
+  "threshold": 4.5,
+  "tool": "e6b80f8472e8e3d430696a6b31780d3174df0f5e0026a6ebaf3509b6f6b59907",
+  "views": {
+    "1600x900": {
+      "engine": "4.8-stable (official)",
+      "checks": 91,
+      "frames": [
+        {
+          "frame": "01-chart",
+          "sha256": "f4b755daf2e193f670caa54d017163ab01205e8974ff3034a136765f277d2639"
+        },
+        {
+          "frame": "02-radio",
+          "sha256": "dbd3ae6f03d20986b6ee252f1a1cfaf441991658dfe1be9feb2a2f64a47b3a6f"
+        },
+        {
+          "frame": "03-shoal",
+          "sha256": "c8b4ebbeb4b10327ee0c2c16a727148a3c0f226155b2d17fe116a1331f046e9c"
+        },
+        {
+          "frame": "04-closed-chart",
+          "sha256": "11522bb1a5233eb84d24d4d276ed0dc5ca8e46b8c62c0701b6245b964ab15403"
+        },
+        {
+          "frame": "05-review",
+          "sha256": "4b6e35b052cd80d218e7c4023a9ba794c756f6a6cdab9487ff0d4fa87cdb2687"
+        },
+        {
+          "frame": "06-restored",
+          "sha256": "c9ed7e3688fa4ccd9db17676566e557fb4e6d63c1b8cb4c130bdf76f14b0eb30"
+        },
+        {
+          "frame": "07-underway",
+          "sha256": "18d2879e2b21d1245151e192408b3831d37283ac35e37da61974e0df4c322cb8"
+        },
+        {
+          "frame": "08-off-course",
+          "sha256": "9a1d278b627480f5b179cf5920b1eda22a53be599cbace60ed2c14d92bbe5768"
+        },
+        {
+          "frame": "09-next-leg",
+          "sha256": "d9f3b9969839b2edf242cf939f1ae0cd505909b5a1fd64dd583f240ec7d52e0d"
+        },
+        {
+          "frame": "10-safe",
+          "sha256": "5aed1fe93f55a1ef967b04be32cd1ecd71c1f55f4b2d68e92b432e98ae329efa"
+        },
+        {
+          "frame": "11-return",
+          "sha256": "084fb06a2bb754469ee58d938ba816eed0eb3b68bb19498014505ca5ec84eac6"
+        },
+        {
+          "frame": "12-large-radio",
+          "sha256": "9a00d815b80956cd769dcf9ef85de89d0f0ee2abf69f2a5c85a49c7321d11b86"
+        },
+        {
+          "frame": "12b-whitewater",
+          "sha256": "0278dc6a0f89c638de0c8048f80c9d0a2c5d92a7de62d22763b0875419db8087"
+        },
+        {
+          "frame": "13-large-chart",
+          "sha256": "7edf92cd4115dfcbbbf42ce7d1b7aa79e1f56e9c0ff80862e3da024f6c30e01c"
+        },
+        {
+          "frame": "14-large-denial",
+          "sha256": "618ad84d32d64c134fbc253ebfe2d42fef50d75c718f240ccb61fd2cf40cb25e"
+        },
+        {
+          "frame": "15-large-warning",
+          "sha256": "7f83744cff499de3b4f9f897701bff760e180ed8395bfcdb77832ec0f7bda772"
+        },
+        {
+          "frame": "16-large-return",
+          "sha256": "f0693cebcb6a8e8dfd653c9c28b074d1a14a6a74d4df718d1be4e2f40caeee3d"
+        }
+      ],
+      "summary": {
+        "frames": 17,
+        "labels": 278,
+        "distinctNames": 38,
+        "samples": 337204,
+        "weak": 0,
+        "empty": 0,
+        "worst": {
+          "frame": "12b-whitewater",
+          "name": "station",
+          "samples": 1127,
+          "below": 0,
+          "min": 5.164253410488527,
+          "worst": [
+            426,
+            79
+          ]
+        }
+      }
+    },
+    "2100x900": {
+      "engine": "4.8-stable (official)",
+      "checks": 91,
+      "frames": [
+        {
+          "frame": "01-chart",
+          "sha256": "bc5f7029967e54bf14d0cdbf4017c36d3d16763cb71593f1f4e48e1fd8a1cd77"
+        },
+        {
+          "frame": "02-radio",
+          "sha256": "037490cb71632f72ed1a89a67dc7bc4fb6cfd2b4cdc50f4cd853fa82094f14d4"
+        },
+        {
+          "frame": "03-shoal",
+          "sha256": "f6f60bd136be5f1af876c87bb9976ade9ce85fa04260722d31a75770026482a7"
+        },
+        {
+          "frame": "04-closed-chart",
+          "sha256": "9f42d7ebabf80ea3c300891d5a9f9d304f66fe38fc6d2e85d2660f5ffdba091b"
+        },
+        {
+          "frame": "05-review",
+          "sha256": "e58e62ff4d5106ff4117b2e052ea00fbced6adc8dbac3094e58e47a52ddce047"
+        },
+        {
+          "frame": "06-restored",
+          "sha256": "f602034301f3668e2c8634038106a516e1690f1cdbe8b8279a641c57381e9db7"
+        },
+        {
+          "frame": "07-underway",
+          "sha256": "e70037ded113405bb3fd4a6fdd7c4457c364fffd8a42c02208d89146322a12a8"
+        },
+        {
+          "frame": "08-off-course",
+          "sha256": "4874e7dfb6e0e7dd074260e6621feb0036a2d8c91f0c3d6f4779b505f6a26504"
+        },
+        {
+          "frame": "09-next-leg",
+          "sha256": "8f4bcf95f51f60711b3ea83ec128274083a8c2735a7a2827888f9a4dab706dff"
+        },
+        {
+          "frame": "10-safe",
+          "sha256": "165f76042dc7a81a7ec4aa440815e146f5b4cab01fa3f9b08b7b6876af05fbd6"
+        },
+        {
+          "frame": "11-return",
+          "sha256": "ea08497a974d3ab233db6a938b4a892df8f7d90c7a2cdba1056ae2d324c1a589"
+        },
+        {
+          "frame": "12-large-radio",
+          "sha256": "1bdc6b3f9655faa63ea246a9edb134e7add7e32df6bb01c51603b735297f787c"
+        },
+        {
+          "frame": "12b-whitewater",
+          "sha256": "56826a5e5650de45da33533ad476293d5f00f726a536a8a0c4651a4c578dd43c"
+        },
+        {
+          "frame": "13-large-chart",
+          "sha256": "eba7eaedcaf5a561cbfa442c600678f1bbd0159f86cc8ef162afe070de6682e6"
+        },
+        {
+          "frame": "14-large-denial",
+          "sha256": "86c3d7b2b5f1fc3e68c4502d530ec197204f28824a9088315660d015dcd5e058"
+        },
+        {
+          "frame": "15-large-warning",
+          "sha256": "2225796c479819630bca86609306dab1bd16c0a261ff1fdbb78401203b0d49fb"
+        },
+        {
+          "frame": "16-large-return",
+          "sha256": "28f629120104f819df70402adab52eb43076ee7bb1cf5047c54185856e1261a3"
+        }
+      ],
+      "summary": {
+        "frames": 17,
+        "labels": 278,
+        "distinctNames": 38,
+        "samples": 337204,
+        "weak": 0,
+        "empty": 0,
+        "worst": {
+          "frame": "12b-whitewater",
+          "name": "station",
+          "samples": 1127,
+          "below": 0,
+          "min": 4.931214219158003,
+          "worst": [
+            690,
+            98
+          ]
+        }
+      }
+    },
+    "800x540": {
+      "engine": "4.8-stable (official)",
+      "checks": 91,
+      "frames": [
+        {
+          "frame": "01-chart",
+          "sha256": "a042ded5a7dc01c9e0ee900198887fc7dd38acca8602bf9b5573d4daf339176d"
+        },
+        {
+          "frame": "02-radio",
+          "sha256": "066eef4273b1a8f73da12e8c0dc8c316d53ecdf67b36a59f5f251ef05b6082b3"
+        },
+        {
+          "frame": "03-shoal",
+          "sha256": "3134565b748dfa7428023b434112751ceab2db9e0d4edd1ad53f0b949198aca8"
+        },
+        {
+          "frame": "04-closed-chart",
+          "sha256": "033939f2f205f91ae4d39b761483ff85ff1bed4ce022fc7ad3168ea73cb6e9af"
+        },
+        {
+          "frame": "05-review",
+          "sha256": "5e1756f9b07b5024d2ca072243e416d36c8364362ab646c9f3daa7d63c34236a"
+        },
+        {
+          "frame": "06-restored",
+          "sha256": "469028707db155e36ba584ba5386e61ce27036964d195b57ee1ebb6b16aa64c0"
+        },
+        {
+          "frame": "07-underway",
+          "sha256": "5ebf56c68065ef2871628ccbbb8b01cd5c6249bec98b8d925db6acaa5c9d0758"
+        },
+        {
+          "frame": "08-off-course",
+          "sha256": "5bbf94a3ef6c55c785708d4f8221c5ea7697631492991571d7d6820f69a329ad"
+        },
+        {
+          "frame": "09-next-leg",
+          "sha256": "5c27a7a7922e84500d7428261dccf7f2c7cee12379fc1bcb56026f59e8af9bf9"
+        },
+        {
+          "frame": "10-safe",
+          "sha256": "216ddb82278d438769a08fcc2fcf205abdfa6a030dbb07c4ce4ba6f44c5bbd03"
+        },
+        {
+          "frame": "11-return",
+          "sha256": "af2c036013d6b48863723e37ca42003d3b14452f53942a8bf258673f40648ea9"
+        },
+        {
+          "frame": "12-large-radio",
+          "sha256": "e42055bdd3c7c2093c2e4603c6906e9a0e316b65b3c0817808850c8147b676df"
+        },
+        {
+          "frame": "12b-whitewater",
+          "sha256": "e8de4362d42205eee8caa4cb38bf181ef78e2d8521c58ba9373cc91446e84498"
+        },
+        {
+          "frame": "13-large-chart",
+          "sha256": "58f4b4c8b87701c8ecab67ba3a90d0241b2f2078526eb25f01579ecbc3577cb6"
+        },
+        {
+          "frame": "14-large-denial",
+          "sha256": "feb94a1b58c83d34c01f4c0f9a794f090f8d729589d1299606d2278a2e72abd2"
+        },
+        {
+          "frame": "15-large-warning",
+          "sha256": "f13606f411416731e839dafd5256af6ba7268d340b4b051a766f68ab93b184bf"
+        },
+        {
+          "frame": "16-large-return",
+          "sha256": "1bb2d40c164d7f2e84a7b977f7ab8a6df9a85dc2c76761c2aba1c51ca7cba292"
+        }
+      ],
+      "summary": {
+        "frames": 17,
+        "labels": 278,
+        "distinctNames": 38,
+        "samples": 59119,
+        "weak": 0,
+        "empty": 0,
+        "worst": {
+          "frame": "12b-whitewater",
+          "name": "station",
+          "samples": 146,
+          "below": 0,
+          "min": 5.14986858682826,
+          "worst": [
+            220,
+            48
+          ]
+        }
+      }
+    },
+    "960x600": {
+      "engine": "4.8-stable (official)",
+      "checks": 91,
+      "frames": [
+        {
+          "frame": "01-chart",
+          "sha256": "6525930d67b30250b95df380646119055d45d6973e902f476163592bf49f3a69"
+        },
+        {
+          "frame": "02-radio",
+          "sha256": "0a8c2ad3984ea1d8aed39abc6317882f0c38bf502fc0cb38d45f87e1b8c2f756"
+        },
+        {
+          "frame": "03-shoal",
+          "sha256": "98e04d2592c4f8e513e1c31a011e26c08e3128eb2eba6b0fe671beda80ecf2e6"
+        },
+        {
+          "frame": "04-closed-chart",
+          "sha256": "62e45817d20da77e7cc4bbb013e965bb1e69945ec87306c947cb3e185e2ff20c"
+        },
+        {
+          "frame": "05-review",
+          "sha256": "2a7953f051168427d9377077c9c726347dc8a0d93994ec28b362d82dfe2af3d8"
+        },
+        {
+          "frame": "06-restored",
+          "sha256": "448c10f5d9827aa0b4ec31cddde191953ccc0576b2748ba36ae39b5b5ef394ea"
+        },
+        {
+          "frame": "07-underway",
+          "sha256": "f9a68b4c6042b4ccd1a1bcf25d53467f96f7791e8b17a45986649be638db7783"
+        },
+        {
+          "frame": "08-off-course",
+          "sha256": "700a533f4234def09513b0672c36099937035fee4f933e5d86e7bfb9234f1b30"
+        },
+        {
+          "frame": "09-next-leg",
+          "sha256": "783749f4ab26228f7b1d40402ce20000eadd88981862d46a01f56543ba2b1f85"
+        },
+        {
+          "frame": "10-safe",
+          "sha256": "2132b128d528700762d3ee4b2263d212d6d4ec31f16ba4dfca0fb1fe673e3275"
+        },
+        {
+          "frame": "11-return",
+          "sha256": "8761db5e7baf60b69912e16d25952226b1c710342d972aee7a57dcdff38e7b0b"
+        },
+        {
+          "frame": "12-large-radio",
+          "sha256": "f7d7a01f3266b1283a5f66559a6135c09dce56a62860c9c2ba4cfa668945fa96"
+        },
+        {
+          "frame": "12b-whitewater",
+          "sha256": "7364b883dcfc86bee3d8f8d5aa70b1bd852afc037cee9acbfcea0ba88d67d3f4"
+        },
+        {
+          "frame": "13-large-chart",
+          "sha256": "9085d641d0bec23b8c22deba759cb18ccfb5f10a48d2cdd836c8fcc297d65235"
+        },
+        {
+          "frame": "14-large-denial",
+          "sha256": "796939063faf3542416fa3831eafeedf09f5bd1dbb42cbd7e7c99e64df638b61"
+        },
+        {
+          "frame": "15-large-warning",
+          "sha256": "8d8238be3639af44f5d3f429cd84bc749434b7e8c394c3b0061c9a35fb1ef491"
+        },
+        {
+          "frame": "16-large-return",
+          "sha256": "26fb8a81394d127104c217b2dfee3b679b57366ea6d87f432809839ee776748d"
+        }
+      ],
+      "summary": {
+        "frames": 17,
+        "labels": 278,
+        "distinctNames": 38,
+        "samples": 98365,
+        "weak": 0,
+        "empty": 0,
+        "worst": {
+          "frame": "12b-whitewater",
+          "name": "station",
+          "samples": 280,
+          "below": 0,
+          "min": 5.24377213681225,
+          "worst": [
+            233,
+            58
+          ]
+        }
+      }
+    }
+  }
+}

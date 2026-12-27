@@ -53,12 +53,36 @@ func click(id: String) -> void:
 	pointer(p, false)
 	await RenderingServer.frame_post_draw
 
+func measure(id: String, picture: Image) -> void:
+	var stem := folder.path_join(id)
+	var regions := {}
+	for label in game.text_bounds:
+		regions[label] = game.text_bounds[label].slice(1,5)
+	var file := FileAccess.open(stem + ".regions.json",FileAccess.WRITE)
+	file.store_string(JSON.stringify(regions,"  ") + "\n")
+	file.close()
+	for pass_name in ["backing","mask"]:
+		game.proof = pass_name
+		game.queue_redraw()
+		await game.get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var layer: Image = game.get_viewport().get_texture().get_image()
+		expect(layer.save_png(stem + "." + pass_name + ".png") == OK, id + " " + pass_name)
+	game.proof = "final"
+	game.queue_redraw()
+	await game.get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var restored: Image = game.get_viewport().get_texture().get_image()
+	expect(picture.get_data() == restored.get_data(), id + " unchanged across measurement")
+
 func capture(id: String) -> void:
 	await game.get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	var viewport: Viewport = game.get_viewport()
 	var picture := viewport.get_texture().get_image()
 	expect(picture.save_png(folder.path_join(id + ".png")) == OK, "Captured " + id)
+	if id in ["01-chart","02-radio","08-off-course","14-large-denial"]:
+		expect(picture.save_webp(folder.path_join(id + ".webp"),true,.94) == OK,"Preview " + id)
 	var screen := Rect2(Vector2.ZERO, viewport.get_visible_rect().size)
 	var rects: Array[Rect2] = []
 	var targets: Dictionary = {}
@@ -78,6 +102,8 @@ func capture(id: String) -> void:
 		"input": game.input_kind, "orders": game.orders, "leg": game.leg,
 		"heading": game.helm, "large": game.large, "targets": targets,
 		"text": game.text_bounds})
+	if OS.get_cmdline_user_args().has("--measure"):
+		await measure(id,picture)
 
 func run(host, destination: String) -> void:
 	game = host
@@ -151,6 +177,12 @@ func run(host, destination: String) -> void:
 	tap(KEY_L)
 	tap(KEY_UP)
 	await capture("12-large-radio")
+	if OS.get_cmdline_user_args().has("--measure"):
+		game.whitewater = true
+		game.queue_redraw()
+		await capture("12b-whitewater")
+		game.whitewater = false
+		game.queue_redraw()
 	expect(game.large and game.long_names and game.current == 1, "Large type and extended location")
 	tap(KEY_TAB)
 	await capture("13-large-chart")

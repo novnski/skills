@@ -28,6 +28,10 @@ var long_names := false
 var input_kind := "keys"
 var actions: Dictionary = {}
 var text_bounds: Dictionary = {}
+# Extra passes are opt-in and only run from the capture harness.
+var proof := "final"
+var whitewater := false
+var glyphs: Array = []
 var layout_issues: Array[String] = []
 var generation := 0
 var press_id := ""
@@ -196,7 +200,12 @@ func _draw() -> void:
 		return
 	layout_issues.clear()
 	text_bounds = {}
+	glyphs.clear()
 	art.paint(self)
+	if proof == "mask":
+		art.box(0,0,art.w,art.h,Color.BLACK)
+		for glyph in glyphs:
+			draw_string(glyph[0],glyph[1],glyph[2],HORIZONTAL_ALIGNMENT_LEFT,-1,glyph[3],Color.WHITE)
 
 # Real native buttons handle pointer capture and expose names. Styling and
 # focus marks are drawn together with the instrument that they operate.

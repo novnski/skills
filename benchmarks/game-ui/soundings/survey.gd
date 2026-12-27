@@ -83,10 +83,10 @@ func soundings() -> void:
 		[569,262,151],[608,393,127],[656,188,84],[634,474,135],[679,49,32],
 		[703,225,106],[789,435,62],[791,572,97],[818,171,93],
 		[980,160,74],[1064,140,35],[1205,191,68],[1224,236,57],
-		[1243,442,57],[1170,463,67],[1063,442,63],[993,326,38],[890,302,63],
+		[1243,442,57],[1170,463,67],[1063,442,63],[890,302,63],
 		[1252,582,52],[1103,560,86],[959,551,78],[955,609,45],[835,613,68],
-		[757,616,87],[1348,222,45],[1324,359,57],[1421,327,46],[1343,456,35],
-		[637,154,84],[720,467,85],[525,488,57],[916,117,94]]
+		[757,616,87],[1348,222,45],[1324,359,57],[1421,327,46],[1308,455,35],
+		[720,467,85],[525,488,57],[916,117,94]]
 	for v in data:
 		var p := o + Vector2(v[0],v[1])
 		var body := str(floori(v[2]/10.0))
@@ -124,7 +124,7 @@ func marker(i: int) -> void:
 	var c: Vector2 = o + g.CALLS[i].points.back()
 	var selected: bool = i == g.current
 	var closed: bool = g.clearance(i) < 0
-	var col := PENCIL if selected else CARBON
+	var col := Color("862511") if selected else CARBON
 	var radius := 19 if selected else 14
 	if selected:
 		g.draw_circle(c,31,Color("fcf3d566"))
@@ -144,9 +144,11 @@ func marker(i: int) -> void:
 	var title: String = g.location(i)
 	var max_w: float = o.x + 1530 - x
 	var px := minf((41 if selected else 35)*a.zoom, max_w*40 / a.measure(a.SIGNAL,title,40))
-	var used: float = a.text(a.SIGNAL,title,x,c.y+px*.34,px,col,0,"port%d" % i,Color("e8e4c9ed"))
+	var used: float = a.text(a.SIGNAL,title,x,c.y+px*.34,px,col,0,"port%d" % i)
 	if closed:
-		a.text(a.SIGNAL,"CLOSED",x+used+17,c.y+9,21*a.zoom,CARBON,0,"closed",Color("e8e4c9ed"))
+		used += 17 + a.text(a.SIGNAL,"CLOSED",x+used+17,c.y+9,26*a.zoom,CARBON,0,"closed")
+	g.chart_paper.material.set_shader_parameter("port%d" % i,
+		Vector4(x-o.x, c.y-o.y-px*.44, x-o.x+used, c.y-o.y+px*.44))
 	if g.phase == "browse":
 		var label: String = title + (", too shallow" if closed else ", review call")
-		g.bind("call%d" % i, Rect2((c-Vector2(42,44))*a.s,Vector2(used+99+(105 if closed else 0),88)*a.s),label)
+		g.bind("call%d" % i, Rect2((c-Vector2(42,44))*a.s,Vector2(used+99,88)*a.s),label)

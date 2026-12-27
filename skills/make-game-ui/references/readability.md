@@ -17,6 +17,8 @@ A font setting of 26 does not establish 26 visible pixels. Use a representative 
 
 ## Contrast on moving pictures
 
+For aligned captures use [the per-pixel measurement procedure](measurement.md). Check a matched clean background, a difficult scene and the same state after repair.
+
 The [Xbox contrast guidance, XAG 102](https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-102-contrast) uses 4.5:1 for standard critical text and visuals, 3:1 for large elements and inactive text, and a 7:1 target for high contrast. Use the source's definitions and platform-specific exceptions. Check in context. A one-pixel outline, blinking cursor or contrast ratio averaged over a whole screen can be misleading.
 
 1. Capture the same frame with and without the UI at identical exposure and time. Keep a separate capture of the backing treatment alone. Test daylight, a dark interior, sky, snow, smoke, strong particle effects, camera motion and the most detailed texture actually present.

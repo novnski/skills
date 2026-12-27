@@ -5,6 +5,14 @@ render_mode unshaded;
 // The frame is measured in the same coordinates as the route drawing.
 uniform vec2 field;
 uniform vec2 origin;
+uniform vec4 port0;
+uniform vec4 port1;
+uniform vec4 port2;
+
+float reserve(vec2 p, vec4 bounds) {
+	vec2 outside = max(max(bounds.xy - p, p - bounds.zw), vec2(0.));
+	return 1. - smoothstep(0., 22., length(outside));
+}
 
 float hash(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * vec3(.1031,.11369,.13787));
@@ -96,8 +104,12 @@ void fragment(){
 	color = mix(color,ink,.155*max(repeat_line(p.x+44.,202.,.16),repeat_line(p.y+38.,148.,.16)));
 	// Blank the name cartouche as a surveyor would before setting type.
 	color = mix(color, paper, .86*(1.-smoothstep(.67,1.,length((p-vec2(221,107))/vec2(237,126)))));
+	// Leave a wash of blank stock under destination names. Preserve the
+	// grain while keeping coastline edges out of the printed letterforms.
+	float blank = max(reserve(p,port0),max(reserve(p,port1),reserve(p,port2)));
+	color = mix(color,vec3(.829,.871,.811),.94*blank);
 	float fold = mod(p.x+10.,405.) - 202.5;
-	color *= 1. - .12*exp(-abs(fold)*.22) + .064*exp(-abs(fold-4.)*.23);
-	color += .034*broad + .081*fleck + .035*noise(p*.18);
+	color *= 1. + (1. - .84*blank)*(-.12*exp(-abs(fold)*.22) + .064*exp(-abs(fold-4.)*.23));
+	color += (1. - .55*blank) * (.034*broad + .081*fleck + .035*noise(p*.18));
 	COLOR = vec4(color,1.);
 }
