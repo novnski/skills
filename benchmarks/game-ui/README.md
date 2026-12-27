@@ -61,6 +61,8 @@ echo "$out"
 
 On a Linux machine without a desktop, use Xvfb with a screen larger than the game window. For example, prefix the graphical command with `xvfb-run -a -s "-screen 0 2600x1500x24"`. Keep the actual render driver. A headless import cannot supply the final screenshots.
 
+A separate 960×600 Linux desktop run used X11 mouse and keyboard events. It exercised the chart, radio, denial, cancelled click, review, departure, the next leg, crew recovery and the restored call. The nine desktop captures were repeatable across runs. Godot exited normally with its built-in frame limit. Use the engine's quit path after the test. Destroying the X11 window from outside the process interrupted the renderer in an earlier harness run.
+
 The replay caught two bugs. A release that arrived before a matching hover update could select a different screen. The fix checks both ends of the click and the current surface. Independently scaled radio rows shared a tiny sliver of input at 960×600. Their shared edges now resolve to the same pixel. Visual review also moved a heading needle off the numerals and cleared survey marks around the vessel.
 
 ### What was measured

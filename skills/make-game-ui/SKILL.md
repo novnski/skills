@@ -4,7 +4,7 @@ description: "Art-direct, implement or critique a game's actual player interface
 license: MIT
 metadata:
   author: novnski
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Make Game UI
@@ -17,7 +17,7 @@ For a critique, reproduce the reported state and give specific locations, causes
 
 1. **Get evidence.** Inspect actual game frames, concept art, a representative save or the closest available build. Pick an ordinary moment and the hardest background. For a new scene use a meaningful provisional camera and real content. Record assumptions. Never claim to have inspected a frame you could not open.
 2. **Choose references by problem.** For substantial new work consult [the screen atlas](references/atlas.md) selectively. Run `node scripts/atlas.mjs --list`, then `node scripts/atlas.mjs --task map` or `node scripts/atlas.mjs "Red Dead Redemption 2"`. Open a close match and a contrasting solution. Identify one relationship to adapt, one thing to avoid and how to test the difference. Credit the specific screens. A screenshot supports appearance. Test behavior separately.
-3. **Build a visual language.** Read [art direction](references/art-direction.md) before choosing typography, marks, material or motion. For a grounded, mature or historical direction study [the Red Dead Redemption 2 breakdown](references/red-dead.md). Draw from the project's own setting. Use original compositions, lettering, symbols and permitted assets.
+3. **Build a visual language.** Read [art direction](references/art-direction.md) before choosing typography, marks, material or motion. For a grounded, mature or historical direction study [the Red Dead Redemption 2 breakdown](references/red-dead.md). When appearance alone cannot explain a choice, use [the developer accounts and design trials](references/decisions.md) for menu response, camera framing, combat, navigation, gear comparison and accessible presentation. Draw from the project's own setting. Use original compositions, lettering, symbols and permitted assets.
 4. **For an open brief, make two genuinely different playable studies.** Give each the same data and camera. One might let a player act on a route drawn on the terrain. The other might start from the departure board and reveal which trips are viable. Changing color and border treatment alone tests one idea twice. Reuse adequate existing studies. For a focused repair compare against the current version.
 5. **Select under pressure.** Test the first read, the decision, a wrong move and the return. Choose the version that protects the action and expresses this particular world. Name what it sacrifices. Take another full pass after the first convincing result.
 
