@@ -11,6 +11,8 @@ Use the optional [Make 3D recipe](../../skills/make-3d/references/matsynth.md) a
 
 ## Replay the exported maps
 
+For the original 43de6b6 revision keep `--bin matsynth` and `target/release/matsynth`. For [8b407c5](https://github.com/xirtus/Mapsynth/tree/8b407c5f54c63415d3c180255ff3d35b8b10f9b9) switch both names to `mapsynth`. Set `skill` to the installed Make 3D directory. Run each revision in separate folders. Check that the variant changed just the seed, compare the decoded channels and try the ignored-flag negative control below. The historical measurements describe their original revision only.
+
 Use an isolated, reviewed copy of the pinned tool. Follow the commands in the [recipe](../../skills/make-3d/references/matsynth.md). The separate read-only [map checker](matsynth-check.py) needs an existing Python environment with Pillow and NumPy. It reads local PNGs and creates one new report. It never launches Matsynth. Run from the checkout with the same absolute `out` as the recipe.
 
 ```sh

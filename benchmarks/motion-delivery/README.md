@@ -31,7 +31,7 @@ python3 "$tool" transparent overlay.mov --preset prores-alpha --fps 24000/1001
 python3 "$tool" archive lossless.mkv --fps 25
 ```
 
-MOV defaults to ProRes HQ. Transparent ProRes uses 4444. WebM uses VP9 and optional Vorbis. MKV uses FFV1. The transfer option labels an existing sRGB or BT.709 transfer. It cannot perform a scene-to-display transform. Keep high-bit-depth or scene-linear work in its original pipeline. The explicit fit options permit padding or cropping. For transparent edges render at delivery size and inspect over light and dark backgrounds. The JSON receipt records source hashes, decoded stream details and timing checks. Verify sound sync, motion, framing and color perceptually as well.
+MOV defaults to ProRes HQ. Transparent ProRes uses 4444. WebM uses VP9 with optional Vorbis or Opus audio. MKV uses FFV1. The transfer option labels an existing sRGB or BT.709 transfer. It cannot perform a scene-to-display transform. Keep high-bit-depth or scene-linear work in its original pipeline. The explicit fit options permit padding or cropping. For transparent edges render at delivery size and inspect over light and dark backgrounds. The JSON receipt records source hashes, decoded stream details and timing checks. Verify sound sync, motion, framing and color perceptually as well.
 
 ## Silent MP4 without system encoder commands
 
@@ -50,6 +50,8 @@ Run the shell script below with Bash, Python 3.9+ with Pillow, and recent FFmpeg
 ```sh
 bash benchmarks/motion-delivery/replay.sh
 ```
+
+The replay also inspects the exported wide movie and a lossless copy with an intentional one-frame flash. It checks that the scan finds that frame, extracts its neighbors, preserves the source cadence and does not mistake the clean control for the flash. Set `INSPECTOR` to test an independently installed Make Animation inspector.
 
 ## Original production examples
 

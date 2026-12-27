@@ -1,10 +1,10 @@
 ---
 name: make-3d
-description: "Model, texture, light or review editable 3D assets and worlds. Use for Blender or Angelo scenes and stills, isolating direct and indirect light in Cycles, photorealism, AAA environment art, Geometry Nodes, procedural modifiers, topology, UVs, PBR materials, Matsynth texture bakes and asset exchange. For a character or skin bind use make-characters. For playable builds use make-games."
+description: "Model, texture, light or review editable 3D assets and worlds. Use for Blender or Angelo scenes and stills, isolating direct and indirect light in Cycles, photorealism, AAA environment art, Geometry Nodes, procedural modifiers, topology, UVs, PBR materials, seeded MapSynth (formerly Matsynth) bakes and asset exchange. For a character or skin bind use make-characters. For playable builds use make-games."
 license: MIT
 metadata:
   author: novnski
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # Make 3D
@@ -32,7 +32,7 @@ For a substantial build from one brief, settle reversible choices within the giv
 - For a supporting figure in the scene read `references/characters.md`. For a character deliverable, skin bind, facial shapes or groom use `make-characters` if installed. For motion on a working rig use `character-motion`.
 - For materials, lighting, camera, critique, render budgets or a reusable shot read `references/look.md`. Separate layout, surface response and final rendering. Judge the result at its actual viewing size and a smaller size.
 - For Dream Textures, Poly Haven, a generated or scanned surface, a painted-looking reflection or a disputed lighting change read `references/surface-study.md`. Test one sample under a moving light and a moving camera. The optional `scripts/light_study.py` isolates diffuse bounce from one Cycles render.
-- For Matsynth, seeded material variants or extracting reusable masonry masks read `references/matsynth.md`. Compare one tile to a licensed reference at the intended distance. Derive smaller levels from the approved master.
+- For MapSynth, legacy Matsynth or masonry masks read `references/matsynth.md`. Use `scripts/seed_preset.py` to change the seed in a new copy. Compare one tile to a licensed reference at the intended distance. Derive smaller levels from the approved master.
 - For contact measurements, dependencies, export and destination checks read `references/delivery.md`. The optional Blender script `scripts/contact.py` measures one marked point against an evaluated mesh across specified frames.
 - For an under-specified brief, comparison or repair, adapt the closest outcome in `references/prompts.md`. Keep the user's subject and limits.
 

@@ -1,10 +1,10 @@
 ---
 name: make-animation
-description: "Create, direct, edit or review animation for interfaces, games, drawn work, stop motion, 3D scenes, motion graphics, code-rendered films and documentary explainers. Use for performance, visual style, timing, staging, camera, shot assembly and playback. For retargeting or grip contacts on a rig use character-motion. For a visual phenomenon use an effects workflow."
+description: "Create, direct, edit or review animation for interfaces, games, drawn work, stop motion, 3D scenes, motion graphics, code-rendered films and documentary explainers. Use for first-person films, staging, camera, timing, playback and finding single-frame flashes or flicker. For retargeting or grip contacts on a rig use character-motion. For a visual phenomenon use an effects workflow."
 license: MIT
 metadata:
   author: novnski
-  version: "0.14.0"
+  version: "0.15.0"
 ---
 
 # Make Animation
@@ -22,7 +22,7 @@ When supporting another lead, use the existing direction and open only the guide
 - A 3D scene or engine clip uses `references/spatial.md`. For Blender, Angelo and MoonRay handoffs read `references/production-3d.md`. Check contact, pivots, camera and playback in the target.
 - Motion graphics, kinetic type, filmed demos, data and video edits use `references/editorial.md`. Preserve readable labels and correct values between states.
 - For a named motion style, translate it into movement and a rejection test with `references/motion-styles.md`. Keep the chosen style when it is specified.
-- For a code-rendered film, continuous camera journey or reusable documentary shot use `references/film-production.md`. Keep one time base through assembly, changes and export.
+- For a code-rendered film, first-person take or reusable documentary shot use `references/film-production.md`. Check the gaze, support and sound against one clock. Rehearse weight transfers at the final cadence.
 
 ## Direct original work
 
@@ -46,4 +46,4 @@ Treat the first complete 3D cut as a draft. Watch once for the performance, then
 
 Choose the host's tools or the requested software. For alternatives see `references/platforms.md`. Check actual versions and consult `references/sources.md` when research is needed. Honor dimensions, rational frame rate, duration, codec, container, color, alpha, sound and editable handoff. For a new film or sequence read `references/export.md`. Use `scripts/export_sequence.py` for supported sequence encodes and `scripts/cut_check.py` to compare with an approved edit.
 
-Follow `references/verification.md`. Watch the decoded result or operate the final interaction, inspect intermediate states and the ending, correct the weakest concrete issue and repeat the affected journey. Use `scripts/inspect_motion.py` with `--frame` and `--crop` to compare a fixed detail at native size across neighboring frames. State any stand-ins and unverified conditions.
+Follow `references/verification.md`. Watch the decoded result or operate the final interaction, inspect intermediate states and the ending, correct the weakest concrete issue and repeat the affected journey. For an elusive pop use `scripts/inspect_motion.py` with `--scan` to find candidate intervals, then `--frame` and `--crop` for native pixels. State any stand-ins and unverified conditions.

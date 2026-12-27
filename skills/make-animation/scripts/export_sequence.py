@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Encode an already timed SDR PNG sequence. Needs Python 3.9+, ffmpeg and ffprobe."""
 
 import argparse
@@ -266,6 +265,20 @@ def encode(a):
             ]
         if fmt == "vp9":
             cmd += ["-crf", "22", "-b:v", "0"]
+            if a.audio:
+                available = run("ffmpeg", "-hide_banner", "-v", "error", "-encoders")
+                audio_encoders = {
+                    line.split()[1]
+                    for line in available.splitlines()
+                    if line.lstrip().startswith(b"A") and len(line.split()) > 1
+                }
+                if b"libvorbis" not in audio_encoders:
+                    require(
+                        b"libopus" in audio_encoders,
+                        "WebM audio requires an FFmpeg build with libvorbis or libopus",
+                    )
+                    aenc, acodec = "libopus", "opus"
+                    print("Using Opus for WebM audio because libvorbis is unavailable.")
         if fmt.startswith("prores"):
             cmd += [
                 "-profile:v",

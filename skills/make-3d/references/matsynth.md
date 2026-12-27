@@ -1,6 +1,6 @@
 # Evaluate a seeded PBR bake
 
-Use [Matsynth at 43de6b6](https://github.com/xirtus/Matsynth/tree/43de6b6ff9ce85756360b4a750c2d28e41ec39f0) as an **optional** source of variations, mid-distance surfaces or masks. Start with an existing rights-cleared asset when its chips, dirt, fibers or wear explain the close-up. Compare both at equal screen coverage. Reject a generated tile if its pattern, scale or motion misses the brief.
+Use [MapSynth at 8b407c5](https://github.com/xirtus/Mapsynth/tree/8b407c5f54c63415d3c180255ff3d35b8b10f9b9) as an **optional** source of variations, mid-distance surfaces or masks. Start with an existing rights-cleared asset when its chips, dirt, fibers or wear explain the close-up. Compare both at equal screen coverage. Reject a generated tile if its pattern, scale or motion misses the brief.
 
 ## Choose one route
 
@@ -13,24 +13,31 @@ Use [Matsynth at 43de6b6](https://github.com/xirtus/Matsynth/tree/43de6b6ff9ce85
 
 ## Make a reproducible tile
 
-Review the exact source and lockfile before use. The pinned [manifest](https://github.com/xirtus/Matsynth/blob/43de6b6ff9ce85756360b4a750c2d28e41ec39f0/Cargo.toml) specifies Rust 1.95 or later. The basic CLI needs no GPU. Prefer a trusted existing build. For a reviewed, isolated checkout with dependencies already staged, run `cargo build --release --frozen --bin matsynth`. Keep an untrusted project away from credentials, live scenes and network access. Avoid global installs.
+Read the checked-out manifest before selecting an executable. The [renamed project](https://github.com/xirtus/Mapsynth/blob/8b407c5f54c63415d3c180255ff3d35b8b10f9b9/Cargo.toml) builds `mapsynth`. The [older revision 43de6b6](https://github.com/xirtus/Mapsynth/blob/43de6b6ff9ce85756360b4a750c2d28e41ec39f0/Cargo.toml) builds `matsynth`. Both specify Rust 1.95 or later and the basic CLI needs no GPU. The newer [parser](https://github.com/xirtus/Mapsynth/blob/8b407c5f54c63415d3c180255ff3d35b8b10f9b9/src/preset.rs#L435-L471) also accepts old preset headers. Keep a legacy build paired with its own fixtures.
 
-From the pinned checkout, with the default Cargo target directory, use fresh folders. The stem comes from the recipe's `scan` field and can collide with a real scan.
+Prefer a trusted build. The following example starts in the reviewed 8b407c5 checkout with dependencies staged, the default Cargo target and `skill` set to the absolute Make 3D skill directory. Keep an untrusted build isolated from credentials, active projects and network access. Review the recipe including its `scan` field, which controls output filenames. Use fresh folders to avoid overwriting a scan.
 
 ```sh
+set -e
+cargo build --release --frozen --bin mapsynth
 out="$(mktemp -d)"
-cli=target/release/matsynth
+cli=target/release/mapsynth
 "$cli" list
 "$cli" preset cobblestone_square --size 1024 --out "$out/first"
 "$cli" preset cobblestone_square --size 1024 --out "$out/repeat"
-sed 's/^seed 7$/seed 43/' presets/cobblestone_square.preset > "$out/variant.preset"
-grep -qx 'seed 43' "$out/variant.preset" &&
-  "$cli" preset "$out/variant.preset" --size 1024 --out "$out/variant"
+python3 "$skill/scripts/seed_preset.py" presets/cobblestone_square.preset "$out/variant.preset" --seed 43
+"$cli" preset "$out/variant.preset" --size 1024 --out "$out/variant"
 "$cli" preset cobblestone_square --stack --size 1024 --out "$out/stack"
 "$cli" gen --mats rock_face --seed 43 --size 1024 --out "$out/rock"
 ```
 
-At this revision, [the CLI](https://github.com/xirtus/Matsynth/blob/43de6b6ff9ce85756360b4a750c2d28e41ec39f0/src/bin/matsynth.rs) uses `--seed` for `gen`. A named `preset` reads its own seed and silently ignores that flag. Change the seed in a reviewed copy, or set it through the library. Confirm that the copy changed only as intended. Keep the named preset and the built-in generator distinct even if their output filenames coincide. Fitting commands can write into the checkout.
+At both revisions the [generator](https://github.com/xirtus/Mapsynth/blob/8b407c5f54c63415d3c180255ff3d35b8b10f9b9/src/bin/mapsynth.rs#L74-L98) uses `--seed` for `gen`. A named `preset` silently ignores that flag. The optional Python helper changes only the seed digits in a new local copy with an explicit seed and prints both recipe hashes. It does not validate the rest of the preset. Fitting commands can write into the checkout.
+
+## Decide what to cache
+
+Use an approved bake for fixed art. For runtime variation, compare two cold launches, a warm cache hit and a variant change on the slowest supported device. Count the actual shipped generator and dependencies against the compressed texture baseline. Measure generation, encoding, upload, resident texture memory, disk cache and time to the first usable frame separately. A small download can expand into a slow start.
+
+Key the master by tool revision and features, command (`gen` or `preset`), material or recipe hash, effective seed, master dimensions, tile width and output channels including `--stack`. Record the height range and channel hashes beside it. Key derived textures by the master digest and conversion settings. Decode all required maps before accepting a cache hit. Invalidate a stale or partial set as a unit. Never substitute a different resolution bake on a cache miss. Follow a specific crack from the near view into the first mip and back.
 
 ## Read the exported channels
 

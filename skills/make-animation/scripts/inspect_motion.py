@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Inspect a short local movie with Python 3.9+, ffmpeg and ffprobe on PATH."""
 
 import argparse
@@ -40,6 +39,108 @@ def spans(values):
             if end - start > 1:
                 yield [start, end - 1]
             start = end
+
+
+def peak_cell(before, current, after, cols, rows, threshold):
+    """Find the strongest local impulse in either grid, allowing for some motion."""
+    cells = cols * rows
+    best, location = 0, 0
+    for j, (a, b, c) in enumerate(zip(before, current, after)):
+        # Outside the neighbors' range, discount an already changing region.
+        if abs(b - a) < threshold:
+            continue
+        score = (abs(2 * b - a - c) - 2 * abs(a - c)) / 2
+        if score < threshold or score <= best:
+            continue
+        # A moving edge may already be one cell away in either neighbor.
+        # Keep the search on the same channel, including at image borders.
+        row, col = divmod(j % cells, cols)
+        start, stop = j - min(col, 1), j + 1 + min(cols - 1 - col, 1)
+        for shift in range(-min(row, 1), min(rows - 1 - row, 1) + 1):
+            offset = shift * cols
+            near = (
+                before[start + offset : stop + offset]
+                + after[start + offset : stop + offset]
+            )
+            score = min(score, b - max(near) if b > a else min(near) - b)
+        if score > best:
+            best, location = score, j
+    if best < threshold:
+        return None
+    row, col = divmod(location % cells, cols)
+    return {
+        "score": best,
+        "signal": "luma" if location < cells else "edge",
+        "cell": [col, row],
+        "values": [before[location], current[location], after[location]],
+    }
+
+
+def scan_impulses(ff, count, threshold):
+    """Rank one-frame changes on a fixed grid, retaining only three decoded samples."""
+    cols, rows = 48, 32
+    cells = cols * rows
+    # Find edges before shrinking so a loss of texture can survive spatial averaging.
+    shrink = f"scale={cols}:{rows}:flags=area"
+    filters = (
+        f"format=gray,split[light][edges];[light]{shrink}[a];"
+        f"[edges]sobel=scale=0.25,{shrink}[b];[a][b]vstack"
+    )
+    cmd = [
+        *ff,
+        "-vf",
+        filters,
+        "-fps_mode",
+        "passthrough",
+        "-pix_fmt",
+        "gray",
+        "-f",
+        "rawvideo",
+        "-",
+    ]
+    ranked = []
+    with (
+        tempfile.TemporaryFile() as errors,
+        subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=errors) as proc,
+    ):
+        before = current = None
+        decoded = 0
+        try:
+            while True:
+                after = proc.stdout.read(2 * cells)
+                if not after:
+                    break
+                if len(after) != 2 * cells:
+                    raise ValueError("Incomplete frame during motion scan")
+                if before is not None:
+                    peak = peak_cell(before, current, after, cols, rows, threshold)
+                    if peak:
+                        ranked.append({"frame": decoded - 1, **peak})
+                before, current = current, after
+                decoded += 1
+        finally:
+            proc.stdout.close()
+        status = proc.wait()
+        errors.seek(0)
+        error = errors.read(1400)
+        if status or error or decoded != count:
+            raise ValueError(
+                error.decode(errors="replace")
+                or f"Motion scan failed ({decoded}/{count} frames, exit {status})"
+            )
+    selected = []
+    for item in sorted(ranked, key=lambda v: -v["score"]):
+        if all(abs(item["frame"] - other["frame"]) > 2 for other in selected):
+            selected.append(item)
+            if len(selected) == 8:
+                break
+    return {
+        "grid": [cols, rows],
+        "threshold": threshold,
+        "frames_decoded": decoded,
+        "above_threshold": len(ranked),
+        "candidates": selected,
+    }
 
 
 def inspect(src, out, args):
@@ -116,7 +217,9 @@ def inspect(src, out, args):
     for i in args.frame:
         if not 0 <= i < n:
             raise ValueError(f"Frame {i} outside 0 through {n - 1}")
-    for i in [0, n - 1, *args.frame, *unusual[:4]]:
+    scan = scan_impulses(ff, n, args.scan) if args.scan is not None else None
+    suspects = {row["frame"]: row for row in scan["candidates"]} if scan else {}
+    for i in [0, n - 1, *args.frame, *unusual[:4], *suspects]:
         chosen.update(j for j in (i - 1, i, i + 1) if 0 <= j < n)
     chosen = sorted(chosen)
     select = "+".join(f"eq(n\\,{i})" for i in chosen)
@@ -129,7 +232,7 @@ def inspect(src, out, args):
         # FFmpeg clamps invalid origins. First require the whole requested extent
         # from (0, 0). Convert before cutting to preserve odd chroma coordinates.
         outputs["crop"] = (
-            f"format=rgba,crop={x+w}:{y+h}:0:0:exact=1,"
+            f"format=rgba,crop={x + w}:{y + h}:0:0:exact=1,"
             f"crop={w}:{h}:{x}:{y}:exact=1,setsar=1"
         )
     for prefix, filters in outputs.items():
@@ -169,6 +272,8 @@ def inspect(src, out, args):
         "sampled_indices": chosen,
         "alpha_samples": args.alpha,
     }
+    if scan:
+        report["scan"] = scan
     if args.crop:
         report["crop"] = {"x": x, "y": y, "width": w, "height": h}
     (out / "report.json").write_text(
@@ -185,9 +290,20 @@ def inspect(src, out, args):
                 f'<div class="detail"><a href="crop-{k:04d}.png">'
                 f'<img alt="Detail of frame {i}" src="crop-{k:04d}.png"></a></div>'
             )
+        marker = label = ""
+        if i in suspects:
+            row = suspects[i]
+            x, y = row["cell"]
+            cols, rows = scan["grid"]
+            marker = (
+                f'<span class="mark" aria-hidden="true" style="left:{100 * x / cols}%;'
+                f'top:{100 * y / rows}%;width:{100 / cols}%;height:{100 / rows}%"></span>'
+            )
+            label = f" · {row['signal']} peak {row['score']:g} at cell ({x}, {y})"
         figures.append(
-            f'<figure><img alt="Frame {i}" src="frame-{k:04d}.png">{matte}{detail}'
-            f'<figcaption>Frame {i} · {stamp}</figcaption></figure>'
+            f'<figure id="f{i}"><div class="image"><img alt="Frame {i}" '
+            f'src="frame-{k:04d}.png">{marker}</div>{matte}{detail}'
+            f"<figcaption>Frame {i} · {stamp}{label}</figcaption></figure>"
         )
     note = (
         "Indices start at zero in presentation order. Times use the source presentation clock. "
@@ -201,11 +317,34 @@ def inspect(src, out, args):
             f" Each preview includes a {w} × {h} detail at ({x}, {y}) from the top left. "
             "Scroll wide details or open a detail to inspect the unscaled PNG."
         )
+    summary = ""
+    help_text = f"<p>{note}</p>"
+    if scan:
+        links = " · ".join(f'<a href="#f{i}">Frame {i}</a>' for i in suspects)
+        hits = scan["above_threshold"]
+        if n < 3:
+            links = "At least three frames are needed to compare neighbors."
+        elif not hits:
+            links = (
+                "No peaks reached the threshold. Gradual flicker can still be present."
+            )
+        else:
+            noun = "frame" if hits == 1 else "frames"
+            links = f"{hits} {noun} reached the threshold. Inspect {links}."
+        summary = f"<section><h2>Full-rate scan</h2><p>{links}</p></section>"
+        help_text = (
+            f"<details><summary>How to read the results</summary><p>The threshold is {scan['threshold']} "
+            "on a 48 × 32 grid. The links show up to eight separated peaks, strongest first. "
+            "Marks locate changes in brightness or detail. Check motion, cuts and intended cues "
+            f"before treating a peak as a defect.</p><p>{note}</p></details><br>"
+        )
     (out / "index.html").write_text(
         '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         "<title>Motion inspection</title><style>body{font:1rem/1.5 system-ui;margin:3%;background:#17191d;color:#fff}a{color:#a9d3ff}p{max-width:74ch}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}figure{margin:0;min-width:0}img{width:100%;background:repeating-conic-gradient(#444 0 25%,#777 0 50%) 0/20px 20px}"
-        ".detail{overflow:auto;margin:.5rem 0}.detail img{display:block;width:auto}</style>"
-        f'<h1>{html.escape(src.name)}</h1><p>{n} frames · {len(holds)} exact hold runs · {len(unusual)} intervals to inspect · <a href="report.json">Full timing and hashes</a></p><p>{note}</p><main>'
+        ".detail{overflow:auto;margin:.5rem 0}.detail img{display:block;width:auto}"
+        ".image{position:relative}.image img{display:block}.mark{position:absolute;outline:2px solid #ffcc45;box-shadow:0 0 0 3px #222}"
+        "figure:target{outline:2px solid #ffcc45;scroll-margin:2rem}h1{overflow-wrap:anywhere}section a{white-space:nowrap}</style>"
+        f'<h1>{html.escape(src.name)}</h1><p>{n} frames · {len(holds)} exact hold runs · {len(unusual)} timing flags · <a href="report.json">Full timing and hashes</a></p>{summary}{help_text}<main>'
         + "".join(figures)
         + "</main></html>",
         encoding="utf8",
@@ -237,6 +376,15 @@ def main():
         "--samples", type=int, default=12, choices=range(2, 49), metavar="2..48"
     )
     parser.add_argument(
+        "--scan",
+        type=int,
+        nargs="?",
+        const=32,
+        choices=range(1, 256),
+        metavar="THRESHOLD",
+        help="Also scan every frame for local brightness and edge impulses (1–255, default 32).",
+    )
+    parser.add_argument(
         "--alpha",
         action="store_true",
         help="Also show the decoded alpha channel. Requires an alpha-capable source and decoder.",
@@ -245,7 +393,9 @@ def main():
     if a.crop:
         x, y, w, h = a.crop
         if min(x, y) < 0 or min(w, h) < 1:
-            parser.error("Use nonnegative crop coordinates and positive width and height")
+            parser.error(
+                "Use nonnegative crop coordinates and positive width and height"
+            )
     src = a.movie.resolve()
     dest = a.output.absolute()
     if not src.is_file() or os.path.lexists(dest):

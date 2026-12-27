@@ -95,3 +95,19 @@ vec3 brightContribution(vec3 rgb, float threshold, float knee) {
   float excess = max(d, amount * amount / (4.0 * k));
   return rgb * clamp(excess / max(y, 0.00001), 0.0, 1.0);
 }`;
+
+// Perspective camera. Positive axial depths in one unit. Negative radius is in front of focus.
+// Supply finite positive depths and a nonnegative far radius. Bound the working radius per pass.
+export const focusHistoryGLSL = `
+float signedBlurRadiusPx(float depth, float focusDepth, float infinityRadiusPx) {
+  return infinityRadiusPx * (1.0 - focusDepth / depth);
+}
+
+// Previous-view depths, normalized UV and one texel in the previous history target.
+// This rejects incompatible depths. It cannot establish identity or detect a lighting change.
+bool historyDepthMatches(vec2 uv, vec2 texel, float expected, float stored, float tolerance) {
+  vec2 border = 0.5 * texel;
+  return all(greaterThan(texel, vec2(0.0))) &&
+         all(greaterThanEqual(uv, border)) && all(lessThanEqual(uv, vec2(1.0) - border)) &&
+         expected > 0.0 && stored > 0.0 && abs(expected - stored) <= tolerance;
+}`;

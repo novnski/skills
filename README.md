@@ -148,7 +148,7 @@ Use [Make 3D](skills/make-3d/SKILL.md) for an editable prop, modular world or st
 
 See [Blender and Angelo workflows](skills/make-3d/references/hosts.md) for interactive control, background checks and transferring a project. The [20-repository analysis](benchmarks/3d-games/repository-study.md) links the source revisions to specific decisions. The [two-host replay](benchmarks/3d-games/README.md#map-and-camera-handoff) exercises the installed packages.
 
-For seeded PBR variations and editable masonry masks, see the optional [Matsynth workflow](skills/make-3d/references/matsynth.md) and [material benchmark](benchmarks/3d-games/matsynth.md). The generator is a separate Rust tool. The general modeling workflow works without it.
+For seeded PBR variations and editable masonry masks, see the [MapSynth workflow](skills/make-3d/references/matsynth.md) and [material benchmark](benchmarks/3d-games/matsynth.md). The optional [Python helper](skills/make-3d/scripts/seed_preset.py) writes a variant of a MapSynth or legacy Matsynth preset and reports its hash. The generator is a separate Rust tool. Keep one approved bake for all levels of detail.
 
 ```sh
 npx skills@latest add novnski/skills --skill make-3d
@@ -179,6 +179,8 @@ npx skills@latest add novnski/skills --skill character-motion
 ## Real-Time Rendering
 
 Use [Real-Time Rendering](skills/real-time-rendering/SKILL.md) for a renderer or a visible lighting failure in a native or browser project. Start with the [host pipeline](skills/real-time-rendering/references/pipeline.md). The optional [view comparator](skills/real-time-rendering/scripts/view-pair.mjs) accepts captured RGBA buffers in a browser or Node.js with no extra packages. Live profiling requires the intended build and device.
+
+Use the [weather guide](skills/real-time-rendering/references/weather.md) to follow one storm through the sky, cloud shadows, wet surfaces, reflections and sound. Measure the transition as well as the settled scene.
 
 ```sh
 npx skills@latest add novnski/skills --skill real-time-rendering
@@ -257,6 +259,8 @@ Use [Fluid Motion](skills/fluid-motion/SKILL.md) when an action should leave a w
 ### Render Passes
 
 Use [Render Passes](skills/render-passes/SKILL.md) when a finish needs several samples or intermediate images. Supply a renderer that can allocate two targets, draw fullscreen passes and present a texture. The module coordinates their lifetimes and includes blur weights and a highlight function. The [pass checks](skills/render-passes/references/diagnosis.md) cover buffer ownership, history resets, the output transform and composited edges.
+
+For a focus pull or a trail behind a moving edge, use [focus and history checks](skills/render-passes/references/focus-history.md) with the optional GLSL helpers for signed blur radius and previous-view depth.
 
 ## Better Design
 
@@ -406,6 +410,8 @@ Try “Animate an impossible object suspended from a chain. The chain fails.” 
 The [motion studies](skills/make-animation/references/motion-styles.md) translate 20 style directions into movement and review criteria. The [film production guide](skills/make-animation/references/film-production.md) covers code-rendered sequences, camera continuity and reusable documentary shots.
 
 To inspect a flickering detail in a film or gameplay recording, both Make Animation and Make VFX include a [motion inspector](skills/make-animation/references/verification.md#inspect-one-detail-across-frames). It can place the same unscaled region below each sampled frame. Use Python 3.9+ with FFmpeg and FFprobe.
+
+Make Animation also offers an optional [full-rate scan](skills/make-animation/references/verification.md#locate-a-flash-when-the-frame-is-unknown). Use `--scan` to locate brief changes in brightness or texture, then inspect the linked frames against the action and intended cues. The [first-person rehearsal](skills/make-animation/references/film-production.md#rehearse-a-first-person-take) pairs the final lens with a side view of weight transfer.
 
 For screen recordings and product films, the [editorial guide](skills/make-animation/references/editorial.md) covers frame budgets, crop trials, visual continuity, captions and audio cues. For interactive pieces, the [web production guide](skills/make-animation/references/production-web.md) covers renderer choice and event timing.
 

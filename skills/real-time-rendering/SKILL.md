@@ -1,10 +1,10 @@
 ---
 name: real-time-rendering
-description: "Design, implement, profile or debug a real-time 3D renderer in an engine or browser. Use for hybrid GI, direct and baked light, lightmaps, probes, moving shadows, planar reflections, volumetrics, HDR output, visibility across rooms and render diagnostics. For a single material, post effect, viewer control or complete game use the matching specialist."
+description: "Design, implement, profile or debug a real-time 3D renderer in an engine or browser. Use for dynamic skies, day and night, weather transitions, cloud shadows, volumetrics, hybrid GI, lightmaps, probes, planar reflections, HDR, visibility and render diagnostics. For a single material, post effect, viewer control or complete game use the matching specialist."
 license: MIT
 metadata:
   author: novnski
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Real-Time Rendering
@@ -13,11 +13,14 @@ Start with a visible relationship and the intended platform. What must respond w
 
 ## Choose a path
 
+- For changing sun, fog, clouds, storms, rain or wet ground read `references/weather.md`. Check the same event in the sky, on a receiver and in its reflection. Separate cold start, steady cost and transition peaks.
 - For static versus dynamic transport, shadows, probes, reflection views and moving light, read `references/lighting.md`. Name what is stored and what invalidates it before committing to a bake.
 - For Filament and glTF resource loading, a new rendering subsystem, a browser or native engine handoff, procedural materials versus baked maps, performance or HDR output, read `references/pipeline.md`. Reuse working engine infrastructure. Decide the smallest capability that needs custom code.
 - For a visual defect, missing reflection or lighting pop, read `references/captures.md`. Save a camera bookmark and reproduce the movement before accepting the proposed cause. The optional dependency-free `scripts/view-pair.mjs` measures regions from captured RGBA buffers and rejects mismatched controls.
 
 ## Prove a connected slice
+
+When asked for more realism, identify a broken relationship in motion before choosing an effect. For plastic wood, move a broad light and inspect the roughness and reflection environment. For flat distance, compare contrast at known depths. For a floating light shaft, move an occluder. For a disappearing reflection, track an offscreen landmark in the reflected view. Keep unrelated changes out of the comparison.
 
 Choose an opening, a shaded receiver, a reflective edge and something that can change. Capture direct and indirect contributions separately where possible. Turn around. Move a light or caster across the doorway. Follow a reflected landmark as the eye moves sideways. Cover or move the source. Check what stays fixed and what follows.
 

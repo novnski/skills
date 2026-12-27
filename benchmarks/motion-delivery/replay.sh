@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 tool=${TOOL:-"$PWD/../../skills/make-animation/scripts/export_sequence.py"}
+inspector=${INSPECTOR:-"$PWD/../../skills/make-animation/scripts/inspect_motion.py"}
 py=${PYTHON:-python3}
 d=$(mktemp -d "${TMPDIR:-/tmp}/motion-delivery.XXXXXX");cd "$d";echo "$d"
 "$py" - <<'PY'
@@ -48,4 +49,28 @@ for f,codec,size,n in [('wide.mp4','h264',(1280,720),60),('portrait.webm','vp9',
 for f in ['lost.mp4','crop.mp4','bad-audio.mp4','gap.mkv','mismatch.mkv','corrupt.mkv']:
  assert not Path(f).exists() and not Path(f+'.json').exists()
 print('Five deliveries verified, including decoded alpha samples. Seven failure paths rejected.')
+PY
+
+# Place the flash between the normal overview samples and outside the moving artwork.
+ffmpeg -v error -i wide.mp4 -map 0:v:0 -vf "drawbox=x=1120:y=24:w=96:h=96:color=white:t=fill:enable='eq(n,23)'" \
+  -fps_mode passthrough -c:v ffv1 flash.nut
+"$py" "$inspector" wide.mp4 control --scan
+"$py" "$inspector" flash.nut review --scan --crop 1120 24 96 96
+"$py" - <<'PY'
+import json
+from fractions import Fraction
+from pathlib import Path
+
+def read(name):
+    data = json.loads(Path(name, 'report.json').read_text())
+    assert data['frame_count'] == data['scan']['frames_decoded'] == 60
+    assert [t * Fraction(data['time_base']) for t in data['presentation_ticks']] == [Fraction(i, 60) for i in range(60)]
+    return data
+
+a, b = read('control'), read('review')
+assert [i for i, (x, y) in enumerate(zip(a['decoded_sha256'], b['decoded_sha256'])) if x != y] == [23]
+assert 23 not in a['sampled_indices']
+assert b['scan']['candidates'][0]['frame'] == 23
+assert {22, 23, 24}.issubset(b['sampled_indices'])
+print('Isolated the one-frame flash and preserved all presentation times.')
 PY
