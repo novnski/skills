@@ -4,7 +4,7 @@ description: "Build or debug geographically anchored 3D worlds and procedural te
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Geospatial Worlds
@@ -19,6 +19,8 @@ Start with a location, intended extent, nearest viewpoint and one feature whose 
 4. Keep procedural and authored objects separate. Apply updates by stable source ID. Retain a way to regenerate one tile without shifting the others or overwriting deliberate edits.
 
 ## Choose the path
+
+For landform history, habitat choices or how a shoreline should respond to water, use `natural-environments` when available. Retain the surveyed elevations and record any invented relief separately.
 
 - For geodata, projection, terrain and building assembly, read [references/map.md](references/map.md). Its `scripts/local_map.py` example makes an editable small-area blockout in either Blender or Angelo without a GIS plug-in. Use a full importer when the input exceeds that subset.
 - For authored terrain, habitat placement, indoor constraints or reproducible variations, read [references/population.md](references/population.md). Use the host's nodes or an external generator according to the deliverable.

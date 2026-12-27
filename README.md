@@ -1,12 +1,12 @@
 # Skills
 
-Twenty-two creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
+Twenty-three creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
 
 [Choose a skill](#available-skills) · [Example prompts](#how-to-use-the-skills) · [Best practices](#best-practices) · [Compare saved work](#compare-saved-work) · [Browse the catalog](https://skills.novnski.chatgpt.site/)
 
 ## Install the full collection
 
-From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 22 skills for Codex and Antigravity in the current project.
+From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 23 skills for Codex and Antigravity in the current project.
 
 ```sh
 npx skills@latest add novnski/skills --skill '*' --agent codex antigravity --project -y
@@ -82,6 +82,7 @@ The [3D review guide](skills/creative-director/references/3d-review.md) adapts [
 | [`make-animation`](skills/make-animation) | Directs and builds 2D, 3D, interactive and filmed motion, including timing, performance, camera and delivery. | [Skill guide](https://make-animation-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-animation-skill.novnski.chatgpt.site/) |
 | [`reconstruct-3d`](skills/reconstruct-3d) | Recovers usable cameras, geometry or view-dependent scenes from images and depth. | [Camera checks](skills/reconstruct-3d/references/capture.md) · [Mesh and splat delivery](skills/reconstruct-3d/references/representations.md) |
 | [`geospatial-worlds`](skills/geospatial-worlds) | Builds anchored districts, terrain, procedural ecosystems and aligned skies. | [Map import](skills/geospatial-worlds/references/map.md) · [Seeded populations](skills/geospatial-worlds/references/population.md) |
+| [`natural-environments`](skills/natural-environments) | Shapes terrain, water, habitats and human use from a common history. | [Landforms](skills/natural-environments/references/landforms.md) · [Water](skills/natural-environments/references/water.md) · [Habitats](skills/natural-environments/references/habitats.md) |
 | [`make-3d`](skills/make-3d) | Models, lights and verifies editable props, characters and environments. | [World building](skills/make-3d/references/worlds.md) · [Example briefs](skills/make-3d/references/prompts.md) |
 | [`make-characters`](skills/make-characters) | Builds editable bodies, faces, rigs, clothing and hair for exchange. | [Rig checks](skills/make-characters/references/rig.md) · [Wardrobe and groom](skills/make-characters/references/wardrobe.md) |
 | [`character-motion`](skills/character-motion) | Fits movement to a rig and checks feet, grips, props and release. | [Retargeting](skills/character-motion/references/retarget.md) · [Hand interactions](skills/character-motion/references/hands.md) |
@@ -106,6 +107,7 @@ The [3D review guide](skills/creative-director/references/3d-review.md) adapts [
 | Fix a model whose selected part moves away from the pointer | Interactive 3D | The repair concerns camera and input coordinates. |
 | Recover the ferry terminal cameras from a photo set | Reconstruct 3D | A held-out landmark tests registration. |
 | Place the terminal, roads and water on a surveyed site | Geospatial Worlds | A common origin and height datum keep the shoreline aligned. |
+| Give the inlet a believable coast and a lived-in landing | Natural Environments | The valley shape, wave exposure, plants and routes explain where people could land. |
 | Build a ferry terminal kit with working doors | Make 3D | The geometry, pivots and reusable parts must survive export. |
 | Fit the keeper's jacket and preserve the animated blink | Make Characters | The bound asset and expressions must survive a new import. |
 | Retarget the keeper's hand to the moving rail | Character Motion | The contact must hold through the weight transfer. |
@@ -141,6 +143,16 @@ npx skills@latest add novnski/skills --skill geospatial-worlds
 ```
 
 > Build two adjacent riverfront blocks from this extract. Keep mapped buildings separate from planted trees. Check the bridge elevation, a known distance and the shadow of a north-facing wall.
+
+## Natural Environments
+
+Use [Natural Environments](skills/natural-environments/SKILL.md) for a believable landscape or a setting that feels unfinished behind a strong subject. Start with the processes that formed the place. Follow water and debris downhill, choose regionally plausible vegetation and wildlife, and show how people adapted to the ground. The optional [terrain check](skills/natural-environments/references/terrain-fields.md) takes a north-up metric ASCII elevation grid and needs Python 3.9+ with no extra packages.
+
+```sh
+npx skills@latest add novnski/skills --skill natural-environments
+```
+
+> Keep my boat and camera. Give the pass a glacial history and a sheltered landing. Show how the valley continues below the water, where loose rock accumulates and what changes when the tide drops. Review the background once without the boat.
 
 ## Make 3D
 

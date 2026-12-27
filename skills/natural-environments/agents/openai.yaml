@@ -1,0 +1,4 @@
+interface:
+  display_name: "Natural Environments"
+  short_description: "Shape land, water and habitats from the same history"
+  default_prompt: "Use $natural-environments to rebuild the valley around my subject. Follow the rock structure, runoff, shoreline, wildlife and paths through one connected landscape, then check the result from the actual camera."

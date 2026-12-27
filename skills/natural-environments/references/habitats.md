@@ -1,0 +1,36 @@
+# Put the right life in the right place
+
+## Pick a reference community
+
+For each visually important patch identify the regional climate, elevation, season, substrate, water regime, sunlight, wind exposure and disturbance. Check a vegetation survey or park flora and a field photograph from a comparable season. A nearby town can have imported garden plants. A remote slope in the same region may support a different community entirely.
+
+Use [ecoregions](https://www.epa.gov/eco-research/ecoregions) to narrow a region, [Plants of the World Online](https://powo.science.kew.org/) for names and ranges, and local records for the actual habitat. A sighting shows a possibility. Observation density can reflect [sampling effort](https://www.gbif.org/data-use/12bdsqxopJZQ1SQKBsJBTx/assessing-sampling-effort-in-the-caatinga-using-ignorance-scores). Do not turn observation counts into population density. When uncertain, use an honest growth form such as a low salt-tolerant grass rather than inventing a local species. Verify the rights to any media used.
+
+Record a compact palette per patch. Give the dominant plant, an understory or ground layer, the constraints that exclude them, an animal behavior or trace where relevant, a seasonal cue and one material beneath the roots. Let neighboring patches share some species and differ in abundance.
+
+### Reference combinations
+
+- **Coastal southeast Alaska.** [Sitka](https://www.nps.gov/sitk/learn/nature/plants.htm) documents western hemlock on stable ground, Sitka spruce on less stable sites, red alder along the river, salmonberry below, and flood-tolerant meadow close to the estuary. A maintained grassy opening has a different edge from a natural marsh. In [Glacier Bay](https://www.nps.gov/glba/learn/nature/plants.htm), recent retreat, pioneer cover including fireweed, alder thickets and older forest provide distinct ages. Choose an age for each surface. Do not paint every stage across fresh rock.
+- **Rocky Alaskan coast.** Use the [black oystercatcher](https://home.nps.gov/kefj/learn/nature/black_oystercatcher.htm) as a foraging example. Keep accessible food on an appropriate exposed shore and give a bird an approach, feeding stops and a retreat as the water rises. Leave inaccessible faces empty. A low-water feeding route and a high-water refuge can occupy quite different places.
+- **Atlantic barrier beach.** On [Fire Island](https://www.nps.gov/fiis/learn/nature/sanddunes.htm), wind-driven sand and American beachgrass help build and stabilize dunes. Keep active swash open. Let clumps trap sand, leave blowouts and place more sheltered shrubs inland. Choose sand size and mineral or biogenic content from a regional source. [Sediment size](https://www.nps.gov/articles/coastal-sediments-material-size.htm) and [sand composition](https://www.nps.gov/whsa/learn/sand.htm) are separate decisions.
+
+These examples are alternatives. For another place, rebuild the palette using local evidence. For a fictional world define equivalent tolerances, shelter and resource needs consistent with its physical rules.
+
+## Turn conditions into patches
+
+1. **Hard exclusions.** First subtract open water for dry plants, solid structures, active roads, unstable debris and rock with no rooting volume. Adapt each exclusion to the species. A fissure can support plants even when the surrounding slab cannot.
+2. **Suitability.** Combine soil depth, light, salinity, moisture, exposure, elevation and disturbance as named response curves. Use continuous ramps around preferred ranges. Compute incoming light with local orientation, season and terrain shadow. A compass direction alone is not a climate. Use drainage area to suggest where to inspect, then test soil, shade and actual wet history. A steep wet chute can shed soil too quickly for a forest.
+3. **Competition and age.** Choose parent patches, stems and gaps at landscape scale. Apply mature crown spacing and root support, then evaluate understory against the resulting canopy. Keep clumps, recruitment, bare rock, windthrow, snags, fallen branches and litter where the history allows. Distinguish storm breakage from consistent wind pruning. Base visible flowers on season and light. Wind should move grass blades more readily than trunks.
+4. **Make regeneration local.** Key randomness by world cell, layer and stable candidate. Resolve overlaps across tile boundaries before trimming. In Geometry Nodes keep eligibility, density and spacing separate. In an engine preserve canopy mass in far views and keep persistent trees out of the re-randomized grass pass. Hand overrides should survive rebuilding a neighbor.
+5. **Test an absence.** Display the placement mask and explain one conspicuously empty patch. Change just one cause, such as canopy shade, inundation frequency or a path. Check that only affected populations respond. In short films an existing tree does not vanish when a passing cloud changes its light. Separate growth time from current weather.
+
+## Give animals somewhere to go
+
+Choose a small number of plausible species, or just traces of them. Connect feeding, resting, cover, water and escape with a traversable route. Check the season, time of day and tide. Account for steep faces, current, fences, human activity and whether the animal walks, swims or flies. Vary a flock's spacing and banking around an event. Show landing, turning or avoidance where the camera can see it. Preserve stillness in refuges. Stop a track at the correct surface change. Avoid identical animals following the camera or spawning uniformly over the whole map. [Research on authoring connected habitats and animal routes](https://www-sop.inria.fr/reves/Basilic/2021/ECCMMBC21/)
+
+## Settle the ground and leave a history
+
+- Draw the reason for the settlement first. A landing needs navigable depth at the relevant tide, a usable shore approach, sheltered loading and a route to higher ground. An elevated house still needs a way to reach it.
+- Sample the ground at foundation corners and along approach routes. For a sloping plot choose steps, split levels, a local cut and fill, retaining wall or piles. Continue the terrain around the edges. Show where runoff is intercepted or passes below. Test the uphill wall, downhill corner and door threshold from eye height. A large level terrace needs a credible retaining edge and spoil destination.
+- Route paths around obstacles and across grades. Reserve crossings for bridges, fords or culverts that meet the bed and both approaches. Put worn shortcuts where people gain something. Show compacted tread, water crossing a trail, a washed-out edge, ruts, a repaired plank or newer stone on a retaining wall. See [Forest Service trail drainage examples](https://www.fs.usda.gov/sites/default/files/fs_media/fs_document/trail-maintenance-notebook.pdf#page=115).
+- Pick a chronology. Bedrock predates the road cut. Gravel buries its lower edge. A flood leaves driftwood against the upstream support. Repeated boots wear through that line. New grass grows at the margins. Choose only the details visible at delivery distance. Revisit after rain and after abandonment. A repair can interrupt old wear, and regrowth should respect the last disturbance.

@@ -4,7 +4,7 @@ description: "Choose an art direction, compare concepts or coordinate creative s
 license: MIT
 metadata:
   author: novnski
-  version: "0.10.0"
+  version: "0.10.1"
 ---
 
 # Creative Director
@@ -25,7 +25,8 @@ For direction alone, own the decision here. Otherwise choose the row that descri
 | `make-tui` | A terminal app, CLI or text interface | Resize, interrupt and check shell and redirected output |
 | `make-animation` | A performance, camera move, transition, edit or film | Inspect the critical pose, timing, sound cues and ending |
 | `reconstruct-3d` | Recover a 3D object, scan, camera rig or splat scene from photographs or depth | Check independent observations and separate measured features from inferred geometry |
-| `geospatial-worlds` | A georeferenced site, city, terrain or reproducible ecosystem | Verify the origin, distances, elevation and a crossing between cells |
+| `geospatial-worlds` | A georeferenced site, terrain data, procedural population system or sky alignment | Verify the origin, distances, elevation and a crossing between cells |
+| `natural-environments` | Landscape formation, ecological placement, settlements, erosion or water meeting land | Hide the hero and inspect a connected ridge, drainage route and shoreline from a second angle |
 | `make-3d` | An editable prop, environment, still, offline lighting study or general asset exchange | Inspect a second angle and reopen the source or target import |
 | `make-characters` | A 3D character asset, body, weights, expression, clothing, groom or skeletal export | Check deformation and animated expression in a fresh import |
 | `character-motion` | A clip fit, skeletal retarget, planted step, grip or prop transfer on a rig | Check support through the worst frame, release and recovery |

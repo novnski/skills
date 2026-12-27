@@ -1,0 +1,31 @@
+# Water starts below the surface
+
+Draw the dry bed and its connection to an upstream source, a basin or the open sea. Label the water surface, bed, wet history and highest relevant run-up separately. A boulder breaking the surface needs a submerged foot. Trace the visible channel or coast past the edge of the frame.
+
+## Pick the regime
+
+| Water | Shape the bed and shore | Show the moving evidence |
+| --- | --- | --- |
+| Mountain stream | Incised steps, pools, rock constrictions and sheltered margins. Connect each cascade to a lip and lower pool. | Converging currents, broken water at obstacles, spray and bubbles below drops, quieter wakes in the lee. |
+| Meandering lowland river | In a mobile bend compare the steep outside cut with a shallower inside bar. Add floodplain swales or an older abandoned channel where warranted. | Advect floating debris past the point bar. Pool water in local hollows as a flood recedes. Tie exposed roots or collapsed bank pieces to the eroding side. |
+| Lake or reservoir | Use a common still-water elevation. Identify dam, sill, closed basin or outlet. A nearby hollow below the same height can be dry if disconnected. | Wind ripples follow exposure and fetch. Walk the level around a headland. Reveal a stained drawdown band or drowned stumps if the history explains them. |
+| Narrow marine inlet | A deep trough can meet a cliff without a broad beach. Stream mouths can build fans and small deltas. Protect the lee of an island. | Carry swell into the opening and reduce it behind a barrier. Put impacts against steep faces and a quieter surface in coves. Follow the same wind in trees, sail and wavelets. |
+| Open sandy coast | Use offshore bars, a sloping foreshore, berms, paths through dunes and a sediment source. | Refract and steepen waves as depth changes. Let breaking vary with the bars. Move swash up the beach and thin it as it drains back. |
+| Marsh, estuary or tidal flat | Cut connected branching creeks, muddy margins, low pools and a higher vegetated platform. | Let tide stage uncover channels, leave pools and reverse or slow currents where appropriate. Distinguish freshwater input from seawater flooding. |
+
+The [USGS drainage overview](https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins/) and [meander example](https://www.usgs.gov/educational-resources/find-feature-meander) explain the landward system. [NOAA on waves](https://oceanservice.noaa.gov/education/tutorial_currents/03coastal1.html), [longshore currents](https://oceanservice.noaa.gov/education/tutorial_currents/03coastal2.html) and [intertidal exposure](https://oceanservice.noaa.gov/facts/intertidal-zone.html) supply coastal controls. A real channel can be engineered, bedrock-constrained or tidally influenced. Use its evidence before applying a typical shape.
+
+## Share the same water
+
+1. **Separate elevations.** Carry terrain height, mean water surface, connected wet mask, water depth, current velocity and recent wetting in one coordinate frame. Compute depth from surface minus bed only in connected wet areas. Keep an explicit vertical datum. A shoreline mask follows connectivity and elevation, not a uniform noise strip. Distinguish an instantaneous wave from mean tide and exceptional flooding.
+2. **Set motion at the visible scale.** For a distant sea use a few independent long swells with local wind waves and filtered fine normal detail. Set direction, phase and wavelength separately. Sample the same long waves for near hull, bow, stern and side supports. Fade unresolved waves by projected footprint. Reduce local chop in shelter while allowing long swell to diffract into it. Keep the simulation and reflection clocks in step through camera cuts.
+3. **Choose the appropriate solver.** A directed camera may only need an authored profile, flow map and advected surface detail. For interactive redirection or overtopping use a suitable shallow-water or volume solver. Validate sources, sinks, boundary flux and drawn depth. If erosion changes the bed, keep transport, exposed material, collider and wetness consistent. Track mobile sediment separately from the water budget. A slope field alone cannot tell you current speed, depth or discharge.
+4. **Make foam accountable.** Seed breaking crests, impact zones and a hull wake from their own events. Carry foam with the flow, stretch it, fragment it and let it decay. A continuous white border on every bank will read as an outline. In a flood test stop the input. The surface can recede faster than soil dries. Keep high-water stains, stranded debris and ordinary wetness distinct.
+5. **Match light.** Increase reflection toward grazing angles, attenuate transmitted light with optical path length and turbidity, and avoid seeing dry foreground through a distorted edge. Keep a landmark visible in the appropriate reflection as it leaves the main view. In a narrow gorge the view reflected in water may largely be dark rock. Match the reflected sky, moving shadows, spray and sound to the weather state.
+6. **Preserve the cause at a distance.** Use geometry where the water silhouette, exposed bed, hull or breaking lip changes. Spend normals on the small ripples. Reduce distant detail without moving the mean waterline or dropping the far bank from the reflected view.
+
+For implementation choices compare [physical waves and fine normals](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models) with the host's [Unreal water bodies and meshing](https://dev.epicgames.com/documentation/en-us/unreal-engine/water-system-in-unreal-engine). Retain a project's existing water toolchain when it supports the effect.
+
+## Try to break the contact
+
+Inspect above the surface, almost along it and from the opposite bank. Move a rock into the current or advance the tide past a sill. Inspect the wet mask, flow, foam, transmission and reflection individually. Verify a wave actually meets the rock, a wake ends after its source stops and a disconnected hollow stays separate until there is a route in. Compare a stable low tide with the recession after high tide. The second can retain water and debris that the first never received. Recheck under a second camera and at a coarser mesh resolution.
