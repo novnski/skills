@@ -1,10 +1,10 @@
 ---
 name: creative-director
-description: "Choose an art direction, compare concepts or select and coordinate the right creative skills for a deliverable. Use for mixed work across design, controls, icons, data graphics, terminal interfaces, sound, animation, 3D art, character creation and motion, games, real-time rendering, shaders and compositing. A focused task can go directly to its specialist."
+description: "Choose an art direction, compare concepts or coordinate creative skills for a deliverable. Use for mixed work across design, controls, icons, data graphics, terminal interfaces, sound, animation, 3D art, character creation and motion, games, real-time rendering, shaders and compositing. Includes planning critique and revision across a complete 3D production. A focused task can go directly to its specialist."
 license: MIT
 metadata:
   author: novnski
-  version: "0.7.0"
+  version: "0.9.0"
 ---
 
 # Creative Director
@@ -28,6 +28,7 @@ For direction alone, own the decision here. Otherwise choose the row that descri
 | `make-characters` | A 3D character asset, body, weights, expression, clothing, groom or skeletal export | Check deformation and animated expression in a fresh import |
 | `character-motion` | A clip fit, skeletal retarget, planted step, grip or prop transfer on a rig | Check support through the worst frame, release and recovery |
 | `make-games` | A playable game, level, controller, collision or complete player journey | Play a choice, failure, recovery and replay on the target build |
+| `photoreal-walkthroughs` | A lifelike place explored on foot, from references to the finished first-person route | Inspect a shaded receiver up close, follow a reflection sideways and walk back through the opening |
 | `real-time-rendering` | A live renderer, light transport, reflected visibility, dynamic shadows or frame cost | Isolate one contribution at fixed exposure and replay a difficult boundary |
 | `interactive-3d` | A live 3D viewer, camera fit or picking problem | Select the same part after camera motion and resize |
 | `sprite-scenes` | Independent 2D elements, atlas motion, trails or bursts | Replay peak overlap and check ordering, pivots and clipping |
@@ -37,6 +38,8 @@ For direction alone, own the decision here. Otherwise choose the row that descri
 | `render-passes` | Post-processing, render targets, alpha or color output | Bypass each pass and check the final transform and edges |
 
 For mixed work read `references/coordination.md`. Add a specialist when you can name the decision it will change. Open only the relevant guidance. If a skill is missing, use the host's tools and the applicable checks above. State any material limit. Never route back to Creative Director.
+
+For a substantial 3D build, including a game or film the user wants finished from one brief, read [references/3d-review.md](references/3d-review.md) before budgeting the work. Keep the chosen lead. Share a single rough, review the first complete version and reserve a full pass after critique plus time to inspect the actual delivery. Each specialist can use the same evidence.
 
 ## Choose and protect the idea
 

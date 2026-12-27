@@ -1,12 +1,12 @@
 # Skills
 
-Nineteen creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
+Twenty creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
 
 [Choose a skill](#available-skills) · [Example prompts](#how-to-use-the-skills) · [Best practices](#best-practices) · [Compare saved work](#compare-saved-work) · [Browse the catalog](https://skills.novnski.chatgpt.site/)
 
 ## Install the full collection
 
-From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 19 skills for Codex and Antigravity in the current project.
+From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 20 skills for Codex and Antigravity in the current project.
 
 ```sh
 npx skills@latest add novnski/skills --skill '*' --agent codex antigravity --project -y
@@ -47,6 +47,12 @@ Name the skill in plain language or use your client's skill picker. The examples
 
 > Use $creative-director to build a browser exhibit for our bird recordings. Visitors should be able to recognize a call, find its habitat and replay it on a phone. Use our recordings and site components. Choose the visual direction, implement it, then verify the listening journey and a silent fallback.
 
+**Finish a 3D project from one brief**
+
+> Use $make-games to build an original harbor game where I bring a ferry alongside a moving pontoon. Choose the weather and camera. Study real arrivals, get docking and retry working early, then spend most of the time playing and refining it. Check the rope, distant trees and water across consecutive frames. Rebuild the weakest part if small changes stall. Revisit the whole game after critique, play the packaged build and tell me what still looks wrong.
+
+The [3D review guide](skills/creative-director/references/3d-review.md) adapts [Alex Albert’s prompt](https://x.com/alexalbert__/status/2135109365401309225) for editable scenes, games, walkthroughs and films. Start with the specialist that makes your deliverable. If you want a fresh subagent to critique the draft, authorize that separately in the brief.
+
 **Improve one part of an existing product**
 
 > Use $component-systems to fix the tabs that shift when the active label gets bold. Preserve the current theme and keyboard behavior. Check long labels, focus and switching back.
@@ -78,6 +84,7 @@ Name the skill in plain language or use your client's skill picker. The examples
 | [`make-characters`](skills/make-characters) | Builds editable bodies, faces, rigs, clothing and hair for exchange. | [Rig checks](skills/make-characters/references/rig.md) · [Wardrobe and groom](skills/make-characters/references/wardrobe.md) |
 | [`character-motion`](skills/character-motion) | Fits movement to a rig and checks feet, grips, props and release. | [Retargeting](skills/character-motion/references/retarget.md) · [Hand interactions](skills/character-motion/references/hands.md) |
 | [`real-time-rendering`](skills/real-time-rendering) | Selects and diagnoses live lighting, reflections and renderer architecture. | [Lighting paths](skills/real-time-rendering/references/lighting.md) · [Paired captures](skills/real-time-rendering/references/captures.md) |
+| [`photoreal-walkthroughs`](skills/photoreal-walkthroughs) | Builds first-person places that hold up at arm’s length and on the walk back. | [First playable room](skills/photoreal-walkthroughs/references/route.md) · [Daylight study](skills/photoreal-walkthroughs/references/daylight.md) · [Replay checks](skills/photoreal-walkthroughs/references/verification.md) |
 | [`make-games`](skills/make-games) | Builds and tests playable loops, levels, movement and real-time art. | [Locomotion](skills/make-games/references/locomotion.md) · [Example briefs](skills/make-games/references/prompts.md) |
 | [`make-vfx`](skills/make-vfx) | Creates and integrates visual effects, from interactive shaders and particles to simulations, invisible repairs and compositing. | [Skill guide](https://make-vfx-skill.novnski.chatgpt.site/guide/) · [Example gallery](https://make-vfx-skill.novnski.chatgpt.site/) |
 | [`component-systems`](skills/component-systems) | Builds reusable controls with shared theme values and keyboard behavior. | [Token resolver](skills/component-systems/scripts/tokens.mjs) · [Tabs](skills/component-systems/scripts/tabs.mjs) |
@@ -89,7 +96,7 @@ Name the skill in plain language or use your client's skill picker. The examples
 
 ## Creative Director
 
-[Creative Director](skills/creative-director/SKILL.md) handles concept selection itself. For production work, **any of the eighteen specialists can lead**. It chooses by the deliverable or the specific failure, reads that skill first and brings in another only for an unresolved decision. The [selection guide](skills/creative-director/references/selection.md) covers fair comparisons. The [coordination guide](skills/creative-director/references/coordination.md) covers overlapping tasks and what to verify across them.
+[Creative Director](skills/creative-director/SKILL.md) handles concept selection itself. For production work, **any of the nineteen specialists can lead**. It chooses by the deliverable or the specific failure, reads that skill first and brings in another only for an unresolved decision. The [selection guide](skills/creative-director/references/selection.md) covers fair comparisons. The [coordination guide](skills/creative-director/references/coordination.md) covers overlapping tasks and what to verify across them.
 
 | Request | Lead | Reason |
 | --- | --- | --- |
@@ -98,6 +105,7 @@ Name the skill in plain language or use your client's skill picker. The examples
 | Build a ferry terminal kit with working doors | Make 3D | The geometry, pivots and reusable parts must survive export. |
 | Fit the keeper's jacket and preserve the animated blink | Make Characters | The bound asset and expressions must survive a new import. |
 | Retarget the keeper's hand to the moving rail | Character Motion | The contact must hold through the weight transfer. |
+| Build a photorealistic first-person tour of the ferry terminal after rain | Photoreal Walkthroughs | The wet deck, shaded cabin and engine sound must agree as the visitor walks back. |
 | Fix the reflected pier disappearing at the cabin door | Real-Time Rendering | The main and mirrored cameras have different visibility. |
 | Fix a character getting stuck boarding the ferry | Make Games | The collision, motion and recovery must work during play. |
 | Make an ink wake continue after the finger lifts | Fluid Motion | The field must carry the gesture over time. |
@@ -151,6 +159,16 @@ npx skills@latest add novnski/skills --skill real-time-rendering
 ```
 
 > Use $real-time-rendering to reproduce the flash as I back through this doorway. Compare direct light, bounce and reflections at a locked exposure and recheck the repaired crossing in both directions.
+
+## Photoreal Walkthroughs
+
+Use [Photoreal Walkthroughs](skills/photoreal-walkthroughs/SKILL.md) when the experience is exploring a place on foot. It turns the techniques in the [Afterlight article](https://developers.openai.com/blog/building-afterlight-with-astra) into an original [walkthrough brief](skills/photoreal-walkthroughs/references/route.md), then connects [materials and water](skills/photoreal-walkthroughs/references/surfaces.md) with [movement and spatial sound](skills/photoreal-walkthroughs/references/presence.md). Use the target engine and device for live checks. The optional [courtyard lighting example](skills/photoreal-walkthroughs/references/daylight.md#run-a-courtyard-study) runs with Node.js and no extra packages.
+
+```sh
+npx skills@latest add novnski/skills --skill photoreal-walkthroughs
+```
+
+> Use $photoreal-walkthroughs to build a glasshouse after rain in the browser. Give me a playable room early. Show how green light reaches the shelf, then follow a roof bar across a puddle and check the return trip with sound.
 
 ## Make Games
 
@@ -358,6 +376,8 @@ Give the agent a subject, an existing scene or a reference performance. It can p
 Try “Animate an impossible object suspended from a chain. The chain fails.” For a specific handoff, add the editable format, duration, dimensions, rate and sound requirements.
 
 The [motion studies](skills/make-animation/references/motion-styles.md) translate 20 style directions into movement and review criteria. The [film production guide](skills/make-animation/references/film-production.md) covers code-rendered sequences, camera continuity and reusable documentary shots.
+
+To inspect a flickering detail in a film or gameplay recording, both Make Animation and Make VFX include a [motion inspector](skills/make-animation/references/verification.md#inspect-one-detail-across-frames). It can place the same unscaled region below each sampled frame. Use Python 3.9+ with FFmpeg and FFprobe.
 
 For screen recordings and product films, the [editorial guide](skills/make-animation/references/editorial.md) covers frame budgets, crop trials, visual continuity, captions and audio cues. For interactive pieces, the [web production guide](skills/make-animation/references/production-web.md) covers renderer choice and event timing.
 

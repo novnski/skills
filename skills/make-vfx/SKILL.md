@@ -4,7 +4,7 @@ description: "Create, adapt, repair and review visual effects across web, native
 license: MIT
 metadata:
   author: novnski
-  version: "0.14.0"
+  version: "0.15.0"
 ---
 
 # Make VFX
@@ -33,4 +33,4 @@ For mixed work agree on clock, coordinates, camera, scale, seed, color and outpu
 
 Use `references/production-tools.md` when choosing tools or preparing the editable source and media contract. Use `scripts/export_sequence.py` for supported image sequences. Check installed versions and consult `references/sources.md` for primary documentation when needed.
 
-Before delivery follow `references/finish.md`. Operate the result, reopen the source where relevant and watch the actual decoded file. `scripts/inspect_motion.py` locates suspect timing. Fix and recheck defects within scope. Report exactly what was verified.
+Before delivery follow `references/finish.md`. Operate the result, reopen the source where relevant and watch the actual decoded file. Use `scripts/inspect_motion.py` to locate suspect timing and `--crop` to track a small edge at native size. For a substantial 3D effect review the first complete composite as a draft. If tweaking the emitter leaves the water still at impact, revisit the receiver. Recheck the whole shot after correcting the strongest mismatch. Report exactly what was verified.

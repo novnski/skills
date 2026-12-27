@@ -11,3 +11,15 @@ For an exhibition-scale event, record the precise moment a visual or physical ru
 For standalone work, inspect decoded opening, middle, weak transition and ending frames for any presentation chrome, unrequested text or letterboxing that hides a small composition. An interactive artwork should show its moving stage across the viewport at real desktop and phone sizes, with direct input affecting the artwork beyond a tiny control. A film should play as a clean picture without a webpage frame. Reject a contaminated export and rebuild the composition rather than crop it. Check the exact user-requested dimensions, rational cadence, frame count, duration, codec, alpha, audio and color tags through `references/export.md` or the project's verified native exporter.
 
 For short local films, `scripts/inspect_motion.py` is an optional repeatable inspection helper. With Python 3.9 or later and FFmpeg/FFprobe on PATH, run `python3 scripts/inspect_motion.py film.mp4 review-dir --frame 30` in a new review directory. It writes stream metadata, exact frame counts and intervals, repeated decoded frames, boundary samples and an offline HTML index. Inspect its images and the actual film yourself. A repeated frame may be an intentional exposure or hold, and the script cannot judge acting, taste, legibility, physical plausibility or audio quality. Use an equivalent tool when the stack already has one.
+
+## Inspect one detail across frames
+
+From the installed skill folder, choose a spot in the decoded image. In this example, a rope seems to jump when it meets a cleat near frame 30. Use a new output folder.
+
+```sh
+python3 scripts/inspect_motion.py film.mp4 rope-review --frame 30 --crop 101 57 241 135
+```
+
+`--frame` uses zero-based presentation order and includes the available neighbors. Repeat it for other moments. `--crop X Y WIDTH HEIGHT` adds the same rectangle to every sampled frame. Count pixels from the top left of the decoded image after automatic rotation, before preview scaling. Keep the entire region inside the picture. Allow enough space for movement. The rectangle stays fixed as the subject moves.
+
+Open `rope-review/index.html`. Compare 29, 30 and 31 at the attachment, then watch the full action. If the cleat moves with the rope, check the camera or boat transform. If the line slips relative to the cleat, inspect the attachment. Click a detail to open its unscaled PNG. In `report.json`, `crop` gives the rectangle and `sampled_indices[k]` identifies the source frame for `crop-0000.png` at k = 0 and so on. These RGBA previews preserve pixel positions. Use the original color-managed source to judge HDR or grading.

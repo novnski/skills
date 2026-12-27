@@ -4,7 +4,7 @@ description: "Model, texture, light or review editable 3D assets and worlds. Use
 license: MIT
 metadata:
   author: novnski
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Make 3D
@@ -19,6 +19,8 @@ Read the existing project, units, tool versions, asset terms and requested outpu
 
 Turn the brief into a short description of what the viewer should notice, what must stay fixed and how to check it. Name one scale reference, a hero view, an unforgiving second view and a failure worth catching. Save the baseline. If the subject is open, compare two rough constructions that differ in shape or use. For a narrow repair go straight to the failing part.
 
+For a substantial build from one brief, settle reversible choices within the given direction. Study the real construction or intended style. Test a rough assembly all the way through the promised edit or export. Time a demanding final-quality view early. Reserve time for the final render and reopen, then spend most of the creative time inspecting and correcting the work.
+
 ## Build only the relevant stages
 
 - For a prop, hard surface, organic mesh, retopology, UV or bake read `references/modeling.md`. Define dimensions, joins and movable parts before detailing. Verify silhouette and assembly in plain shading.
@@ -31,6 +33,8 @@ Turn the brief into a short description of what the viewer should notice, what m
 - For an under-specified brief, comparison or repair, adapt the closest outcome in `references/prompts.md`. Keep the user's subject and limits.
 
 ## Decide what survives
+
+Treat the first complete assembly as a draft. Compare a matched reference, a native-size crop and an unflattering angle. Check reflected and distant objects. If texture changes leave a cardboard silhouette, rebuild the profile on a copy and compare both views. For moving assets inspect consecutive poses. If a fresh reviewer is authorized and available, give them the views and brief without your diagnosis. Otherwise do a separate self-review. Revisit the whole assembly after critique and inspect the final render at delivery size.
 
 Keep the same lens, camera, frame, lights, exposure and output transform between comparisons unless one is the variable. Inspect the actual result. Locate the most consequential defect by view and part, change one cause, then repeat that view and a neighboring pose. Keep an earlier version if the repair makes another required use worse. Cap costly iteration by measured time, storage and remaining uncertainty.
 

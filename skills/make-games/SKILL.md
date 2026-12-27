@@ -4,7 +4,7 @@ description: "Build, improve or playtest original games and vertical slices. Use
 license: MIT
 metadata:
   author: novnski
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Make Games
@@ -14,6 +14,8 @@ metadata:
 Define what the player can **choose**, what changes in the world and how they recognize the consequence. Make that loop playable early. A small repair keeps the surrounding game intact. For a review, reproduce the issue and report the input, build, state and evidence without editing.
 
 ## Start in the actual game
+
+For a substantial 3D game from one brief, study real examples of the action and place. Resolve open creative choices within the brief. Get the whole loop playable with simple art and reserve most of the work for playing, looking and revising. Leave time for a packaged run on the target.
 
 1. Find the normal launch path, engine and build profile, target devices, controls, camera and save behavior. Check the existing level and relevant code. Capture the current failure or baseline from spawn. Keep a rollback point and protect real saves.
 2. For a new game choose one defining interaction, a readable place to learn it and a harder situation that rewards learning. Pick a feasible stack from the project and delivery surface. Use an original world, character, rules, art and sound. Draw on familiar mechanics and reference qualities. Keep a ledger for external assets, code, motion, audio, permissions and notices. Use original or appropriately licensed music.
@@ -29,6 +31,8 @@ Define what the player can **choose**, what changes in the world and how they re
 - For examples of scoped requests and rejection criteria read `references/prompts.md`. Adapt only what the project needs.
 
 ## Finish in the player's hands
+
+Treat the first complete 3D build as a draft. Capture a normal run and an awkward detour. Compare a full frame and native-size background crops to references. Step through neighboring frames around a turn, impact or LOD switch. Fix the worst observed problem first. If a distant tree still collapses edge-on after shading changes, try a different silhouette or LOD transition on a copy. When authorized and available, let a fresh reviewer play or inspect the capture without your diagnosis. Label a solo review accurately. After critique run the whole loop again, including any action the repair could have disturbed.
 
 Play from the entry point, leave the planned route, reverse, fail, resume and replay where relevant. Check input at the weakest supported size or quality tier. Recheck the exact defect and one nearby state on the final build. Keep the smallest change that improves the intended experience without breaking the other requirements. If a tradeoff remains, show the evidence.
 

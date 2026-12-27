@@ -120,10 +120,20 @@ def inspect(src, out, args):
         chosen.update(j for j in (i - 1, i, i + 1) if 0 <= j < n)
     chosen = sorted(chosen)
     select = "+".join(f"eq(n\\,{i})" for i in chosen)
-    for prefix, extra in [("frame", "")] + (
-        [("alpha", "alphaextract,")] if args.alpha else []
-    ):
-        vf = f"select='{select}',{extra}scale=480:360:force_original_aspect_ratio=decrease,setsar=1"
+    preview = "scale=480:360:force_original_aspect_ratio=decrease,setsar=1"
+    outputs = {"frame": preview}
+    if args.alpha:
+        outputs["alpha"] = "alphaextract," + preview
+    if args.crop:
+        x, y, w, h = args.crop
+        # FFmpeg clamps invalid origins. First require the whole requested extent
+        # from (0, 0). Convert before cutting to preserve odd chroma coordinates.
+        outputs["crop"] = (
+            f"format=rgba,crop={x+w}:{y+h}:0:0:exact=1,"
+            f"crop={w}:{h}:{x}:{y}:exact=1,setsar=1"
+        )
+    for prefix, filters in outputs.items():
+        vf = f"select='{select}',{filters}"
         run(
             *ff,
             "-vf",
@@ -159,6 +169,8 @@ def inspect(src, out, args):
         "sampled_indices": chosen,
         "alpha_samples": args.alpha,
     }
+    if args.crop:
+        report["crop"] = {"x": x, "y": y, "width": w, "height": h}
     (out / "report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf8"
     )
@@ -167,8 +179,15 @@ def inspect(src, out, args):
         t = seconds(ticks[i])
         stamp = "unknown time" if t is None else f"{t:.6f} s"
         matte = f'<img alt="Alpha" src="alpha-{k:04d}.png">' if args.alpha else ""
+        detail = ""
+        if args.crop:
+            detail = (
+                f'<div class="detail"><a href="crop-{k:04d}.png">'
+                f'<img alt="Detail of frame {i}" src="crop-{k:04d}.png"></a></div>'
+            )
         figures.append(
-            f'<figure><img alt="Frame {i}" src="frame-{k:04d}.png">{matte}<figcaption>Frame {i} · {stamp}</figcaption></figure>'
+            f'<figure><img alt="Frame {i}" src="frame-{k:04d}.png">{matte}{detail}'
+            f'<figcaption>Frame {i} · {stamp}</figcaption></figure>'
         )
     note = (
         "Indices start at zero in presentation order. Times use the source presentation clock. "
@@ -177,9 +196,15 @@ def inspect(src, out, args):
         "Compression can hide a hold. Samples are viewing aids and may differ in color, pixel aspect or alpha from a managed player. "
         "Inspect actual playback, sound, edges and the loop transition separately."
     )
+    if args.crop:
+        note += (
+            f" Each preview includes a {w} × {h} detail at ({x}, {y}) from the top left. "
+            "Scroll wide details or open a detail to inspect the unscaled PNG."
+        )
     (out / "index.html").write_text(
         '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        "<title>Motion inspection</title><style>body{font:1rem/1.5 system-ui;margin:3%;background:#17191d;color:#fff}a{color:#a9d3ff}p{max-width:74ch}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}figure{margin:0}img{width:100%;background:repeating-conic-gradient(#444 0 25%,#777 0 50%) 0/20px 20px}</style>"
+        "<title>Motion inspection</title><style>body{font:1rem/1.5 system-ui;margin:3%;background:#17191d;color:#fff}a{color:#a9d3ff}p{max-width:74ch}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}figure{margin:0;min-width:0}img{width:100%;background:repeating-conic-gradient(#444 0 25%,#777 0 50%) 0/20px 20px}"
+        ".detail{overflow:auto;margin:.5rem 0}.detail img{display:block;width:auto}</style>"
         f'<h1>{html.escape(src.name)}</h1><p>{n} frames · {len(holds)} exact hold runs · {len(unusual)} intervals to inspect · <a href="report.json">Full timing and hashes</a></p><p>{note}</p><main>'
         + "".join(figures)
         + "</main></html>",
@@ -202,6 +227,13 @@ def main():
         help="Also sample this zero-based frame and neighbors. Repeat as needed.",
     )
     parser.add_argument(
+        "--crop",
+        type=int,
+        nargs=4,
+        metavar=("X", "Y", "WIDTH", "HEIGHT"),
+        help="Also extract an unscaled rectangle from each sample in decoded pixels from top left.",
+    )
+    parser.add_argument(
         "--samples", type=int, default=12, choices=range(2, 49), metavar="2..48"
     )
     parser.add_argument(
@@ -210,6 +242,10 @@ def main():
         help="Also show the decoded alpha channel. Requires an alpha-capable source and decoder.",
     )
     a = parser.parse_args()
+    if a.crop:
+        x, y, w, h = a.crop
+        if min(x, y) < 0 or min(w, h) < 1:
+            parser.error("Use nonnegative crop coordinates and positive width and height")
     src = a.movie.resolve()
     dest = a.output.absolute()
     if not src.is_file() or os.path.lexists(dest):

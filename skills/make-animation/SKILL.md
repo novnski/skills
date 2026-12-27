@@ -4,7 +4,7 @@ description: "Create, direct, edit or review animation for interfaces, games, dr
 license: MIT
 metadata:
   author: novnski
-  version: "0.12.0"
+  version: "0.13.0"
 ---
 
 # Make Animation
@@ -26,6 +26,8 @@ When supporting another lead, use the existing direction and open only the guide
 
 ## Direct original work
 
+For a substantial 3D sequence from a single brief, study real motion and make reversible creative calls within the given direction. Time a demanding final frame and budget for the full render, encode and playback. Get a low-cost cut working end to end. Spend most of the creative time comparing, correcting and replaying.
+
 For a substantial new standalone work, use `references/production.md` and the relevant `references/production-2d.md` or `references/production-3d.md` before detailed asset work. Test distinct rough actions. For open expressive work use `references/spectacle.md` to choose an unfamiliar causal turn. An exhibition-scale piece needs its moving concept checkpoint before expensive rendering. Let the material and emotion suggest the subject.
 
 For an **open 2D showcase**, compare at least three short bare moving studies of the same decisive beat. Vary construction, perspective, rhythm and motion language. If figure scale, staging and construction stay the same behind new effects, rebuild the alternatives. Preserve and anonymize the clips. Follow `references/style-selection.md` and stop before full treatment for the separate blind review. Use only authorized independent reviewers with saved ballots. If unavailable, hand off the studies as pending. Allow every option to fail. Keep an explicit style or narrow repair intact.
@@ -40,6 +42,8 @@ Check uncertain movement before rendering with `references/continuity.md` and `s
 
 ## Deliver and verify
 
+Treat the first complete 3D cut as a draft. Watch once for the performance, then follow a background feature across adjacent frames. Compare native-size crops with the reference. Repair the most distracting mismatch. If a planted object still slides after timing changes, revisit its constraints or rebuild the contact. When authorized and available, give a fresh reviewer the cut and intended effect without suggesting the fault. Otherwise review again yourself and say so. Take another pass through the entire cut after critique. Check the decoded master for defects that first appear at full resolution.
+
 Choose the host's tools or the requested software. For alternatives see `references/platforms.md`. Check actual versions and consult `references/sources.md` when research is needed. Honor dimensions, rational frame rate, duration, codec, container, color, alpha, sound and editable handoff. For a new film or sequence read `references/export.md`. Use `scripts/export_sequence.py` for supported sequence encodes and `scripts/cut_check.py` to compare with an approved edit.
 
-Follow `references/verification.md`. Watch the decoded result or operate the final interaction, inspect intermediate states and the ending, correct the weakest concrete issue and repeat the affected journey. `scripts/inspect_motion.py` helps locate frames. State any stand-ins and unverified conditions.
+Follow `references/verification.md`. Watch the decoded result or operate the final interaction, inspect intermediate states and the ending, correct the weakest concrete issue and repeat the affected journey. Use `scripts/inspect_motion.py` with `--frame` and `--crop` to compare a fixed detail at native size across neighboring frames. State any stand-ins and unverified conditions.
