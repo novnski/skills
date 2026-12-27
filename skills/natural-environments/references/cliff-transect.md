@@ -16,3 +16,12 @@ Trace a single narrow strip through the final mesh. Include an exposed rib, brok
 4. Turn off cover, then raise the water level. Check that the new shoreline connects to the inlet and that fresh wetness changes without instantly relocating mature plants. Restore cover and traverse in reverse. Check for floating grass, dark halos behind ledges, foam on dry ground, vegetation through the stream and backlit duplicate silhouettes.
 
 For the [Worldfold gorge reference](https://x.com/Ben__Springer/status/2136946100019888199/photo/1), judge the change from hard wall to loose apron to sparse grasses and the narrow central outlet independently. A different site can have different plants and climate.
+
+## Register the final contact
+
+For a steep bank use a section along the valley and a local elevation. With the optional Geological Modeling module, `sampleWall(wall, z, y)` interpolates the indexed face directly in that frame. Sample zero, low and high tide. Transform each hit to the shared scene frame. A null sample is an absent section. Never silently snap an absent hit to the nearest endpoint.
+
+- At constant tide, walk the exposed edge including narrow coves and protruding boulders. Reconstruct the boundary from the selected water level, reconcile loose geometry and flood only the connected wet region. Store the height or volume used, distance sign and resolution alongside the mesh revision. A nearest point on the old apron is a poor substitute below a shelf.
+- At fixed rock geometry, compare a rising crest, peak, withdrawal and a later repeat. The source can vanish before the foam and the surface film. Check a sheltered pocket at the same distance from water. An exposed wall and a protected inlet should react differently. For redirected flow and a moving bed, use a solver that represents those processes.
+- For a waterfall, choose a continuous channel before seeding rubble. Track the last supported point and a free drop under the projecting lip. Reconnect at the actual lower receiver. Locate bubbles and mist at the current impact. Recheck after shifting the bank. A ribbon reaching an old coordinate can pass through a wall or end over dry ground.
+- Before populating the slope, hide all dressing and inspect the catchment. Restore deposits, short plants and larger cover separately. Sample exposed triangles by area, use barycentric anchors and check the full resting footprint. A large rock on a steep face may need a socket or a downhill move. Preserve open space where material is carried away.

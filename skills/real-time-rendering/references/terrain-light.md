@@ -45,3 +45,11 @@ if (!frame?.size) throw Error('No capture');
 ```
 
 Inspect the capture before using it. Check the light source, normals, display transform and alpha if the result is blank. Release the test resources after saving. Keep GPU readbacks out of the interactive loop.
+
+## From a wall buffer through the final frame
+
+For a wall with several heights at the same ground position, compute local shelter on the wall. Sample neighboring directions over increasing distances, measure the signed height above the local tangent plane divided by range and keep the maximum positive value per direction. An average of these horizons gives an artistic openness cue. The optional Geological Modeling module provides this in the third component of its fields. The first two components describe hard-face blend and a recess cue. Openness here cannot include another bank, attached blocks or invisible backs. Retain a separate shadow or visibility solution for those.
+
+Carry fields explicitly through the geometry pass. Check their encoding at a lip, a flat face and a pocket. Normalize interpolated normals before using their length to transport an ID, or use a dedicated attachment. Test the material branch in primary and reflected views. Compare the same rock with a moving light and stationary albedo. Add short-range contact only where the larger visibility calculation misses it. When using screen-space depth, reconstruct with the current camera matrices, account for subpixel jitter, reject off-screen and far-depth samples, and keep the radius in scene units. A reflected camera needs its own projection and clipping.
+
+Check a reverse view out to open water. Fade the water into the same atmospheric horizon as the sky before a finite ray limit, so an arbitrary distance cutoff cannot become an apparent wall of water. For an audit pair disable color grading, lens blur, bloom, rain streaks and animated grain. Keep the near edge crisp, the middle face readable and far silhouettes distinct. Restore the intended look only after inspecting this pair, then verify the grade did not conceal a new seam.

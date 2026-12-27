@@ -4,7 +4,7 @@ description: "Build or critique believable 3D landscapes and water, including ba
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Natural Environments
@@ -27,6 +27,8 @@ Give the setting a history that is still visible from the audience's viewpoint. 
 For a cliff, gorge or steep shoreline, follow [the cliff transect](references/cliff-transect.md) from bedrock through debris, plants and water. Use `geological-modeling` if available when the wall itself lacks shape. A single ground height loses the habitat beneath a projecting shelf. Recheck supports on the final triangles before placing vegetation.
 
 For breaking waves against rock, follow the contact procedure in [water](references/water.md). Optional `scripts/shore-contact.wgsl` uses local approach direction, signed distance, exposure and water connectivity to seed impacts, then controls decay. Test the exposed and lee side with an incoming crest and retreat. Check the whole divide, shoulder and submerged bed again after a local repair.
+
+Where an exposed wall turns underneath itself, measure the intersection at the current water elevation. With `geological-modeling` available use its sampleWall on the original wall, then reconcile with the final mesh, fallen blocks and displaced water. See [the cliff transect](references/cliff-transect.md) for a repeatable check across a moving waterline, debris and habitat.
 
 ## Inspect through a change
 

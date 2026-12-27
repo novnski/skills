@@ -4,7 +4,7 @@ description: "Build, revise or inspect rock geometry in 3D landscapes, films and
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Geological Modeling
@@ -12,6 +12,8 @@ metadata:
 Start at the failing view. Preserve the subject, scale, lens, travel path, water datum and chosen renderer. Determine whether a real landscape, a geological analogue or stylized invention is wanted. Match the requested geology. A lava flow, a tilted sandstone bed and a glacier-polished granite wall have different evidence.
 
 For an entire mountain or range read [full relief and curvature](references/range.md) first. Check the silhouette, high walls, middle slope, toe and submerged continuation independently. A finished lower strip does not establish completion of the landscape. Choose smooth or fractured geometry from the real form and projected size.
+
+For jointed cliffs and overhangs, [build and inspect a bank](references/wall-workflow.md). Use `scripts/rock-wall.mjs` to generate an indexed face and query exact triangle contacts. For an editable interchange study, run `scripts/export-wall.mjs` with `examples/bank.json` and a fresh OBJ path. These optional tools work offline. Start with the entire silhouette, then test the undercut at its actual projected size.
 
 ## Choose the first repair
 

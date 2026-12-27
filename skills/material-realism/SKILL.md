@@ -4,7 +4,7 @@ description: "Choose, build or critique believable physical materials for 3D ass
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Material Realism
@@ -22,6 +22,8 @@ Identify what the object is made of, how it was made, which layer faces the view
 For rock, exposed strata or a wet cliff read [stone in section](references/rock-response.md). Test the edge in clay first. If the underside disappears, use real geometry or `geological-modeling` where available. Preserve material coordinates on detachment and recompute local exposure at rest.
 
 Treat the full cross-section as a material test. Check the skyline, high exposures, recessed faces, loose deposit and wet toe at shot scale. Compare a weathered plane, a fresh split and a rounded abrasion surface with the same neutral lighting. A material map cannot correct an angular silhouette on a smooth part or a continuous rounded contour where a fracture should open.
+
+For a weathered cliff compare an intact plane, fresh split, damp socket and loose fragment under the same skylight. Use [stone in section](references/rock-response.md) to separate tonal variation from displaced relief. Inspect clean planes and mineral breaks at near and distant pixel scales before adding growth.
 
 ## Acceptance
 

@@ -4,7 +4,7 @@ description: "Model, texture, light or review editable 3D assets and worlds. Use
 license: MIT
 metadata:
   author: novnski
-  version: "0.8.0"
+  version: "0.9.0"
 ---
 
 # Make 3D
@@ -41,6 +41,8 @@ For a smooth mountain wall, geological scan or exposed mesh seam read [fit a sca
 - For an under-specified brief, comparison or repair, adapt the closest outcome in `references/prompts.md`. Keep the user's subject and limits.
 
 For a complete environment inspect the upper third, middle slope and contact line in clay from every major camera. Reject disconnected scan edges and smooth enclosing walls behind detailed foothills. For round silhouettes estimate projected chord error and add geometry where individual straight segments remain visible. Split normals at actual breaks and preserve smooth curvature on rolled or polished parts. Inspect both the saved source and the receiving renderer.
+
+A steep cliff that remains a melted slope in clay needs a different surface layout. For jointed rock use the optional `geological-modeling` bank generator or build a face indexed by distance along the wall and elevation. Preserve the crown boundary and sample the actual air under a lip. Inspect separate geometry, relief and dressing passes as described in [fit a scan](references/fit-scan.md).
 
 ## Decide what survives
 

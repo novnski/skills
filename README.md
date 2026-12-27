@@ -154,7 +154,7 @@ npx skills@latest add novnski/skills --skill geospatial-worlds
 
 ## Geological Modeling
 
-Use [Geological Modeling](skills/geological-modeling/SKILL.md) when a cliff needs believable volume. Establish the entire divide and its drainage first, then carry the structure through the upper wall, broken slopes and submerged foot. Test one section from two angles and inspect the full range in motion. The [integration guide](skills/geological-modeling/references/integration.md) covers a manual workflow, an optional Node.js 22+ Poly Haven asset helper and a pinned Three.js example. Downloads require network access. No external package is needed for the manual workflow.
+Use [Geological Modeling](skills/geological-modeling/SKILL.md) when a cliff needs believable volume. Establish the entire divide and its drainage first, then carry the structure through the upper wall, broken slopes and submerged foot. Test one section from two angles and inspect the full range in motion. The [offline wall workflow](skills/geological-modeling/references/wall-workflow.md) includes a runnable Node.js example, OBJ export, Three.js integration and triangle-level shoreline queries. The [integration guide](skills/geological-modeling/references/integration.md) covers a manual workflow, an optional Node.js 22+ Poly Haven asset helper and a pinned Three.js example. Downloads require network access. No external package is needed for the manual workflow.
 
 ```sh
 npx skills@latest add novnski/skills --skill geological-modeling
