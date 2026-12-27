@@ -1,5 +1,7 @@
 # Replay portable C++ in actual hosts
 
+See [the measured results](verification.md) for the tested hosts, comparison errors, timings, memory and limits. The [pier walkthrough](pier.md) demonstrates how several independent headers cooperate on the same input and clock.
+
 Run these checks from the repository root. The C++ math suite needs a C++20 compiler, a C11 compiler for the ABI consumer, and CMake 3.20 or newer. For the CLI, metrics and optional engine checks use Node 22.20 or newer. Keep generated files in a fresh directory outside this repository.
 
 ## 1. Install and check the distribution

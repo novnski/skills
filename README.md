@@ -4,7 +4,7 @@ Eighteen creative skills for coding agents. Start with **Creative Director** for
 
 [Choose a skill](#available-skills) · [Example prompts](#how-to-use-the-skills) · [Best practices](#best-practices) · [Compare saved work](#compare-saved-work) · [Browse the catalog](https://skills.novnski.chatgpt.site/)
 
-For shared 3D behavior, start with [portable C++20](#portable-3d). The first native example uses Godot GDExtension. The browser example runs the same sampler through WebAssembly and TypeScript. Keep existing editors, sites, games and media tools in their chosen environment. [See the measured replays](benchmarks/portable/README.md), [read the design decisions](benchmarks/catalog/alignment.md) or [find a former skill](benchmarks/catalog/README.md).
+For shared 3D behavior, start with [portable C++20](#portable-3d). The first native example uses Godot GDExtension. The browser example runs the same sampler through WebAssembly and TypeScript. Keep existing editors, sites, games and media tools in their chosen environment. [See the measured results](benchmarks/portable/verification.md), [read the design decisions](benchmarks/catalog/alignment.md) or [find a former skill](benchmarks/catalog/README.md).
 
 For external libraries, see [how to choose a resource](skills/creative-director/references/resource-selection.md), including nine 3D tools, compatible hosts and what to test. Packages remain independently installable.
 
