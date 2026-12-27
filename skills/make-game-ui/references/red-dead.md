@@ -4,7 +4,7 @@ Use this study when a brief asks for a mature interface, a strong sense of place
 
 ## Inspect the changes of mode
 
-Open the linked images together. Read them at normal play size before zooming. The observations below concern specific frames. The proposed checks are for an original implementation.
+Use the [mode comparisons](atlas.md#study-one-game-across-modes) or run `node scripts/atlas.mjs RDR2 --task hud` from the installed skill to compare all four radar layouts. Open the linked images together. Read them at normal play size before zooming. The observations below concern specific frames. The proposed checks are for an original implementation.
 
 | Situation and evidence | What to notice | Design inference and test |
 | --- | --- | --- |
