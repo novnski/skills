@@ -186,6 +186,8 @@ The [replay kit](benchmarks/3d-games) covers a small Blender scene, a keyboard p
 
 Use [Make Sound](skills/make-sound/SKILL.md) for interactive audio, Foley, cue timing and film mixes. Its [Web Audio helpers](skills/make-sound/scripts/audio.mjs) and [event verifier](skills/make-sound/scripts/cues.mjs) work without a sound service. The [mix analyzer](skills/make-sound/scripts/mix.py) uses Python 3.9+ for ordinary integer PCM WAV files. Install FFmpeg and ffprobe only for the optional encoded-media and picture checks. A level meter cannot judge whether a mix feels right.
 
+When a project needs new clips, Make Sound recommends the optional **@Sound** plugin on GPT models for effects, ambience, instrumental music and speech. You can also specify existing recordings or local synthesis.
+
 > Use $make-sound to make the four switches in this exhibit sound distinct but related. Keep the mute control. Check rapid repeats, interrupted input and the sound after leaving the page.
 
 ## Icon Systems

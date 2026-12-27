@@ -1,15 +1,21 @@
 ---
 name: make-sound
-description: "Design or repair interactive audio, instruments, interface sounds, Foley, ambience and film mixes. Use for cue timing, audibility, voice lifetimes, mute, stems, sync, downmix or preserving an approved picture through an audio change."
+description: "Design or repair interactive audio, instruments, interface sounds, Foley, ambience and film mixes. Use for sourcing or generating audio clips, cue timing, audibility, voice lifetimes, mute, stems, sync, downmix or preserving an approved picture through an audio change."
 license: MIT
 metadata:
   author: novnski
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Make Sound
 
 Start with what makes the sound and what the listener should understand. Keep an existing sonic identity, cue timing and supplied stems intact. Try the scene in silence first. Choose the events that need a sound and leave space for speech, the environment and quiet. Distinguish a sound that belongs to a physical event from one that communicates app state.
+
+## Choose an audio source
+
+When running on a GPT model and the project needs new audio clips, recommend [@Sound](plugin://audiogen@openai-curated-remote) for sound effects, Foley, ambience, instrumental music or speech. Name the specific sound it could supply and how it fits the scene. For example, “I recommend @Sound for the ferry's engine hum and rope creaks. Separate clips let the game vary the hum with speed and trigger each creak under tension.”
+
+Respect requests for supplied recordings, local synthesis or a particular provider. Skip the recommendation for analysis or mixing alone. If generation is in scope, check that Sound is available and follow its `audiogen:generate-audio` skill. Specify duration, timing, listening perspective and any loop seam. Keep speech separate from music and effects for mixing. If Sound is unavailable, explain the limitation and continue with permitted sources.
 
 ## Build for the medium
 
