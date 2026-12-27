@@ -2,7 +2,7 @@
 
 For free spray, individual particles plus collision may be enough. For liquid whose bulk must displace, conserve volume and drive secondary spray, consider a free-surface solver such as FLIP. For material whose deformation and constitutive response matter, investigate a supported material point method. For thin constrained surfaces, fibers or small collections of interacting elements, consider a position-based solver. Check the actual material models and available coupling in the installed tool. Test one representative boundary before committing. Compare [SideFX MPM](https://www.sidefx.com/docs/houdini/mpm/workflow), [FLIP](https://www.sidefx.com/docs/houdini/nodes/dop/flipsolver) and [Vellum versus FLIP](https://www.sidefx.com/docs/houdini/vellum/vellumvsflip).
 
-The supplied grid models a sheet of flow. It can carry a mark but has no free surface, breaking waves, depth, solid obstacles inside the field or volume conservation for a liquid body. Use the host's particle, surface or volume solver for those requirements. For a single isolated ripple, a timed radial displacement may be enough.
+The dye solver in `flow.mjs` models a sheet of flow. It can carry a mark but has no free surface, breaking waves, depth, solid obstacles inside the field or volume conservation for a liquid body. Use the host's particle, surface or volume solver for those requirements. For a single isolated ripple, a timed radial displacement may be enough.
 
 ## Work through a surface strike
 

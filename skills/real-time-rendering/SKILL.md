@@ -4,7 +4,7 @@ description: "Design, implement, profile or debug a real-time 3D renderer in an 
 license: MIT
 metadata:
   author: novnski
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # Real-Time Rendering
@@ -23,6 +23,8 @@ For washed-out ridges, a shaded cliff, a mirrored shoreline, missing contact und
 For mountainous shots sample the skyline, upper and middle flanks, base and moving shore in each principal view. Toggle material, fog and detail levels independently. Verify that a round silhouette stays curved and a broken edge stays broken in depth, shadow and reflection. For wave contact inspect incidence, retained foam and wetness separately using natural-environments when available.
 
 For a generated valley use [the terrain lighting checks](references/terrain-light.md) to compare geometry-only, indirect visibility and final frames at matched positions. Confirm that the actual receiving pass keeps the shelter attributes, that the waterline follows the rebuilt surface, and that distant ridges keep their depth order without a hard cutoff.
+
+When an approved still looks stronger than the movie, use [the same-camera comparison](references/captures.md) before changing the mesh. Check scene identity and final playback, including grading, camera changes and compression. A strong close-up does not validate the wide shot.
 
 ## Prove a connected slice
 

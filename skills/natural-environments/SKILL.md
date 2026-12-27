@@ -4,7 +4,7 @@ description: "Build or critique believable 3D landscapes and water, including ba
 license: MIT
 metadata:
   author: novnski
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Natural Environments
@@ -29,6 +29,8 @@ For a cliff, gorge or steep shoreline, follow [the cliff transect](references/cl
 For breaking waves against rock, follow the contact procedure in [water](references/water.md). Optional `scripts/shore-contact.wgsl` uses local approach direction, signed distance, exposure and water connectivity to seed impacts, then controls decay. Test the exposed and lee side with an incoming crest and retreat. Check the whole divide, shoulder and submerged bed again after a local repair.
 
 Where an exposed wall turns underneath itself, measure the intersection at the current water elevation. With `geological-modeling` available use its sampleWall on the original wall, then reconcile with the final mesh, fallen blocks and displaced water. See [the cliff transect](references/cliff-transect.md) for a repeatable check across a moving waterline, debris and habitat.
+
+For vegetation that floats, repeats or changes when detail levels switch, read [rooted vegetation](references/root-sites.md). The optional `scripts/root-sites.mjs` samples eligible triangles by area, records barycentric attachments and supplies a tip-bending function. Where waves must propagate around obstacles, use the fixed-bed wave tool in `fluid-motion` if available. Keep the impact mask and actual height solver separate.
 
 ## Inspect through a change
 

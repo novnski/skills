@@ -1,10 +1,10 @@
 ---
 name: fluid-motion
-description: "Use when motion needs memory, such as ink dragged by a gesture, an evolving velocity field, a fluid wake or particles carried by a simulation on CPU or GPU."
+description: "Use when motion needs memory, such as ink dragged by a gesture, an evolving velocity field, a fluid wake, shallow waves, shore foam, wave reflection around obstacles or particles carried by a simulation on CPU or GPU."
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # Fluid Motion
@@ -12,6 +12,8 @@ metadata:
 Use a simulation when previous input should affect the next stroke. Choose the behavior from the material. A wake carries direction after the source leaves. A wash keeps color while circulation dies. Control those lifetimes separately. If the shape should track a fixed scroll position exactly, consider a reversible field instead.
 
 **Choose the representation.** Track what the source leaves behind and how the receiver changes. A broad sheet, a timed ripple and detached spray behave differently. For contact timing, smoke, liquid volume, cache and replay decisions read `references/contact.md`. The bundled grid handles 2D transport.
+
+For a shoreline, waves crossing an inlet, reflected ripples, foam memory and solid obstacles, read [waves over a fixed bed](references/shore-waves.md). Use `scripts/shore-waves.mjs` for a local linear shallow-water approximation and `node scripts/wave-report.mjs` for a repeatable pulse, barrier and decay check. Use the host solver for moving shorelines, overturning waves and strong displacement.
 
 ## Build a small field first
 

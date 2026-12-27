@@ -154,7 +154,7 @@ npx skills@latest add novnski/skills --skill geospatial-worlds
 
 ## Geological Modeling
 
-Use [Geological Modeling](skills/geological-modeling/SKILL.md) when a cliff needs believable volume. Establish the entire divide and its drainage first, then carry the structure through the upper wall, broken slopes and submerged foot. Test one section from two angles and inspect the full range in motion. The [offline wall workflow](skills/geological-modeling/references/wall-workflow.md) includes a runnable Node.js example, OBJ export, Three.js integration and triangle-level shoreline queries. The [integration guide](skills/geological-modeling/references/integration.md) covers a manual workflow, an optional Node.js 22+ Poly Haven asset helper and a pinned Three.js example. Downloads require network access. No external package is needed for the manual workflow.
+Use [Geological Modeling](skills/geological-modeling/SKILL.md) when a cliff needs believable volume. Establish the entire divide and its drainage first, then carry the structure through the upper wall, broken slopes and submerged foot. Test one section from two angles and inspect the full range in motion. For distant mountains use the [relief grid and ridge guide](skills/geological-modeling/references/distant-ridges.md). The [offline wall workflow](skills/geological-modeling/references/wall-workflow.md) includes a runnable Node.js example, OBJ export, Three.js integration and triangle-level shoreline queries. The [integration guide](skills/geological-modeling/references/integration.md) covers a manual workflow, an optional Node.js 22+ Poly Haven asset helper and a pinned Three.js example. Downloads require network access. No external package is needed for the manual workflow.
 
 ```sh
 npx skills@latest add novnski/skills --skill geological-modeling
@@ -164,7 +164,7 @@ npx skills@latest add novnski/skills --skill geological-modeling
 
 ## Natural Environments
 
-Use [Natural Environments](skills/natural-environments/SKILL.md) for a believable landscape or a setting that feels unfinished behind a strong subject. Start with the processes that formed the place. Follow water and debris downhill, choose regionally plausible vegetation and wildlife, and show how people adapted to the ground. The optional [WGSL shoreline helper](skills/natural-environments/scripts/shore-contact.wgsl) handles directional impact masks and fading coverage inside a host shader. The optional [terrain check](skills/natural-environments/references/terrain-fields.md) takes a north-up metric ASCII elevation grid and needs Python 3.9+ with no extra packages.
+Use [Natural Environments](skills/natural-environments/SKILL.md) for a believable landscape or a setting that feels unfinished behind a strong subject. Start with the processes that formed the place. Follow water and debris downhill, choose regionally plausible vegetation and wildlife, and show how people adapted to the ground. Use [rooted vegetation](skills/natural-environments/references/root-sites.md) for area-weighted placement and wind. The optional [WGSL shoreline helper](skills/natural-environments/scripts/shore-contact.wgsl) handles directional impact masks and fading coverage inside a host shader. The optional [terrain check](skills/natural-environments/references/terrain-fields.md) takes a north-up metric ASCII elevation grid and needs Python 3.9+ with no extra packages.
 
 ```sh
 npx skills@latest add novnski/skills --skill natural-environments
@@ -304,7 +304,7 @@ Use [Shader Surfaces](skills/shader-surfaces/SKILL.md) to keep a texture and its
 
 ### Fluid Motion
 
-Use [Fluid Motion](skills/fluid-motion/SKILL.md) when an action should leave a wake. The JavaScript solver returns velocity and dye arrays. Supply a fixed tick and a way to display or sample the field. The guide also covers moving a larger field to GPU textures. A [stroke fixture](skills/fluid-motion/examples/stroke.json) and [replay helpers](skills/fluid-motion/scripts/replay.mjs) compare direction, decay and wall behavior in physical units.
+Use [Fluid Motion](skills/fluid-motion/SKILL.md) when an action should leave a wake. The dye solver returns velocity and dye arrays. The separate [shore-wave module](skills/fluid-motion/references/shore-waves.md) propagates surface motion across a fixed bed and transports foam. Run `node skills/fluid-motion/scripts/wave-report.mjs` to check its behavior. Supply a fixed tick and a way to display or sample the field. The guide also covers moving a larger field to GPU textures. A [stroke fixture](skills/fluid-motion/examples/stroke.json) and [replay helpers](skills/fluid-motion/scripts/replay.mjs) compare direction, decay and wall behavior in physical units.
 
 ### Render Passes
 
