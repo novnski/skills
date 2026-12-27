@@ -30,6 +30,7 @@ CMake compiles each shipped header on its own, then builds full journeys. None r
 
 | Replay | What must hold |
 | --- | --- |
+| [game_ui](game_ui.cpp) | A second player avoids protected sights and subtitles, changes input, previews a closed channel and sends exactly one request. |
 | [pose](pose.cpp) | A second player survives release and bad input. STEP precision, negative loops and invalid cubic evaluation preserve the right pose. |
 | [actions](actions.cpp), [gameplay](gameplay.cpp), [navigation](navigation.cpp) | A host decision commits once, actual supported travel produces footsteps, and a closed link changes the route. |
 | [contacts](contacts.cpp), [calibration](calibration.cpp), [viewer](viewer.cpp) | Distinguish seat error from drift, measure a known extent and detect projection and picking errors. |

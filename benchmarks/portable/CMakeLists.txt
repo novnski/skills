@@ -44,7 +44,7 @@ endif()
 add_library(standalone OBJECT ${checks})
 target_link_libraries(standalone PRIVATE replay_config)
 
-set(journeys actions audio calibration cloth contacts daylight gameplay materials navigation pier
+set(journeys actions audio calibration cloth contacts daylight game_ui gameplay materials navigation pier
              pose rendering sprites terrain viewer water weather)
 foreach(name IN LISTS journeys)
   add_executable("${name}" "${name}.cpp")
