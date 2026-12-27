@@ -4,7 +4,7 @@ description: "Choose an art direction, compare concepts or coordinate creative s
 license: MIT
 metadata:
   author: novnski
-  version: "0.10.1"
+  version: "0.10.2"
 ---
 
 # Creative Director
@@ -28,6 +28,8 @@ For direction alone, own the decision here. Otherwise choose the row that descri
 | `geospatial-worlds` | A georeferenced site, terrain data, procedural population system or sky alignment | Verify the origin, distances, elevation and a crossing between cells |
 | `natural-environments` | Landscape formation, ecological placement, settlements, erosion or water meeting land | Hide the hero and inspect a connected ridge, drainage route and shoreline from a second angle |
 | `make-3d` | An editable prop, environment, still, offline lighting study or general asset exchange | Inspect a second angle and reopen the source or target import |
+| `material-realism` | Choose construction, substance, optical response, weight, cut faces and wear | Compare at the same exposure under a moving light and inspect the interior of a cut |
+| `cloth-dynamics` | Fit, drape, wind response, pressure, seams or contact in a garment, sail or drape | Track attachments, folds and clearance through a load reversal and release |
 | `make-characters` | A 3D character asset, body, weights, expression, clothing, groom or skeletal export | Check deformation and animated expression in a fresh import |
 | `character-motion` | A clip fit, skeletal retarget, planted step, grip or prop transfer on a rig | Check support through the worst frame, release and recovery |
 | `make-games` | A playable game, level, controller, collision or complete player journey | Play a choice, failure, recovery and replay on the target build |

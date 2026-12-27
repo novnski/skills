@@ -4,7 +4,7 @@ description: "Build, dress, rig, repair or export an editable 3D character. Use 
 license: MIT
 metadata:
   author: novnski
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Make Characters
@@ -15,7 +15,7 @@ Start with what the character must be able to do and how close the viewer gets. 
 
 - **Shape or identity.** Use `references/body.md` for an authorized reference set, anatomy, retopology, facial expression and material studies. Reserve a view outside the fit. Check the silhouette before adding pores or attachments.
 - **Binding or exchange.** Use `references/rig.md` for the deform hierarchy, weight limits, a clean import and the animated bend and blink check. The optional Blender helper `scripts/check_skin.py` audits actual groups, modifiers and morph samples on a saved copy.
-- **Clothing or hair.** Use `references/wardrobe.md` for fit, drape, masks, groom roots, cards, motion and level of detail. Add one layer after the base passes its destination test.
+- **Clothing or hair.** Use `references/wardrobe.md` for fit, drape, masks, groom roots, cards, motion and level of detail. For pressure, stretch, free folds or layer contact use `cloth-dynamics` when installed. Add one layer after the base passes its destination test.
 - **Tool choice.** Consult `references/tools.md` only for a missing capability. Check the exact release, hardware and rights to the output. No generator, plug-in or paid service is required by this skill.
 
 For a GLB auto-rig, Mesh2Motion or a mismatch between the skinned mesh and the animation library, read `references/rig.md`. Check deformation in the intended Blender or Angelo build after import.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Material Realism"
+  short_description: "Match surface, interior, wear and weight to the material"
+  default_prompt: "Use $material-realism to fix the plastic look, preserve the real construction through cuts and wear, and compare under moving light."

@@ -4,7 +4,7 @@ description: "Use for custom fragment shaders, layered materials, interactive ba
 license: MIT
 metadata:
   author: novnski
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Shader Surfaces
@@ -14,6 +14,8 @@ Name the material, what causes its change and where that change should stop. Cho
 **Separate appearance from shape.** Move the light while holding the camera still, then swap. A highlight moving with the pigment usually means lighting is baked into the wrong layer. For layered materials, filtering, displacement, procedural texture, interactive reveals and diagnostic views read `references/material.md`. A wrong reflection view, missing caster or stale lightmap belongs with `real-time-rendering` when installed.
 
 ## Establish registration
+
+When a surface reads as the wrong substance, use `material-realism` if installed to decide which layer reflects, transmits or exposes a cut. For a moving fabric solve the load with `cloth-dynamics` where available. Keep yarn and wear in the rest coordinates of the deformed part.
 
 Keep a usable image or semantic element in layout. For a local image plane, position a pointer-transparent canvas over the same content box, inside the same scrolling and clipping ancestors. Match aspect fit, focal point and transforms. For a shared canvas, subtract its client origin from each current element rectangle. Invert non-axis-aligned transforms before hit testing.
 

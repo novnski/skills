@@ -2,6 +2,8 @@
 
 ## Resolve overlapping requests
 
+For a material or fabric failure, separate what the part is made of from how it moves. Material Realism owns the interior, finish, weight and aging. Cloth Dynamics owns the panel, supports and load response. Make Characters owns the body and its bind. Shader Surfaces owns implementation and coordinates. Check one marked seam under movement and a moving light before accepting any layer.
+
 Use the lead table in `SKILL.md`. The deliverable determines who owns the result. In a repair, follow the reported failure even when the host is much larger. A request to fix picking in one canvas can go directly to Interactive 3D without reopening the site design.
 
 - **Interface or component.** Better Design owns a route through a product. Component Systems owns a reusable control across parents. Make TUI owns the terminal's input, cells and shell contract even if marks are animated.

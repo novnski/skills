@@ -1,12 +1,12 @@
 # Skills
 
-Twenty-three creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
+Twenty-five creative skills for coding agents. Start with **Creative Director** for an open brief, or choose a specialist for a specific job. Each package follows the [Agent Skills format](https://agentskills.io/) and works independently.
 
 [Choose a skill](#available-skills) · [Example prompts](#how-to-use-the-skills) · [Best practices](#best-practices) · [Compare saved work](#compare-saved-work) · [Browse the catalog](https://skills.novnski.chatgpt.site/)
 
 ## Install the full collection
 
-From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 23 skills for Codex and Antigravity in the current project.
+From your project root, use Node.js 22.20 or later and the [skills CLI](https://github.com/vercel-labs/skills). This command installs all 25 skills for Codex and Antigravity in the current project.
 
 ```sh
 npx skills@latest add novnski/skills --skill '*' --agent codex antigravity --project -y
@@ -84,6 +84,8 @@ The [3D review guide](skills/creative-director/references/3d-review.md) adapts [
 | [`geospatial-worlds`](skills/geospatial-worlds) | Builds anchored districts, terrain, procedural ecosystems and aligned skies. | [Map import](skills/geospatial-worlds/references/map.md) · [Seeded populations](skills/geospatial-worlds/references/population.md) |
 | [`natural-environments`](skills/natural-environments) | Shapes terrain, water, habitats and human use from a common history. | [Landforms](skills/natural-environments/references/landforms.md) · [Water](skills/natural-environments/references/water.md) · [Habitats](skills/natural-environments/references/habitats.md) |
 | [`make-3d`](skills/make-3d) | Models, lights and verifies editable props, characters and environments. | [World building](skills/make-3d/references/worlds.md) · [Example briefs](skills/make-3d/references/prompts.md) |
+| [`material-realism`](skills/material-realism) | Matches interiors, cut edges, optical response, physical weight, weathering and use. | [Material families](skills/material-realism/references/families.md) · [Light response](skills/material-realism/references/response.md) |
+| [`cloth-dynamics`](skills/cloth-dynamics) | Fits and animates fabric, garments and sails under load. | [Fabric and fit](skills/cloth-dynamics/references/fabric.md) · [Sails](skills/cloth-dynamics/references/wind.md) · [Panel replay](skills/cloth-dynamics/references/panel.md) |
 | [`make-characters`](skills/make-characters) | Builds editable bodies, faces, rigs, clothing and hair for exchange. | [Rig checks](skills/make-characters/references/rig.md) · [Wardrobe and groom](skills/make-characters/references/wardrobe.md) |
 | [`character-motion`](skills/character-motion) | Fits movement to a rig and checks feet, grips, props and release. | [Retargeting](skills/character-motion/references/retarget.md) · [Hand interactions](skills/character-motion/references/hands.md) |
 | [`real-time-rendering`](skills/real-time-rendering) | Selects and diagnoses live lighting, reflections and renderer architecture. | [Lighting paths](skills/real-time-rendering/references/lighting.md) · [Paired captures](skills/real-time-rendering/references/captures.md) |
@@ -109,6 +111,8 @@ The [3D review guide](skills/creative-director/references/3d-review.md) adapts [
 | Place the terminal, roads and water on a surveyed site | Geospatial Worlds | A common origin and height datum keep the shoreline aligned. |
 | Give the inlet a believable coast and a lived-in landing | Natural Environments | The valley shape, wave exposure, plants and routes explain where people could land. |
 | Build a ferry terminal kit with working doors | Make 3D | The geometry, pivots and reusable parts must survive export. |
+| Separate varnished timber, worn brass and red paint | Material Realism | Move one broad light over all three and inspect a cut or chipped edge. |
+| Refill the sail after a turn | Cloth Dynamics | The yard stays attached while the belly changes sides and the loose edge settles. |
 | Fit the keeper's jacket and preserve the animated blink | Make Characters | The bound asset and expressions must survive a new import. |
 | Retarget the keeper's hand to the moving rail | Character Motion | The contact must hold through the weight transfer. |
 | Build a photorealistic first-person tour of the ferry terminal after rain | Photoreal Walkthroughs | The wet deck, shaded cabin and engine sound must agree as the visitor walks back. |
@@ -167,6 +171,26 @@ npx skills@latest add novnski/skills --skill make-3d
 ```
 
 > Use $make-3d to make a folding market sign. Keep the width editable. Show the hinge halfway open and prove the feet still touch after changing the width. Reopen the exported model and measure it.
+
+## Material Realism
+
+Use [Material Realism](skills/material-realism/SKILL.md) when different objects all look like glossy plastic. Follow the stock through its thickness, distinguish surface treatments from damage and check the object after changing light and viewpoint. The optional [WGSL helpers](skills/material-realism/scripts/response.wgsl) provide a reference for direct lighting, soft woven response and timber coordinates in a custom WebGPU renderer.
+
+```sh
+npx skills@latest add novnski/skills --skill material-realism
+```
+
+> Keep this boat's silhouette. Make the planks, sawn ends, joints, worn finish, braid and metal fittings read as different materials at the same exposure. Show what gets wet and what stays protected.
+
+## Cloth Dynamics
+
+Use [Cloth Dynamics](skills/cloth-dynamics/SKILL.md) for clothing, sails, flags, drapes and fabric contact. Use the production solver where available or try the optional [small JavaScript proxy](skills/cloth-dynamics/scripts/panel.mjs) with a triangulated rest mesh, constraint links and anchors. It has no package dependencies. Verify the detailed surface in motion after transferring the deformation.
+
+```sh
+npx skills@latest add novnski/skills --skill cloth-dynamics
+```
+
+> Keep my existing rig. Let the jacket lag behind a turn, bunch at the elbow and settle after the hand returns. Check inside the sleeve at the fastest frame.
 
 ## Make Characters
 

@@ -4,7 +4,7 @@ description: "Model, texture, light or review editable 3D assets and worlds. Use
 license: MIT
 metadata:
   author: novnski
-  version: "0.7.1"
+  version: "0.7.2"
 ---
 
 # Make 3D
@@ -23,6 +23,7 @@ For a substantial build from one brief, settle reversible choices within the giv
 
 ## Build only the relevant stages
 
+- For materials that look alike, cuts, finishes or use marks, use `material-realism` if available. For flexible panels, garments and sails use `cloth-dynamics` if installed. Confirm the target consumes the authored material and deformation.
 - When terrain or water carries the setting, use `natural-environments` if available. Hide the hero and inspect the skyline, cliff bases, drainage and settlement grades before dressing even a distant backdrop.
 - For choosing the host, background execution, an existing MCP bridge or interchange between Blender and Angelo read `references/hosts.md`. Use `scripts/scene_report.py` on a saved copy to measure evaluated mesh bounds and topology.
 - For Geometry Nodes, an editable modifier, a simulation cache or extension compatibility, read `references/procedural.md`. Check the evaluated result after a saved parameter change.

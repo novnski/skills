@@ -4,7 +4,7 @@ description: "Build, improve or playtest original games and vertical slices. Use
 license: MIT
 metadata:
   author: novnski
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # Make Games
@@ -23,6 +23,7 @@ For a substantial 3D game from one brief, study real examples of the action and 
 
 ## Load by decision
 
+- For implausible material response use `material-realism` if installed. For wind, drape or cloth clipping use `cloth-dynamics` if available. Recheck the actual gameplay camera and budget with the feature active and after a reset.
 - For outdoor levels use `natural-environments` when terrain, habitat or water behavior needs work and the skill is installed. Walk the grade from a building to a crossing. Check stream direction, the submerged bank and agreement between visible ground and collision.
 - For a new loop, progression, input, level layout, game feel, accessibility or test route read `references/play.md`. Prove the graybox with ordinary controls before expanding the world.
 - For controller authority, traversal, ledges and moving platforms read `references/locomotion.md`. Give one system authority over displacement and collision. Use `character-motion` when the defect is in the performance or contact on a working rig.
